@@ -1,3 +1,17 @@
+# Verificación — 2026-11-25 — Linux 0.6.0
+
+Versión **0.6.0-sendoa.1**, sobre el commit oficial `7a0b736e3a93b8622acd446c36642e61ca859474`. Conserva las personalizaciones de 0.5.9-sendoa.4, incluida la corrección del fotograma congelado de Mochi.
+
+- Fuente y parche fijados por SHA-256. El parche se aplica con Git a una segunda extracción del tarball canónico. Sus **1357 archivos** coinciden con la fuente preparada.
+- **654 pruebas Node**, **26 Rust de GitHub**, **685 Rust de la aplicación** y **39 del relé**, con cero fallos. **Seis pruebas de Spotify/Spotifast** se ejecutan aparte en un bus D-Bus privado. Pasan las diez pruebas Python del instalador, sintaxis Bash y el validador de novedades en 14 idiomas.
+- La prueba del lanzador comprueba que un borrador se conserva al cambiar de vista y que la retención se libera cuando se oculta el lanzador. La sala de agentes conserva su autocierre.
+- TypeScript, Vite y Tauri release pasan. SHA-256 y dependencias dinámicas comprobados antes de instalar. Ocho pruebas marcadas para ejecución optativa quedan fuera de las tandas ejecutadas. Incluyen modelos de voz, portal, Claude API, Android y el monitor de sesiones reales.
+- Instalación en KDE Wayland comprobada con el servicio activo, la versión nueva y layer-shell en el registro, hash del proceso activo y ambos relés cotejados, y conexión al socket privado del servicio. Ajustes, configuración de hooks, accesos, preferencias de Flow y atajos KDE son idénticos byte a byte. Copia de reversión de los tres binarios preparada.
+- El relé release recibe un evento de inicio de Codex y devuelve una denegación sintética con un socket Unix temporal. La prueba no envía una aprobación real. El arranque nativo se comprobó sin un recorrido visual por las dos pantallas.
+- Las consultas de solo lectura del binario instalado devuelven el chat de prueba sin truncar y el árbol de agentes correspondiente con el límite de historial indicado.
+
+---
+
 # Verificación — 2026-11-18 — fotograma congelado al plegar
 
 - Regresión del canvas comprobada antes y después. La superficie conserva su tamaño durante el plegado, se limpia por completo y mantiene el dibujo centrado al cambiar la escala de pantalla.

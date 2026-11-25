@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.6.0-sendoa.1 — 2026-11-25
+
+- Actualiza la base a Coucou Linux 0.6.0 conservando las personalizaciones existentes.
+
 ## 0.5.9-sendoa.4 — corrección del 18/11/2026
 
 - Corrige el fotograma congelado que podía quedar encima de Mochi al compactar o cerrar la isla durante el baile.

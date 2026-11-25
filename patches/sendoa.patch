@@ -1,10 +1,14 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 3e425bf..8d6601a 100644
+index 6d2fa64..176e3fb 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -1,5 +1,26 @@
+@@ -1,5 +1,30 @@
  # Changelog
  
++## Linux 0.6.0-sendoa.1 — November 25, 2026
++
++- Rebase the Sendoa fork on the official Linux 0.6.0 release.
++
 +## Linux 0.5.9-sendoa.1 — November 4, 2026
 +
 +- Rebase the Sendoa fork on Linux 0.5.9, retaining EVA-01, Codex desktop IPC, grouped quotas, compact clock/music, activity history and agent room.
@@ -26,34 +30,60 @@ index 3e425bf..8d6601a 100644
 +- Two-line optional clock beside Mochi and the mini-agent grid. Requests and important alerts retain priority.
 +- Linux MPRIS fallback for other players when Spotifast and Spotify are absent.
 +
- ## Unreleased
+ ## 0.6.1 — November 19, 2026
  
- - **Android phone link (Mac)** — Coucou for Android can now pair with your Mac, the way it already does with Windows and Linux (Settings → Android phone, off by default). Scan the QR code on the same Wi-Fi, see your agent sessions, and allow or deny a permission request from the phone; Allow still needs the phone's fingerprint or screen lock. Optional switches show session details, let the phone answer Claude Code's questions and show your plan usage. Coucou listens on your local network only while the switch is on, the certificate and the pairing code stay in the Keychain, and nothing runs while it is off (GitHub build; not in the App Store build)
+ - **Mochi no longer weighs down 120 Hz Macs** — on a ProMotion screen Mochi was redrawn 120 times a second, even folded in the notch: 35 to 60 % CPU, and as much again in WindowServer. He is now drawn at 60 fps while the island is open and 30 folded, the mini Mochis at 30, with the same motion on every screen; on a ProMotion Mac he also stops moving twice as fast (#1116, found by @liztim17)
 diff --git a/README.md b/README.md
-index ab75aa7..7863ba5 100644
+index b7c209a..8916bfb 100644
 --- a/README.md
 +++ b/README.md
-@@ -181,6 +181,10 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
+@@ -198,6 +198,11 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
  
  | Windows & Linux | Date | Highlights |
  |---------|------|------------|
++| 0.6.0-sendoa.1 (Linux fork) | Nov 25, 2026 | Official Linux 0.6.0 with the existing Sendoa customizations |
 +| 0.5.9-sendoa.1 (Linux fork) | Nov 4, 2026 | Linux 0.5.9 with EVA-01, Codex IPC, grouped quotas, compact clock/music and logical sizing retained |
 +| 0.5.3-sendoa.4 (Linux fork) | Oct 29, 2026 | Live agent border with reduced-motion support |
 +| 0.5.3-sendoa.3 (Linux fork) | Oct 29, 2026 | Keep the compact clock visible after agents finish |
 +| 0.5.3-sendoa.2 (Linux fork) | Oct 29, 2026 | Compact music with artwork and waveform, persistent two-line clock and MPRIS fallback |
+ | 0.6.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.6.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0) | Nov 21, 2026 | Start a Claude Code session from the island or from your Android phone, drop a file on a session, approve Antigravity and OpenCode, Botan founders list |
  | 0.5.9 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.9) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.9) | Nov 3, 2026 | The island never disappears (Mochi or the time when closed), ✕ to fold it, dictation keeps your language, your own dictation key, silence while you speak |
  | 0.5.8 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.8) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.8) | Oct 31, 2026 | 14 fixes and features by @Ohualtex: permission requests queue, Claude Desktop cards and pill, plan usage in the compact island, Flow pill in a corner |
- | 0.5.7 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.7) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.7) | Oct 31, 2026 | Mail with classic Outlook on Windows: search, filters, automatic sorting, mail plans from the chat; search the settings |
+diff --git a/scripts/test-whats-new.py b/scripts/test-whats-new.py
+index 686f5f1..f20e5e5 100755
+--- a/scripts/test-whats-new.py
++++ b/scripts/test-whats-new.py
+@@ -53,7 +53,7 @@ def windows_langs():
+ 
+ 
+ def vkey(v):
+-    return tuple(int(x) for x in v.split("."))
++    return tuple(int(x) for x in v.replace("-sendoa.", ".").split("."))
+ 
+ 
+ def check(label, path, version, langs):
+@@ -71,8 +71,9 @@ def check(label, path, version, langs):
+     versions = [r.get("version", "") for r in releases]
+     if len(set(versions)) != len(versions):
+         fail(f"a version appears twice: {versions}")
+-    if any(not re.fullmatch(r"\d+(\.\d+){1,3}", v) for v in versions):
+-        fail(f"a version is not numbers and dots: {versions}")
++    pattern = r"\d+(\.\d+){1,3}(-sendoa\.\d+)?" if label == "Windows and Linux" else r"\d+(\.\d+){1,3}"
++    if any(not re.fullmatch(pattern, v) for v in versions):
++        fail(f"an invalid release version appears: {versions}")
+         return
+     if versions != sorted(versions, key=vkey, reverse=True):
+         fail(f"newest first, please: {versions}")
 diff --git a/windows/Cargo.lock b/windows/Cargo.lock
-index e1436a2..99a89df 100644
+index b9df3fe..e70fba2 100644
 --- a/windows/Cargo.lock
 +++ b/windows/Cargo.lock
 @@ -804,7 +804,7 @@ dependencies = [
  
  [[package]]
  name = "coucou"
--version = "0.5.9"
-+version = "0.5.9-sendoa.4"
+-version = "0.6.0"
++version = "0.6.0-sendoa.1"
  dependencies = [
   "arboard",
   "cpal",
@@ -61,53 +91,53 @@ index e1436a2..99a89df 100644
  
  [[package]]
  name = "coucou-hook"
--version = "0.5.9"
-+version = "0.5.9-sendoa.4"
+-version = "0.6.0"
++version = "0.6.0-sendoa.1"
  dependencies = [
   "libc",
   "serde_json",
 diff --git a/windows/Cargo.toml b/windows/Cargo.toml
-index 6233219..6aaa9c3 100644
+index 5173625..dfc26fa 100644
 --- a/windows/Cargo.toml
 +++ b/windows/Cargo.toml
 @@ -3,7 +3,7 @@ members = ["src-tauri", "hook"]
  resolver = "2"
  
  [workspace.package]
--version = "0.5.9"
-+version = "0.5.9-sendoa.4"
+-version = "0.6.0"
++version = "0.6.0-sendoa.1"
  edition = "2021"
  license = "MIT"
  
 diff --git a/windows/package-lock.json b/windows/package-lock.json
-index c248d64..42ded4f 100644
+index 46d4d40..8151d82 100644
 --- a/windows/package-lock.json
 +++ b/windows/package-lock.json
 @@ -1,12 +1,12 @@
  {
    "name": "coucou-windows",
--  "version": "0.5.9",
-+  "version": "0.5.9-sendoa.4",
+-  "version": "0.6.0",
++  "version": "0.6.0-sendoa.1",
    "lockfileVersion": 3,
    "requires": true,
    "packages": {
      "": {
        "name": "coucou-windows",
--      "version": "0.5.9",
-+      "version": "0.5.9-sendoa.4",
+-      "version": "0.6.0",
++      "version": "0.6.0-sendoa.1",
        "dependencies": {
          "@tauri-apps/api": "^2"
        },
 diff --git a/windows/package.json b/windows/package.json
-index ad4baa4..526f551 100644
+index 56e2b67..4464929 100644
 --- a/windows/package.json
 +++ b/windows/package.json
 @@ -1,13 +1,13 @@
  {
    "name": "coucou-windows",
    "private": true,
--  "version": "0.5.9",
-+  "version": "0.5.9-sendoa.4",
+-  "version": "0.6.0",
++  "version": "0.6.0-sendoa.1",
    "type": "module",
    "scripts": {
      "dev": "vite",
@@ -1375,10 +1405,10 @@ index 9a8ab12..411d490 100644
          assert!(kept.get("account").is_none());
      }
 diff --git a/windows/src-tauri/src/desktop.rs b/windows/src-tauri/src/desktop.rs
-index 5b57f21..93d19b0 100644
+index 3290752..a8cf094 100644
 --- a/windows/src-tauri/src/desktop.rs
 +++ b/windows/src-tauri/src/desktop.rs
-@@ -988,8 +988,8 @@ mod tests {
+@@ -995,8 +995,8 @@ mod tests {
          // Island centred on a 1920 px display at 150 %.
          let zone = home_zone(960.0, 0.0, 1.5);
          assert!(zone.contains((960.0, 10.0)), "on the island");
@@ -1513,10 +1543,10 @@ index f1b2907..a59485e 100644
          json!({
            "data": {
 diff --git a/windows/src-tauri/src/hooks.rs b/windows/src-tauri/src/hooks.rs
-index f49a7a9..db1dab2 100644
+index 22a09d6..711f6f9 100644
 --- a/windows/src-tauri/src/hooks.rs
 +++ b/windows/src-tauri/src/hooks.rs
-@@ -393,6 +393,11 @@ pub fn ensure_hook_exe(app: &AppHandle) {
+@@ -395,6 +395,11 @@ pub fn ensure_hook_exe(app: &AppHandle) {
          if let Some(parent) = exe.parent() {
              // Installed build, then `tauri dev` (target/debug) next to the
              // release hook the pre-build step produces.
@@ -1529,7 +1559,7 @@ index f49a7a9..db1dab2 100644
              candidates.push(parent.join("../release").join(platform::HOOK_EXE));
              // Belt and braces: where the old glob form used to land it.
 diff --git a/windows/src-tauri/src/integrations.rs b/windows/src-tauri/src/integrations.rs
-index 8681ffd..aa848c6 100644
+index 99ad0ee..3136325 100644
 --- a/windows/src-tauri/src/integrations.rs
 +++ b/windows/src-tauri/src/integrations.rs
 @@ -17,7 +17,7 @@ use serde_json::{json, Value};
@@ -1777,7 +1807,7 @@ index 8681ffd..aa848c6 100644
      };
      if had_data {
 diff --git a/windows/src-tauri/src/island.rs b/windows/src-tauri/src/island.rs
-index fff8bd8..1260c73 100644
+index 3bb1342..b02b19b 100644
 --- a/windows/src-tauri/src/island.rs
 +++ b/windows/src-tauri/src/island.rs
 @@ -10,15 +10,16 @@ use std::sync::{Arc, Condvar, Mutex};
@@ -1870,10 +1900,10 @@ index fff8bd8..1260c73 100644
          }
      }
 diff --git a/windows/src-tauri/src/lib.rs b/windows/src-tauri/src/lib.rs
-index 2acb29c..04c7979 100644
+index 440fc84..4abfa47 100644
 --- a/windows/src-tauri/src/lib.rs
 +++ b/windows/src-tauri/src/lib.rs
-@@ -6,6 +6,8 @@ mod chat;
+@@ -8,6 +8,8 @@ mod chat;
  mod claude;
  mod claude_code;
  mod cli_relay;
@@ -1882,7 +1912,7 @@ index 2acb29c..04c7979 100644
  mod codex_plan;
  mod config_file;
  mod desktop;
-@@ -28,6 +30,7 @@ mod pipe;
+@@ -33,6 +35,7 @@ mod pipe;
  mod platform;
  #[cfg(target_os = "linux")]
  mod portal;
@@ -1890,7 +1920,7 @@ index 2acb29c..04c7979 100644
  mod recap;
  mod secrets;
  mod session_window;
-@@ -218,6 +221,12 @@ fn reposition(app: AppHandle, shared: State<Shared>) {
+@@ -227,6 +230,12 @@ fn reposition(app: AppHandle, shared: State<Shared>) {
  fn fit_zoom(app: AppHandle, dpr: f64) -> bool {
      let Some(win) = island::window(&app) else { return false };
      let scale = win.scale_factor().unwrap_or(1.0);
@@ -1903,7 +1933,7 @@ index 2acb29c..04c7979 100644
      static ZOOM: std::sync::Mutex<f64> = std::sync::Mutex::new(1.0);
      let mut zoom = ZOOM.lock().unwrap();
      if let Some(new_zoom) = island::calculate_zoom_correction(*zoom, scale, dpr) {
-@@ -502,6 +511,63 @@ async fn codex_plan_usage() -> Option<serde_json::Value> {
+@@ -513,6 +522,63 @@ async fn codex_plan_usage() -> Option<serde_json::Value> {
      tauri::async_runtime::spawn_blocking(codex_plan::read).await.ok().flatten()
  }
  
@@ -1967,7 +1997,7 @@ index 2acb29c..04c7979 100644
  #[tauri::command]
  fn approval_decision(app: AppHandle, request_id: String, decision: String) {
      recap::record_decision(&app, &request_id, &decision);
-@@ -884,6 +950,8 @@ pub fn run() {
+@@ -907,6 +973,8 @@ pub fn run() {
          .manage(recap::load())
          .invoke_handler(tauri::generate_handler![
              boot,
@@ -1976,7 +2006,7 @@ index 2acb29c..04c7979 100644
              mail::mail_refresh,
              mail::mail_more,
              mail::mail_search,
-@@ -926,6 +994,12 @@ pub fn run() {
+@@ -952,6 +1020,12 @@ pub fn run() {
              status_line_preview,
              status_line_apply,
              codex_plan_usage,
@@ -3357,15 +3387,15 @@ index 2b3304c..68fb16d 100644
      fn versions_compare_as_numbers() {
          assert!(is_newer("0.10.0", "0.9.3"));
 diff --git a/windows/src-tauri/tauri.conf.json b/windows/src-tauri/tauri.conf.json
-index 8002726..f933238 100644
+index 510c58b..fe57384 100644
 --- a/windows/src-tauri/tauri.conf.json
 +++ b/windows/src-tauri/tauri.conf.json
 @@ -1,7 +1,7 @@
  {
    "$schema": "https://schema.tauri.app/config/2",
    "productName": "Coucou",
--  "version": "0.5.9",
-+  "version": "0.5.9-sendoa.4",
+-  "version": "0.6.0",
++  "version": "0.6.0-sendoa.1",
    "identifier": "fr.louisraille.coucou",
    "build": {
      "beforeDevCommand": "npm run dev",
@@ -3409,7 +3439,7 @@ index 0000000..40c5d1f
 +  return `${symbol} ${t(label)}`;
 +}
 diff --git a/windows/src/core/bridge.ts b/windows/src/core/bridge.ts
-index 18250cf..22599f7 100644
+index ae972c0..abeee20 100644
 --- a/windows/src/core/bridge.ts
 +++ b/windows/src/core/bridge.ts
 @@ -24,6 +24,27 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T |
@@ -3440,7 +3470,7 @@ index 18250cf..22599f7 100644
  export interface BootInfo {
    settings: Settings;
    /** Logical screen rect of the monitor the island lives on. */
-@@ -205,6 +226,7 @@ export interface PhoneAnswersStatus {
+@@ -212,6 +233,7 @@ export interface PhoneAnswersStatus {
  
  export const Bridge = {
    boot: () => call<BootInfo>("boot"),
@@ -3448,7 +3478,7 @@ index 18250cf..22599f7 100644
    /** The system's languages as the webview sees them, for Rust's own texts (i18n.rs). */
    setSystemLanguages: (languages: string[]) => call<void>("set_system_languages", { languages }),
  
-@@ -364,6 +386,12 @@ export const Bridge = {
+@@ -397,6 +419,12 @@ export const Bridge = {
  
    // ── Chat, files, secrets ──────────────────────────────────────────────────
    /** One chat turn. The API key and any file bytes never leave Rust. */
@@ -3494,7 +3524,7 @@ index 0000000..0423783
 +  }));
 +}
 diff --git a/windows/src/core/github.ts b/windows/src/core/github.ts
-index 866f8f1..e70a2a8 100644
+index f959afb..3bc0bbc 100644
 --- a/windows/src/core/github.ts
 +++ b/windows/src/core/github.ts
 @@ -10,7 +10,22 @@ import { dayMonth, t, tn } from "../i18n/i18n";
@@ -3545,7 +3575,7 @@ index 866f8f1..e70a2a8 100644
    const a = data.activity;
    if (!isObj(a) || !Array.isArray(a.weeks) || typeof a.total !== "number") return null;
 diff --git a/windows/src/core/layout.ts b/windows/src/core/layout.ts
-index 3b88a1d..3d577c3 100644
+index d7c00a9..92eeb54 100644
 --- a/windows/src/core/layout.ts
 +++ b/windows/src/core/layout.ts
 @@ -5,6 +5,7 @@
@@ -3564,7 +3594,7 @@ index 3b88a1d..3d577c3 100644
    | "settings"
    | "greeting"
    | "recap"
-@@ -54,8 +56,8 @@ export interface ViewLayout {
+@@ -55,8 +57,8 @@ export interface ViewLayout {
  
  // The window is a fixed 720×320 (largest view) like the macOS panel; the island is
  // drawn inside it, glued to the top edge and horizontally centred.
@@ -3575,7 +3605,7 @@ index 3b88a1d..3d577c3 100644
  
  // No notch on a PC: these are the hidden/compact sizes from docs/SPEC.md.
  export const NOTCH_W = 184;
-@@ -71,6 +73,7 @@ export const WAKE_STRIP_W = 240;
+@@ -72,6 +74,7 @@ export const WAKE_STRIP_W = 240;
  export const WAKE_STRIP_H = 6;
  
  export const VIEW_LAYOUTS: Record<IslandViewName, ViewLayout> = {
@@ -3583,7 +3613,7 @@ index 3b88a1d..3d577c3 100644
    overview: { height: 160, botX: 68, botY: null, botDiameter: 58, agentMode: "pills" },
    empty: { height: 160, botX: 70, botY: null, botDiameter: 62, agentMode: "none" },
    approval: { height: 160, botX: 62, botY: null, botDiameter: 56, agentMode: "column" },
-@@ -88,6 +91,7 @@ export const VIEW_LAYOUTS: Record<IslandViewName, ViewLayout> = {
+@@ -89,6 +92,7 @@ export const VIEW_LAYOUTS: Record<IslandViewName, ViewLayout> = {
    searching: { height: 160, botX: 52, botY: null, botDiameter: 44, agentMode: "column" },
    result: { height: 160, botX: 52, botY: null, botDiameter: 44, agentMode: "column" },
    note: { height: 160, botX: 60, botY: null, botDiameter: 50, agentMode: "column" },
@@ -3591,7 +3621,7 @@ index 3b88a1d..3d577c3 100644
    settings: { height: 160, botX: 54, botY: null, botDiameter: 46, agentMode: "none" },
    greeting: { height: 150, botX: 320, botY: 90, botDiameter: 0, agentMode: "none" },
    // Mac: 160. The extra 24 hold the two lines with top agent, project, busiest
-@@ -128,7 +132,7 @@ export function islandSize(
+@@ -132,7 +136,7 @@ export function islandSize(
        return { w: COMPACT_W, h: NOTCH_H };
      case "expanded": {
        const h = view === "prompt" ? chatPromptHeight(chatCount) : VIEW_LAYOUTS[view].height;
@@ -3600,7 +3630,7 @@ index 3b88a1d..3d577c3 100644
      }
    }
  }
-@@ -151,7 +155,7 @@ export function botPosition(
+@@ -155,7 +159,7 @@ export function botPosition(
      case "hidden":
        return { cx: 46, cy: 16, diameter: 6, opacity: 0 };
      case "compact":
@@ -3609,7 +3639,7 @@ index 3b88a1d..3d577c3 100644
      case "expanded": {
        const layout = VIEW_LAYOUTS[view];
        if (view === "uploading") {
-@@ -182,16 +186,17 @@ export function botGlowColor(s: BotStateName): string {
+@@ -186,16 +190,17 @@ export function botGlowColor(s: BotStateName): string {
        return "#A78BFA";
      case "searching":
        return "#6366F1";
@@ -3632,7 +3662,7 @@ index 3b88a1d..3d577c3 100644
    }
  }
  
-@@ -241,13 +246,13 @@ export type Wash = "red" | "green" | "pink" | "amber" | "cyan" | "indigo" | "sof
+@@ -245,13 +250,13 @@ export type Wash = "red" | "green" | "pink" | "amber" | "cyan" | "indigo" | "sof
  export function washRGBA(wash: Wash): string {
    switch (wash) {
      case "red":
@@ -3844,7 +3874,7 @@ index 47d7c20..26e8d1c 100644
  export const Spotify = {
    state: { ...IDLE_SPOTIFY } as SpotifyState,
 diff --git a/windows/src/core/state.ts b/windows/src/core/state.ts
-index f0d6a6f..422e482 100644
+index 3de60e2..76a374a 100644
 --- a/windows/src/core/state.ts
 +++ b/windows/src/core/state.ts
 @@ -1,6 +1,7 @@
@@ -3863,7 +3893,7 @@ index f0d6a6f..422e482 100644
    id: string;
    name: string;
    color: string;
-@@ -298,7 +300,7 @@ class AppState {
+@@ -300,7 +302,7 @@ class AppState {
    }
  
    get effectiveState(): BotStateName {
@@ -3872,7 +3902,7 @@ index f0d6a6f..422e482 100644
    }
  
    /** Spotify plays on a declared pill: Mochi dances (Linux; never on Windows yet). */
-@@ -534,7 +536,8 @@ class AppState {
+@@ -536,7 +538,8 @@ class AppState {
     */
    defaultView(): IslandViewName {
      if (this.pendingApproval) return this.pendingApproval.questions ? "question" : "approval";
@@ -4318,10 +4348,10 @@ index 7c81177..673966a 100644
    body.append(row(t("Turn on dictation"), null, toggle(status.prefs.enabled, (on) => {
      void ctx.setPrefs((p) => (p.enabled = on)).then(() => ctx.navigate("dictation"));
 diff --git a/windows/src/hub/pages/notes.ts b/windows/src/hub/pages/notes.ts
-index 1585a9c..9ed7504 100644
+index 473800b..3581160 100644
 --- a/windows/src/hub/pages/notes.ts
 +++ b/windows/src/hub/pages/notes.ts
-@@ -28,7 +28,7 @@ export async function notesPage(page: HTMLElement, ctx: HubContext) {
+@@ -30,7 +30,7 @@ export async function notesPage(page: HTMLElement, ctx: HubContext) {
      page.append(glowCard(
        "#3B9EFF",
        h("div", { style: "font:700 15px var(--font)", text: t("One download, then offline") }),
@@ -4330,7 +4360,7 @@ index 1585a9c..9ed7504 100644
        modelsControl(ctx, () => ctx.navigate("notes")),
      ));
    }
-@@ -63,7 +63,7 @@ export async function notesPage(page: HTMLElement, ctx: HubContext) {
+@@ -65,7 +65,7 @@ export async function notesPage(page: HTMLElement, ctx: HubContext) {
          drawList();
        });
      }, "primary");
@@ -4340,10 +4370,10 @@ index 1585a9c..9ed7504 100644
    }
  
 diff --git a/windows/src/hub/shell.ts b/windows/src/hub/shell.ts
-index 2f7fca2..e5e1f8f 100644
+index 144a042..52fc512 100644
 --- a/windows/src/hub/shell.ts
 +++ b/windows/src/hub/shell.ts
-@@ -135,18 +135,18 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
+@@ -136,18 +136,18 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
    function drawStatus() {
      clear(statusLine);
      const models = status.models.parakeet.state;
@@ -4367,22 +4397,13 @@ index 2f7fca2..e5e1f8f 100644
      }
      statusLine.append(h("i", { class: "dot", style: `background:${color}` }), h("span", { text }));
 diff --git a/windows/src/i18n/extra.json b/windows/src/i18n/extra.json
-index 9243272..1e88b4c 100644
+index 984ba37..075657d 100644
 --- a/windows/src/i18n/extra.json
 +++ b/windows/src/i18n/extra.json
-@@ -2194,7 +2194,7 @@
-     "Ready": {
-       "zh-Hans": "就绪",
-       "hi": "तैयार",
--      "es": "Listo",
-+      "es": "Disponible",
-       "ar": "جاهز",
-       "fr": "Prêt",
-       "bn": "প্রস্তুত",
-@@ -7533,6 +7533,621 @@
-       "tr": "Coucou sizi dinlerken videolar, müzik ve aramalar susar, sonra geri gelir. Coucou'nun kendi sesleri çalmaya devam eder.",
-       "ko": "Coucou가 듣는 동안 동영상, 음악, 통화 소리가 꺼졌다가 다시 돌아옵니다. Coucou 자체의 소리는 계속 납니다.",
-       "ja": "Coucou が聞いている間は動画・音楽・通話の音が消え、終わると戻ります。Coucou 自身の音はそのまま鳴ります。"
+@@ -7608,6 +7608,621 @@
+       "tr": "Telefondan son projelerinden birini seçer ve Claude'un ne yapacağını söylersin; terminalin burada Claude Code ile açılır, adadan olduğu gibi. Telefon yalnızca projelerin klasör adlarını görür ve her seferinde parmak izini veya ekran kilidini ister.",
+       "ko": "휴대폰에서 최근 프로젝트 중 하나를 고르고 Claude가 할 일을 말하면, 아일랜드에서처럼 이 컴퓨터에서 터미널이 Claude Code와 함께 열려요. 휴대폰에는 프로젝트의 폴더 이름만 보이고, 매번 지문이나 화면 잠금으로 확인해요.",
+       "ja": "スマートフォンで最近のプロジェクトを選び、Claude にしてほしいことを伝えると、アイランドからと同じように、このコンピュータでターミナルが Claude Code とともに開きます。スマートフォンに見えるのはプロジェクトのフォルダ名だけで、毎回、指紋認証か画面ロックで確認します。"
 +    },
 +    "Latest commits": {
 +      "es": "Últimos commits",
@@ -5162,7 +5183,7 @@ index f811666..51c3c15 100644
          this.transition("petit");
        }
 diff --git a/windows/src/island/hooks.ts b/windows/src/island/hooks.ts
-index c539648..d273ec2 100644
+index dc747a6..2a3c7a1 100644
 --- a/windows/src/island/hooks.ts
 +++ b/windows/src/island/hooks.ts
 @@ -1,3 +1,4 @@
@@ -5170,7 +5191,7 @@ index c539648..d273ec2 100644
  // Hook events from Claude Code and every other agent → island state.
  // Port of HookServer.processEvent / processPermissionRequest from the macOS app.
  // Difference from macOS: no terminal filter. On Windows the hook fires from any
-@@ -110,6 +111,11 @@ export function restoreAlertFocus(): void {
+@@ -111,6 +112,11 @@ export function restoreAlertFocus(): void {
  }
  
  /** Events after which a pending permission request of the same session is moot. */
@@ -5181,8 +5202,8 @@ index c539648..d273ec2 100644
 +};
  const TURN_OVER = new Set(["Stop", "StopFailure", "UserPromptSubmit", "SessionEnd", "Interrupt"]);
  
- interface HookPayload {
-@@ -234,7 +240,9 @@ function approvalTarget(tool: string, input: Record<string, unknown>): string {
+ /**
+@@ -279,7 +285,9 @@ function approvalTarget(tool: string, input: Record<string, unknown>): string {
        return `${tool} · ${value.trim()}`;
      }
    }
@@ -5193,7 +5214,7 @@ index c539648..d273ec2 100644
  }
  
  /**
-@@ -352,6 +360,9 @@ function handleHook(island: Island, payload: HookPayload) {
+@@ -397,6 +405,9 @@ function handleHook(island: Island, payload: HookPayload) {
    const surface = (view: Parameters<Island["alert"]>[0], isAlert: boolean) => {
      if (State.mode === "expanded") {
        if (isAlert) island.setView(view);
@@ -5203,7 +5224,7 @@ index c539648..d273ec2 100644
      } else if (isAlert) {
        island.alert(view);
      } else if (State.mode === "hidden") {
-@@ -450,13 +461,12 @@ function handleHook(island: Island, payload: HookPayload) {
+@@ -495,13 +506,12 @@ function handleHook(island: Island, payload: HookPayload) {
  
      case "PostToolUse":
        supersedeStop();
@@ -5223,7 +5244,7 @@ index c539648..d273ec2 100644
        }
        State.updateTask(agentId, "working");
        recordDiff(agentId, payload);
-@@ -632,5 +642,21 @@ function handleHook(island: Island, payload: HookPayload) {
+@@ -678,5 +688,21 @@ function handleHook(island: Island, payload: HookPayload) {
      default:
        break;
    }
@@ -5246,7 +5267,7 @@ index c539648..d273ec2 100644
    State.notify();
  }
 diff --git a/windows/src/island/island.ts b/windows/src/island/island.ts
-index e237b0b..23bf21c 100644
+index e94e40e..4003ace 100644
 --- a/windows/src/island/island.ts
 +++ b/windows/src/island/island.ts
 @@ -1,3 +1,4 @@
@@ -5254,24 +5275,37 @@ index e237b0b..23bf21c 100644
  // The island: DOM shell, sizing animation, Mochi placement, mouse handling.
  // Mirrors IslandRootView.swift + IslandWindowController.swift.
  
-@@ -22,12 +23,15 @@ import { createMiniBot, pruneMiniBots, syncMiniBotStates, tickMiniBots } from ".
- import { SeasonCache, parseOutfit } from "../mochi/wardrobe";
- import { UploadCanvas } from "../upload/canvas";
- import { USC, UploadSeq } from "../upload/sequence";
-+import { buildQuotaRings, refreshCodexPlanUsage, claudeCompactPillVisible, closePlanCard, openPlanColor, planCardOpen } from "../views/usage";
-+import { roomAgents, agentStatus } from "../core/agent-room";
+@@ -24,12 +25,17 @@ import { UploadCanvas } from "../upload/canvas";
+ import { USC, UploadSeq, uploadProgressCurve } from "../upload/sequence";
  import { dominantPct, planColor } from "../core/plan";
- import { language, tl } from "../i18n/i18n";
+ import { language, t, tl } from "../i18n/i18n";
 -import { claudeCompactPillVisible, closePlanCard, openPlanColor, planCardOpen } from "../views/usage";
++import {
++  buildQuotaRings, claudeCompactPillVisible, closePlanCard, openPlanColor, planCardOpen, refreshCodexPlanUsage,
++} from "../views/usage";
++import { roomAgents, agentStatus } from "../core/agent-room";
  import { buildHeader, buildViews, type ViewActions, type ViewHost } from "../views/views";
  import { h } from "../views/dom";
+ import { buildSessionDropList, type SessionDropList } from "../views/session-drop";
+ import { DROP_TEXT_RIGHT_WITH_LIST, dropTargetAt, dropTargets } from "../core/launch";
  import { IslandStateMachine } from "./fsm";
 +import { buildCompactNotice, selectCompactNotice, type CompactNotice } from "./notice";
 +import { buildCompactClock, buildCompactMusic, compactAlert } from "./compact";
  import { refreshHookPills } from "./integrations";
  import { restoreAlertFocus } from "./hooks";
  import { DesktopLink } from "./desktop";
-@@ -66,8 +70,15 @@ export class Island {
+@@ -46,8 +52,8 @@ const BOT_SIDE = 24;
+ /** Same margin as the Rust hit test (src-tauri/src/island.rs). */
+ const HIT_MARGIN = 14;
+ 
+-/** The views with a text field: the island takes the keyboard while one is on. */
+-const TYPING_VIEWS: ReadonlySet<IslandViewName> = new Set(["prompt", "launch"]);
++/** Views that take the keyboard as soon as they open. */
++const KEYBOARD_VIEWS: ReadonlySet<IslandViewName> = new Set(["prompt", "launch", "utilities"]);
+ 
+ /** The three views the drop sequence owns; leaving them stops the engine. */
+ const UPLOAD_VIEWS: ReadonlySet<IslandViewName> = new Set(["upload", "uploading", "choose"]);
+@@ -71,8 +77,15 @@ export class Island {
    private botGlow!: HTMLElement;
    private greetingCanvas!: HTMLCanvasElement;
    private miniGrid!: HTMLElement;
@@ -5287,7 +5321,25 @@ index e237b0b..23bf21c 100644
    /** The closed island's one line (core/closed.ts), and what it last showed. */
    private closedEl!: HTMLElement;
    private closedDot!: HTMLElement;
-@@ -161,6 +172,7 @@ export class Island {
+@@ -123,7 +136,7 @@ export class Island {
+   private collapseTimer: number | null = null;
+   private wasInIsland = false;
+   /** A reply is being typed in a card (WhatsApp): the island stays open. */
+-  private holdingOpen = false;
++  private readonly openHolds = new Set<"launch" | "default">();
+   /** Last shape handed to Rust for the click-through test. */
+   private pushedRect = { x: -1, y: -1, w: -1, h: -1 };
+ 
+@@ -135,7 +148,7 @@ export class Island {
+ 
+   private confusedRecovery: number | null = null;
+   private prevViewBeforeConfused: IslandViewName = "overview";
+-  private lastSyncedView: IslandViewName | null = null;
++  private lastKeyboardView: IslandViewName | null = null;
+ 
+   /** The launch greeting ended, or the island came out of hidden — two of the
+    *  moments the Monday recap may open (see src/recap/recap.ts). */
+@@ -169,6 +182,7 @@ export class Island {
        this.onGreetingDone?.();
      };
      State.subscribe(() => {
@@ -5295,7 +5347,37 @@ index e237b0b..23bf21c 100644
        this.dirty = true;
        this.ensureRunning();
      });
-@@ -318,7 +330,26 @@ export class Island {
+@@ -301,19 +315,23 @@ export class Island {
+         State.notify();
+       },
+       keyboard: (on) => {
+-        // The chat and launch views manage the keyboard on their own.
++        // These views keep the keyboard until they close.
+         if (on) void Bridge.focusWindow(true);
+-        else if (!TYPING_VIEWS.has(State.view) && State.mode === "expanded") void Bridge.focusWindow(false);
++        else if (!KEYBOARD_VIEWS.has(State.view) && State.mode === "expanded") void Bridge.focusWindow(false);
+       },
+       launched: () => {
+         Sound.play("send");
+         this.engine.triggerEmote("happy");
+         this.collapse();
+       },
+-      holdOpen: (on) => {
+-        if (this.holdingOpen === on) return;
+-        this.holdingOpen = on;
+-        if (on) {
++      holdOpen: (on, source) => {
++        const wasHeld = this.openHolds.size > 0;
++        const owner = source ?? "default";
++        if (on) this.openHolds.add(owner);
++        else this.openHolds.delete(owner);
++        const held = this.openHolds.size > 0;
++        if (held === wasHeld) return;
++        if (held) {
+           this.fsm.pinned = true;
+           this.fsm.cancelTimers();
+         } else {
+@@ -331,7 +349,26 @@ export class Island {
      this.botCanvas = h("canvas", { id: "bot-canvas" });
      this.greetingCanvas = h("canvas", { id: "greeting-canvas" });
      this.miniGrid = h("div", { id: "mini-grid" });
@@ -5323,7 +5405,7 @@ index e237b0b..23bf21c 100644
      this.countdown = h("div", { id: "countdown" });
      this.compactPlanDot = h("i", { class: "compact-plan-dot" });
      this.compactPlanLabel = h("span", { class: "compact-plan-label" });
-@@ -372,8 +403,12 @@ export class Island {
+@@ -387,8 +424,12 @@ export class Island {
        this.botGlow,
        this.botCanvas,
        this.miniGrid,
@@ -5336,7 +5418,7 @@ index e237b0b..23bf21c 100644
        this.closedEl,
        this.countdown,
      );
-@@ -393,6 +428,7 @@ export class Island {
+@@ -408,6 +449,7 @@ export class Island {
    private wireFsm() {
      this.fsm.homeToPetitDelay = State.settings.autoCloseInterval;
      this.fsm.openOnHover = State.settings.openOnHover;
@@ -5344,7 +5426,7 @@ index e237b0b..23bf21c 100644
      this.fsm.onTransition = (from, to) => {
        // The greeting is over, however it ended: back to his desktop spot.
        if (from === "coucou" && to !== "coucou") this.desktop.launch();
-@@ -444,6 +480,7 @@ export class Island {
+@@ -459,6 +501,7 @@ export class Island {
        restoreAlertFocus();
      }
      if (mode !== "expanded") {
@@ -5352,7 +5434,7 @@ index e237b0b..23bf21c 100644
        closePlanCard();
        this.engine.resetMorph();
        // Nothing can be seen of the sequence once the island is shut, and leaving
-@@ -493,6 +530,7 @@ export class Island {
+@@ -508,6 +551,7 @@ export class Island {
    }
  
    setView(view: IslandViewName) {
@@ -5360,7 +5442,7 @@ index e237b0b..23bf21c 100644
      this.stopSequenceIfLeaving(view);
      if (view !== "overview") closePlanCard();
      if (State.mode !== "expanded") {
-@@ -528,6 +566,9 @@ export class Island {
+@@ -543,6 +587,9 @@ export class Island {
      this.fsm.pinned = State.isPinned;
      this.fsm.forceHome();
      this.expand(view);
@@ -5370,7 +5452,7 @@ index e237b0b..23bf21c 100644
    }
  
    /** A new Coucou waits and Mochi has nothing else to say (he is blue). */
-@@ -758,6 +799,19 @@ export class Island {
+@@ -848,6 +895,19 @@ export class Island {
  
    // ── Geometry ────────────────────────────────────────────────────────────────
  
@@ -5390,7 +5472,7 @@ index e237b0b..23bf21c 100644
    /** The closed island stays on screen (anything but "hidden"). */
    private get closedShows(): boolean {
      return closedIsland(State.settings.closedIsland) !== "hidden";
-@@ -768,6 +822,12 @@ export class Island {
+@@ -858,6 +918,12 @@ export class Island {
        return { w: this.closedW, h: CLOSED_H, r: 10 };
      }
      let { w, h } = islandSize(State.mode, State.view, State.chatHistory.length);
@@ -5403,7 +5485,7 @@ index e237b0b..23bf21c 100644
      if (State.mode === "expanded" && State.view === "question" && State.pendingApproval?.questions) {
        h = QUESTION_PICKER_H;
      }
-@@ -956,6 +1016,7 @@ export class Island {
+@@ -1046,6 +1112,7 @@ export class Island {
          return;
        }
        if (State.mode !== "expanded") {
@@ -5411,7 +5493,7 @@ index e237b0b..23bf21c 100644
          this.fsm.click();
          return;
        }
-@@ -1000,6 +1061,7 @@ export class Island {
+@@ -1090,6 +1157,7 @@ export class Island {
      window.addEventListener("keydown", (e) => {
        if (e.key === "Escape" && State.mode === "expanded") {
          if (State.pendingApproval) this.foldApproval();
@@ -5419,7 +5501,7 @@ index e237b0b..23bf21c 100644
          else if (!State.isPinned) this.collapse();
        }
        State.lastActivity = performance.now();
-@@ -1067,6 +1129,7 @@ export class Island {
+@@ -1158,6 +1226,7 @@ export class Island {
        this.fsm.mouseEntered();
      }
      if (!inIsland && wasIn) {
@@ -5427,7 +5509,7 @@ index e237b0b..23bf21c 100644
        this.fsm.mouseLeft();
      }
  
-@@ -1206,8 +1269,8 @@ export class Island {
+@@ -1301,8 +1370,8 @@ export class Island {
      if (UploadSeq.isActive) this.stepSequence();
      this.updateCountdown(nowMs);
  
@@ -5438,7 +5520,7 @@ index e237b0b..23bf21c 100644
      // "hidden"`, and engine.busy is permanently true for any state with a
      // looping animation — breathing, ratelimit sweat, sleeping z's, the search
      // sweep — so a hidden island went on burning frames in exactly the states it
-@@ -1215,10 +1278,11 @@ export class Island {
+@@ -1310,10 +1379,11 @@ export class Island {
      const settling =
        this.width.animating || this.height.animating || this.radius.animating;
      const botMoving = !this.botCx.settled || !this.botCy.settled || !this.botSize.settled;
@@ -5452,7 +5534,7 @@ index e237b0b..23bf21c 100644
        : settling ||
          !this.botCx.settled || !this.botCy.settled || !this.botSize.settled ||
          greetingActive || this.engine.busy || UploadSeq.isActive || viewAnimating;
-@@ -1245,7 +1309,7 @@ export class Island {
+@@ -1340,7 +1410,7 @@ export class Island {
      // The drop canvas draws its own Mochi; two of them would overlap. Out on the
      // desktop, he isn't here at all.
      const away = State.mochiOnDesktop;
@@ -5461,7 +5543,7 @@ index e237b0b..23bf21c 100644
      this.botCanvas.style.opacity = visible ? "1" : "0";
  
      if (State.mode === "expanded" && State.view !== "uploading" && !greetingActive && !this.uploadActive && !away) {
-@@ -1267,20 +1331,23 @@ export class Island {
+@@ -1362,20 +1432,23 @@ export class Island {
      const size = this.botSize.value;
      const w = Math.max(1, Math.round(size));
      const hCss = w + BOT_OVERHANG;
@@ -5493,7 +5575,7 @@ index e237b0b..23bf21c 100644
  
      const ctx = this.botCanvas.getContext("2d");
      if (!ctx) return;
-@@ -1288,6 +1355,7 @@ export class Island {
+@@ -1383,6 +1456,7 @@ export class Island {
      const focus = State.focusTask;
      // A new Coucou waits: over an idle or sleeping Mochi, the blue and the arrow
      // badge (whats-new.ts). Anything Mochi has to say comes first.
@@ -5501,7 +5583,7 @@ index e237b0b..23bf21c 100644
      this.engine.setUpdateHint(this.updateHintOn() ? UPDATE_BLUE_RGB : null);
      // While a plan card is open Mochi wears the plan's colour, like its pill.
      this.engine.bodyColor = planCardOpen()
-@@ -1317,7 +1385,7 @@ export class Island {
+@@ -1412,7 +1486,7 @@ export class Island {
      const mainFocused = State.focusId == null || State.focusId === State.mainPillId;
      const showOutfit = mainFocused || State.mode !== "expanded" || inWardrobe;
      const outfit = State.wardrobePreview ?? this.seasons.get(parseOutfit(State.settings.mochiOutfit));
@@ -5510,7 +5592,7 @@ index e237b0b..23bf21c 100644
      // Dances while music plays: always in the compact island, expanded only on
      // the music pill's card (BotCanvasView, macOS). Asked every frame.
      this.engine.setDancing(islandDances({
-@@ -1335,7 +1403,8 @@ export class Island {
+@@ -1430,7 +1504,8 @@ export class Island {
      // through it (a hat in a roll) piled up there into a coloured bar.
      ctx.setTransform(1, 0, 0, 1, 0, 0);
      ctx.clearRect(0, 0, this.botCanvas.width, this.botCanvas.height);
@@ -5520,7 +5602,7 @@ index e237b0b..23bf21c 100644
      ctx.save();
      this.engine.applyDance(ctx, w, hCss);
      this.engine.draw(ctx, w, hCss);
-@@ -1373,8 +1442,22 @@ export class Island {
+@@ -1468,8 +1543,22 @@ export class Island {
  
    // ── DOM sync ────────────────────────────────────────────────────────────────
  
@@ -5543,7 +5625,7 @@ index e237b0b..23bf21c 100644
      const greetingActive = expanded && State.view === "greeting";
  
      const live = expanded && !greetingActive;
-@@ -1395,40 +1478,59 @@ export class Island {
+@@ -1490,41 +1579,56 @@ export class Island {
      for (const [name, view] of this.views) {
        const on = name === State.view;
        view.el.classList.toggle("on", on);
@@ -5551,21 +5633,24 @@ index e237b0b..23bf21c 100644
        if (on) view.sync();
      }
  
-     // The chat is the only view with a text field, so it is the only time the
-     // island is allowed to take keyboard focus.
-     if (this.lastSyncedView !== State.view) {
--      const wasChat = this.lastSyncedView === "prompt";
-+      const wasChat = this.lastSyncedView === "prompt" || this.lastSyncedView === "utilities";
-       this.lastSyncedView = State.view;
--      if (State.view === "prompt") {
-+      if (expanded && (State.view === "prompt" || State.view === "utilities")) {
-+        const focusedView = State.view;
+-    // The chat and the launch card are the views with a text field, so they
+-    // are the only time the island is allowed to take keyboard focus.
+-    if (this.lastSyncedView !== State.view) {
+-      const wasChat = this.lastSyncedView != null && TYPING_VIEWS.has(this.lastSyncedView);
+-      this.lastSyncedView = State.view;
+-      if (TYPING_VIEWS.has(State.view)) {
+-        const view = State.view;
++    const keyboardView = expanded && KEYBOARD_VIEWS.has(State.view) ? State.view : null;
++    if (this.lastKeyboardView !== keyboardView) {
++      this.lastKeyboardView = keyboardView;
++      if (keyboardView) {
          void Bridge.focusWindow(true);
--        window.setTimeout(() => this.views.get("prompt")?.focus?.(), 120);
+-        window.setTimeout(() => this.views.get(view)?.focus?.(), 120);
+-      } else if (wasChat) {
 +        window.setTimeout(() => {
-+          if (State.mode === "expanded" && State.view === focusedView) this.views.get(focusedView)?.focus?.();
++          if (State.mode === "expanded" && State.view === keyboardView) this.views.get(keyboardView)?.focus?.();
 +        }, 120);
-       } else if (wasChat) {
++      } else if (expanded) {
          void Bridge.focusWindow(false);
        }
      }
@@ -5610,7 +5695,7 @@ index e237b0b..23bf21c 100644
      this.compactPlan.style.opacity = showPlan ? "1" : "0";
      this.compactPlan.style.pointerEvents = showPlan ? "auto" : "none";
      if (showPlan) {
-@@ -1440,23 +1542,62 @@ export class Island {
+@@ -1536,23 +1640,62 @@ export class Island {
        this.compactPlanLabel.textContent = pct != null ? `${Math.round(pct)}%` : "—";
      }
  
@@ -5682,7 +5767,7 @@ index e237b0b..23bf21c 100644
    }
  
    /** Applies settings coming from Rust at boot. */
-@@ -1473,9 +1614,12 @@ export class Island {
+@@ -1569,9 +1712,12 @@ export class Island {
      Sound.setVolume(State.settings.soundVolume);
      this.fsm.homeToPetitDelay = State.settings.autoCloseInterval;
      this.fsm.openOnHover = State.settings.openOnHover;
@@ -5696,7 +5781,7 @@ index e237b0b..23bf21c 100644
    }
  
    get panelSize() {
-@@ -1483,6 +1627,6 @@ export class Island {
+@@ -1579,6 +1725,6 @@ export class Island {
    }
  
    get chatHeight() {
@@ -6361,7 +6446,7 @@ index f05e0b2..5b9baa5 100644
  
    updatesListener = (fresh) => {
 diff --git a/windows/src/style.css b/windows/src/style.css
-index b7877d3..11c4d07 100644
+index ba5318e..47e2d39 100644
 --- a/windows/src/style.css
 +++ b/windows/src/style.css
 @@ -1,5 +1,6 @@
@@ -6958,7 +7043,7 @@ index b7877d3..11c4d07 100644
    display: grid;
    place-items: center;
    cursor: default;
-@@ -1485,12 +1580,12 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1622,12 +1717,12 @@ input[type="range"]::-webkit-slider-thumb {
  }
  
  .drop-card.over {
@@ -6973,7 +7058,7 @@ index b7877d3..11c4d07 100644
    animation: dash-march 1.1s linear infinite;
  }
  
-@@ -1516,7 +1611,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1653,7 +1748,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .drop-title {
    font: 500 13px var(--font);
@@ -6982,7 +7067,7 @@ index b7877d3..11c4d07 100644
    transition: color 0.2s;
  }
  
-@@ -1533,19 +1628,19 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1670,19 +1765,19 @@ input[type="range"]::-webkit-slider-thumb {
    font: 400 11px var(--font);
    padding: 3px 8px;
    border-radius: 999px;
@@ -7006,7 +7091,7 @@ index b7877d3..11c4d07 100644
      var(--card);
  }
  
-@@ -1558,7 +1653,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1695,7 +1790,7 @@ input[type="range"]::-webkit-slider-thumb {
    justify-content: space-between;
    gap: 8px;
    font: 400 12.5px var(--font);
@@ -7015,7 +7100,7 @@ index b7877d3..11c4d07 100644
  }
  
  .up-name {
-@@ -1585,13 +1680,13 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1722,13 +1817,13 @@ input[type="range"]::-webkit-slider-thumb {
    width: 526px;
    height: 6px;
    border-radius: 3px;
@@ -7031,7 +7116,7 @@ index b7877d3..11c4d07 100644
  }
  
  .up-glow {
-@@ -1601,7 +1696,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1738,7 +1833,7 @@ input[type="range"]::-webkit-slider-thumb {
    width: 28px;
    height: 12px;
    border-radius: 50%;
@@ -7040,7 +7125,7 @@ index b7877d3..11c4d07 100644
    filter: blur(5px);
    pointer-events: none;
  }
-@@ -1648,7 +1743,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1785,7 +1880,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .int-total span {
    font: 500 11px var(--font);
@@ -7049,7 +7134,7 @@ index b7877d3..11c4d07 100644
    font-variant-numeric: tabular-nums;
  }
  
-@@ -1704,7 +1799,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1841,7 +1936,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .int-name {
    font: 500 11px var(--font);
@@ -7058,7 +7143,7 @@ index b7877d3..11c4d07 100644
    white-space: nowrap;
    overflow: hidden;
    text-overflow: ellipsis;
-@@ -1712,7 +1807,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1849,7 +1944,7 @@ input[type="range"]::-webkit-slider-thumb {
  }
  
  .int-row.first .int-name {
@@ -7067,7 +7152,7 @@ index b7877d3..11c4d07 100644
  }
  
  .int-ago {
-@@ -1723,7 +1818,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1860,7 +1955,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .int-sub {
    font: 400 10px var(--font);
@@ -7076,7 +7161,7 @@ index b7877d3..11c4d07 100644
    white-space: nowrap;
    overflow: hidden;
    text-overflow: ellipsis;
-@@ -1791,7 +1886,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1928,7 +2023,7 @@ input[type="range"]::-webkit-slider-thumb {
  .int-stat-value {
    margin-left: auto;
    font: 600 12px var(--font);
@@ -7085,7 +7170,7 @@ index b7877d3..11c4d07 100644
    font-variant-numeric: tabular-nums;
  }
  
-@@ -1826,7 +1921,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -1963,7 +2058,7 @@ input[type="range"]::-webkit-slider-thumb {
  }
  
  .int-page:hover {
@@ -7094,7 +7179,7 @@ index b7877d3..11c4d07 100644
    border-radius: 5px;
  }
  
-@@ -1892,7 +1987,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2029,7 +2124,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .int-commit {
    font: 400 10.5px var(--font);
@@ -7103,7 +7188,7 @@ index b7877d3..11c4d07 100644
    display: -webkit-box;
    -webkit-line-clamp: 2;
    -webkit-box-orient: vertical;
-@@ -1969,7 +2064,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2106,7 +2201,7 @@ input[type="range"]::-webkit-slider-thumb {
    padding: 4px 8px;
    border: 1px solid color-mix(in srgb, var(--plan) 14%, transparent);
    border-radius: 999px;
@@ -7112,7 +7197,7 @@ index b7877d3..11c4d07 100644
    color: var(--dim-3);
    font: 600 10px var(--font);
    line-height: 12px;
-@@ -2047,7 +2142,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2184,7 +2279,7 @@ input[type="range"]::-webkit-slider-thumb {
    flex: 0 0 50px;
    height: 4px;
    border-radius: 2px;
@@ -7121,7 +7206,7 @@ index b7877d3..11c4d07 100644
    overflow: hidden;
  }
  
-@@ -2062,7 +2157,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2199,7 +2294,7 @@ input[type="range"]::-webkit-slider-thumb {
    text-align: right;
    font-weight: 600;
    font-variant-numeric: tabular-nums;
@@ -7130,7 +7215,7 @@ index b7877d3..11c4d07 100644
  }
  
  .plan-reset-icon {
-@@ -2081,7 +2176,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2218,7 +2313,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .plan-credits {
    font-weight: 600;
@@ -7139,7 +7224,7 @@ index b7877d3..11c4d07 100644
  }
  
  /* ── GitHub pulse (GitHubPulseCardView / GitHubDetailView) ─────────────── */
-@@ -2196,12 +2291,12 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2333,12 +2428,12 @@ input[type="range"]::-webkit-slider-thumb {
  }
  
  .gh-row:hover {
@@ -7154,7 +7239,7 @@ index b7877d3..11c4d07 100644
  }
  
  .gh-gap {
-@@ -2211,14 +2306,14 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2348,14 +2443,14 @@ input[type="range"]::-webkit-slider-thumb {
  
  .gh-ref {
    font: 400 10.5px var(--font);
@@ -7171,7 +7256,7 @@ index b7877d3..11c4d07 100644
    white-space: nowrap;
    overflow: hidden;
    text-overflow: ellipsis;
-@@ -2407,8 +2502,8 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2544,8 +2639,8 @@ input[type="range"]::-webkit-slider-thumb {
    height: 30px;
    padding: 0;
    border-radius: 7px;
@@ -7182,7 +7267,7 @@ index b7877d3..11c4d07 100644
    display: grid;
    place-items: center;
    cursor: default;
-@@ -2416,11 +2511,11 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2553,11 +2648,11 @@ input[type="range"]::-webkit-slider-thumb {
  }
  
  .wardrobe-item:hover {
@@ -7196,7 +7281,7 @@ index b7877d3..11c4d07 100644
  }
  
  .wardrobe-item canvas {
-@@ -2445,14 +2540,14 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2582,14 +2677,14 @@ input[type="range"]::-webkit-slider-thumb {
    max-width: 260px;
    height: 4px;
    border-radius: 999px;
@@ -7213,7 +7298,7 @@ index b7877d3..11c4d07 100644
    transition: width 0.25s linear;
  }
  
-@@ -2616,7 +2711,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2796,7 +2891,7 @@ input[type="range"]::-webkit-slider-thumb {
    width: 36px;
    height: 36px;
    border-radius: 6px;
@@ -7222,7 +7307,7 @@ index b7877d3..11c4d07 100644
    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
    display: grid;
    place-items: center;
-@@ -2629,7 +2724,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2809,7 +2904,7 @@ input[type="range"]::-webkit-slider-thumb {
    position: absolute;
    inset: 0;
    border-radius: 6px;
@@ -7231,7 +7316,7 @@ index b7877d3..11c4d07 100644
    pointer-events: none;
  }
  
-@@ -2724,7 +2819,7 @@ input[type="range"]::-webkit-slider-thumb {
+@@ -2904,7 +2999,7 @@ input[type="range"]::-webkit-slider-thumb {
  
  .np-track {
    width: 100%;
@@ -7240,9 +7325,9 @@ index b7877d3..11c4d07 100644
  }
  
  .np-bar.active .np-track,
-@@ -3108,6 +3203,114 @@ html[data-dir="rtl"] #views :is(.bubble, .reply .md-p, .reply .md-h, .reply .md-
-   text-align: start;
+@@ -3327,6 +3422,114 @@ html[data-dir="rtl"] #views :is(.bubble, .reply .md-p, .reply .md-h, .reply .md-
  }
+ 
  
 +/* EVA agent room: hook-driven Mochis at individual desks. */
 +.agent-room { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -7355,7 +7440,7 @@ index b7877d3..11c4d07 100644
  /* ── Mail (classic Outlook) — MailViews.swift ─────────────────────────────── */
  .mail-card {
    height: 100%;
-@@ -3596,3 +3799,66 @@ html[data-dir="rtl"] #views :is(.bubble, .reply .md-p, .reply .md-h, .reply .md-
+@@ -3815,3 +4018,66 @@ html[data-dir="rtl"] #views :is(.bubble, .reply .md-p, .reply .md-h, .reply .md-
  ::-webkit-scrollbar-thumb:hover {
    background-color: rgba(255, 255, 255, 0.3);
  }
@@ -8191,10 +8276,10 @@ index 11f0065..adb9039 100644
 +      : h("div", { class: "int-card" }, backButton(sectionTitle(openSection), onBack), h("div", { class: "gh-empty", text: t("Check token permissions to load this section.") }));
  }
 diff --git a/windows/src/views/integrations.ts b/windows/src/views/integrations.ts
-index 4932b60..d64906a 100644
+index 3aa8375..0cf6060 100644
 --- a/windows/src/views/integrations.ts
 +++ b/windows/src/views/integrations.ts
-@@ -10,7 +10,7 @@ import { State, type AgentTask } from "../core/state";
+@@ -8,7 +8,7 @@ import { State, type AgentTask } from "../core/state";
  import { Bridge } from "../core/bridge";
  import { isComingSoon, pillDefinition } from "../core/pills";
  import { refreshHookPills } from "../island/integrations";
@@ -8203,7 +8288,7 @@ index 4932b60..d64906a 100644
  import { githubDetail, githubPulseCard, type ForgeCardOptions } from "./github";
  import { N_, language, t } from "../i18n/i18n";
  
-@@ -479,10 +479,11 @@ export function renderIntegrationCard(task: AgentTask, hooks: IntegrationCardHoo
+@@ -500,10 +500,11 @@ export function renderIntegrationCard(task: AgentTask, hooks: IntegrationCardHoo
    if (task.id === "integration_github") {
      const d = get(task.id);
      const pulse = readPulse(d);
@@ -8218,6 +8303,77 @@ index 4932b60..d64906a 100644
      }
    }
    if (task.id === "integration_gitlab") {
+diff --git a/windows/src/views/launch.ts b/windows/src/views/launch.ts
+index eb48fd0..c2fe9cc 100644
+--- a/windows/src/views/launch.ts
++++ b/windows/src/views/launch.ts
+@@ -52,6 +52,16 @@ export function buildLaunch(actions: ViewActions): ViewHost {
+   let failed = false;
+   let menuOpen = false;
+   let busy = false;
++  let picking = false;
++  let visible = false;
++  let holding = false;
++
++  function syncHold() {
++    const hold = visible && (picking || input.value.trim().length > 0);
++    if (holding === hold) return;
++    holding = hold;
++    actions.holdOpen(hold, "launch");
++  }
+ 
+   function setMenu(open: boolean) {
+     menuOpen = open;
+@@ -86,10 +96,17 @@ export function buildLaunch(actions: ViewActions): ViewHost {
+ 
+   /** Another folder, in the system's picker. The island stays open meanwhile. */
+   async function chooseFolder() {
++    if (picking) return;
+     if (menuOpen) setMenu(false);
+-    actions.holdOpen(true);
+-    const picked = await Bridge.pickFolder(Launch.folder);
+-    actions.holdOpen(input.value.trim().length > 0);
++    picking = true;
++    syncHold();
++    let picked: string | null;
++    try {
++      picked = await Bridge.pickFolder(Launch.folder);
++    } finally {
++      picking = false;
++      syncHold();
++    }
+     if (picked) Launch.choose(picked);
+     failed = false;
+     sync();
+@@ -117,7 +134,7 @@ export function buildLaunch(actions: ViewActions): ViewHost {
+     }
+     input.value = "";
+     failed = false;
+-    actions.holdOpen(false);
++    syncHold();
+     actions.launched();
+   }
+ 
+@@ -126,7 +143,7 @@ export function buildLaunch(actions: ViewActions): ViewHost {
+     setMenu(!menuOpen);
+   });
+   send.addEventListener("click", () => void start());
+-  input.addEventListener("input", () => actions.holdOpen(input.value.trim().length > 0));
++  input.addEventListener("input", syncHold);
+   input.addEventListener("keydown", (e) => {
+     const key = (e as KeyboardEvent).key;
+     if (key === "Enter") {
+@@ -149,6 +166,10 @@ export function buildLaunch(actions: ViewActions): ViewHost {
+   return {
+     el,
+     sync,
++    setVisible(on) {
++      visible = on;
++      syncHold();
++    },
+     // The island calls it each time the card comes up: a fresh hint, the
+     // field and not the menu.
+     focus() {
 diff --git a/windows/src/views/spotify.ts b/windows/src/views/spotify.ts
 index 27fc2e5..ad093f2 100644
 --- a/windows/src/views/spotify.ts
@@ -8705,7 +8861,7 @@ index 0000000..dc967e0
 +  };
 +}
 diff --git a/windows/src/views/views.ts b/windows/src/views/views.ts
-index d29f9b6..a5f0b05 100644
+index c8ae800..5dbb94f 100644
 --- a/windows/src/views/views.ts
 +++ b/windows/src/views/views.ts
 @@ -1,3 +1,5 @@
@@ -8724,9 +8880,18 @@ index d29f9b6..a5f0b05 100644
  import { buildUpdate } from "./update";
 +import { buildUtilities } from "./utilities";
  import { buildWhatsNew } from "./whatsnew";
+ import { buildLaunch } from "./launch";
  import { buildSpotifyCard, buildSpotifyPill, type SpotifyPillHost } from "./spotify";
- import { SPOTIFY_ID } from "../core/spotify";
-@@ -68,6 +72,9 @@ export interface ViewActions {
+@@ -63,7 +67,7 @@ export interface ViewActions {
+   /** The island takes the keyboard (a text field in a card) or gives it back. */
+   keyboard(on: boolean): void;
+   /** Something is being typed in a card: the island stays open until it is sent or cleared. */
+-  holdOpen(on: boolean): void;
++  holdOpen(on: boolean, source?: "launch"): void;
+   /** A Claude Code session was started from the launch card: Mochi is pleased, the island folds. */
+   launched(): void;
+ }
+@@ -71,6 +75,9 @@ export interface ViewActions {
  export interface ViewHost {
    el: HTMLElement;
    sync(): void;
@@ -8736,28 +8901,32 @@ index d29f9b6..a5f0b05 100644
    /** Called when the view becomes active, for views with a text field. */
    focus?(): void;
    /** Called every frame while the view is on screen. True = needs another frame. */
-@@ -118,9 +125,11 @@ function stack(padLeft: number, padRight: number, ...children: Node[]): HTMLElem
+@@ -121,6 +128,7 @@ function stack(padLeft: number, padRight: number, ...children: Node[]): HTMLElem
  
  export function buildHeader(actions: ViewActions): ViewHost {
    const tabHome = h("button", { class: "tab", title: tl("Overview"), onclick: () => go("overview") }, svg(ICONS.house, 17));
 +  const tabRoom = h("button", { class: "tab", title: tl("Agent room"), "aria-label": tl("Agent room"), onclick: () => go("agents") }, svg("M2 4h8v7H2zM14 4h8v7h-8zM5 11h2v4H5zM17 11h2v4h-2zM1 16h10v2H1zM13 16h10v2H13z", 14));
    const tabChat = h("button", { class: "tab", title: tl("Ask"), onclick: () => go("prompt") }, svg(ICONS.bubbleRound, 19));
    const tabDrop = h("button", { class: "tab", title: tl("Drop"), onclick: () => go("upload") }, svg(ICONS.plus, 16));
+   // A new Claude Code session, in a project, from here (Mac: the terminal tab).
+@@ -130,6 +138,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
+     svg(ICONS.terminal, 17, { stroke: 1.7 }),
+   );
  
 +  const utilitiesBtn = h("button", { class: "tab utilities-tab", text: "Utilidades", onclick: () => { if (!State.pendingApproval) go("utilities"); } });
    const gearBtn = h("button", { title: tl("Settings"), onclick: () => go("settings") }, svg(ICONS.gearLine, 18, { stroke: 1.6 }));
    const soundBtn = h("button", { title: tl("Mute"), onclick: () => actions.toggleSound() }, svg(ICONS.speakerLine, 18, { stroke: 1.6 }));
    // Folds back to the compact island now, without waiting for the timer (the
-@@ -140,7 +149,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
+@@ -149,7 +158,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
    const el = h(
      "div",
      { id: "header" },
--    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop),
-+    h("div", { class: "tabs" }, tabHome, tabRoom, tabChat, tabDrop, utilitiesBtn),
+-    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop, tabLaunch),
++    h("div", { class: "tabs" }, tabHome, tabRoom, tabChat, tabDrop, tabLaunch, utilitiesBtn),
      h("div", { class: "header-actions" }, planPills, gearBtn, soundBtn, closeBtn),
    );
    const headerActions = el.lastElementChild as HTMLElement;
-@@ -149,7 +158,11 @@ export function buildHeader(actions: ViewActions): ViewHost {
+@@ -158,7 +167,11 @@ export function buildHeader(actions: ViewActions): ViewHost {
      el,
      sync() {
        const v = State.view;
@@ -8768,8 +8937,8 @@ index d29f9b6..a5f0b05 100644
 +      tabRoom.classList.toggle("on", v === "agents");
        tabChat.classList.toggle("on", v === "prompt");
        tabDrop.classList.toggle("on", v === "upload");
-       gearBtn.classList.toggle("on", v === "settings");
-@@ -195,6 +208,11 @@ function buildOverview(actions: ViewActions): ViewHost {
+       tabLaunch.classList.toggle("on", v === "launch");
+@@ -205,6 +218,11 @@ function buildOverview(actions: ViewActions): ViewHost {
      activeDiffId = diffId;
      State.notify();
    });
@@ -8781,7 +8950,7 @@ index d29f9b6..a5f0b05 100644
    const who = h("div", { class: "who" });
    const tickerBody = h("div", { class: "card-body" }, who, ticker.el);
    const leftBody = h("div", { class: "left-body" });
-@@ -314,6 +332,7 @@ function buildOverview(actions: ViewActions): ViewHost {
+@@ -324,6 +342,7 @@ function buildOverview(actions: ViewActions): ViewHost {
        const task = State.focusTask;
        if (task?.id !== lastFocus) {
          lastFocus = task?.id ?? null;
@@ -8789,7 +8958,7 @@ index d29f9b6..a5f0b05 100644
          detailOpen = false;
          activeDiffId = null;
          cardKey = "";
-@@ -377,6 +396,12 @@ function buildOverview(actions: ViewActions): ViewHost {
+@@ -387,6 +406,12 @@ function buildOverview(actions: ViewActions): ViewHost {
              text: `${Math.min(task.stepIndex + 1, task.steps.length)}/${task.steps.length}`,
            }));
          }
@@ -8802,15 +8971,15 @@ index d29f9b6..a5f0b05 100644
          ticker.sync(task);
        } else if (task && task.id === SPOTIFY_ID) {
          // Its own card for every state: playing, idle, not installed.
-@@ -571,6 +596,7 @@ function buildApproval(actions: ViewActions): ViewHost {
+@@ -585,6 +610,7 @@ function buildApproval(actions: ViewActions): ViewHost {
        // is the command, the file path or the URL being authorised, not just the
        // name of the tool asking.
        code.textContent = State.pendingApproval?.command || State.pendingApproval?.tool || "…";
 +      code.title = code.textContent;
-       // Two buttons, built once. Rebuilding them between a mouse-down and a
-       // mouse-up would swallow the click, and there is nothing left to vary:
-       // "Always" is gone until the remembered-rules list exists to back it.
-@@ -846,6 +872,7 @@ export function buildViews(
+       // Two buttons, built once per kind of card. Rebuilding them between a
+       // mouse-down and a mouse-up would swallow the click. "Always" is gone until
+       // the remembered-rules list exists to back it. Antigravity waits on the card:
+@@ -865,6 +891,7 @@ export function buildViews(
  ): Map<IslandViewName, ViewHost> {
    const map = new Map<IslandViewName, ViewHost>();
    map.set("overview", buildOverview(actions));
@@ -8818,7 +8987,7 @@ index d29f9b6..a5f0b05 100644
    map.set("empty", buildEmpty(actions));
    map.set("approval", buildApproval(actions));
    map.set("question", buildQuestion(actions));
-@@ -853,6 +880,7 @@ export function buildViews(
+@@ -872,6 +899,7 @@ export function buildViews(
    map.set("finished", buildFinished(actions));
    map.set("confused", buildConfused());
    map.set("note", buildNote());
@@ -8827,13 +8996,165 @@ index d29f9b6..a5f0b05 100644
    map.set("prompt", buildPrompt(onChatHeightChange));
    map.set("upload", buildUpload());
 diff --git a/windows/src/whats-new/whats-new.json b/windows/src/whats-new/whats-new.json
-index e98f0d5..d217098 100644
+index 0d7c080..888eb59 100644
 --- a/windows/src/whats-new/whats-new.json
 +++ b/windows/src/whats-new/whats-new.json
-@@ -1,6 +1,647 @@
+@@ -1,6 +1,151 @@
  {
    "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
    "releases": [
++    {
++      "version": "0.6.0-sendoa.1",
++      "items": [
++        {
++          "icon": "shield",
++          "title": {
++            "en": "Approve Antigravity and OpenCode",
++            "zh-Hans": "批准 Antigravity 和 OpenCode",
++            "hi": "Antigravity और OpenCode को मंज़ूरी",
++            "es": "Aprueba Antigravity y OpenCode",
++            "ar": "وافق على Antigravity وOpenCode",
++            "fr": "Approuve Antigravity et OpenCode",
++            "bn": "Antigravity ও OpenCode অনুমোদন",
++            "pt-BR": "Aprove o Antigravity e o OpenCode",
++            "ru": "Одобряйте Antigravity и OpenCode",
++            "id": "Setujui Antigravity dan OpenCode",
++            "de": "Antigravity und OpenCode freigeben",
++            "tr": "Antigravity ve OpenCode'u onayla",
++            "ko": "Antigravity와 OpenCode 승인",
++            "ja": "Antigravity と OpenCode を承認"
++          },
++          "detail": {
++            "en": "Their requests wait for your Allow or Deny on the island.",
++            "zh-Hans": "它们的请求会在岛上等你允许或拒绝。",
++            "hi": "उनके अनुरोध आइलैंड पर आपकी अनुमति या इनकार का इंतज़ार करते हैं।",
++            "es": "Sus solicitudes esperan tu Permitir o Denegar en la isla.",
++            "ar": "طلباتهما تنتظر سماحك أو رفضك على الجزيرة.",
++            "fr": "Leurs demandes attendent ton Autoriser ou Refuser sur l'île.",
++            "bn": "তাদের অনুরোধ আইল্যান্ডে আপনার অনুমতি বা প্রত্যাখ্যানের অপেক্ষা করে।",
++            "pt-BR": "Os pedidos deles esperam seu Permitir ou Negar na ilha.",
++            "ru": "Их запросы ждут вашего «Разрешить» или «Отклонить» на острове.",
++            "id": "Permintaannya menunggu Izinkan atau Tolak darimu di island.",
++            "de": "Ihre Anfragen warten auf der Insel auf dein Erlauben oder Ablehnen.",
++            "tr": "İstekleri adada İzin ver ya da Reddet'i bekler.",
++            "ko": "요청이 아일랜드에서 허용 또는 거부를 기다립니다.",
++            "ja": "リクエストがアイランドであなたの許可か拒否を待ちます。"
++          }
++        },
++        {
++          "icon": "terminal",
++          "title": {
++            "en": "Start a session from the island",
++            "zh-Hans": "从岛上直接开始会话",
++            "hi": "आइलैंड से सत्र शुरू करें",
++            "es": "Inicia una sesión desde la isla",
++            "ar": "ابدأ جلسة من الجزيرة",
++            "fr": "Lance une session depuis l'île",
++            "bn": "আইল্যান্ড থেকে সেশন শুরু করুন",
++            "pt-BR": "Inicie uma sessão pela ilha",
++            "ru": "Новая сессия прямо с острова",
++            "id": "Mulai sesi dari island",
++            "de": "Eine Sitzung von der Insel starten",
++            "tr": "Adadan oturum başlat",
++            "ko": "아일랜드에서 세션 시작",
++            "ja": "アイランドからセッションを開始"
++          },
++          "detail": {
++            "en": "Pick a project, say what to do: your terminal opens with Claude Code and your words.",
++            "zh-Hans": "选个项目，说出要做的事：终端会带着 Claude Code 和你的话打开。",
++            "hi": "प्रोजेक्ट चुनें, बताएँ क्या करना है: टर्मिनल Claude Code और आपके शब्दों के साथ खुलता है।",
++            "es": "Elige un proyecto, di qué hacer: tu terminal se abre con Claude Code y tus palabras.",
++            "ar": "اختر مشروعًا وقل ما المطلوب: تفتح الطرفية مع Claude Code وكلماتك.",
++            "fr": "Choisis un projet, dis quoi faire : ton terminal s'ouvre avec Claude Code et tes mots.",
++            "bn": "প্রজেক্ট বেছে কী করতে হবে বলুন: টার্মিনাল Claude Code আর আপনার কথা নিয়ে খোলে।",
++            "pt-BR": "Escolha um projeto, diga o que fazer: o terminal abre com o Claude Code e suas palavras.",
++            "ru": "Выберите проект и скажите, что сделать: терминал откроется с Claude Code и вашими словами.",
++            "id": "Pilih proyek, katakan tugasnya: terminal terbuka dengan Claude Code dan kata-katamu.",
++            "de": "Projekt wählen, Aufgabe sagen: Dein Terminal öffnet sich mit Claude Code und deinen Worten.",
++            "tr": "Bir proje seç, ne yapılacağını söyle: terminal Claude Code ve sözlerinle açılır.",
++            "ko": "프로젝트를 고르고 할 일을 말하면 Claude Code와 함께 터미널이 열립니다.",
++            "ja": "プロジェクトを選んで頼むと、Claude Code とあなたの言葉でターミナルが開きます。"
++          }
++        },
++        {
++          "icon": "download",
++          "title": {
++            "en": "Drop a file on a session",
++            "zh-Hans": "把文件拖到会话上",
++            "hi": "फ़ाइल को सत्र पर छोड़ें",
++            "es": "Suelta un archivo en una sesión",
++            "ar": "أفلت ملفًا على جلسة",
++            "fr": "Lâche un fichier sur une session",
++            "bn": "সেশনের ওপর ফাইল ছাড়ুন",
++            "pt-BR": "Solte um arquivo numa sessão",
++            "ru": "Бросьте файл на сессию",
++            "id": "Jatuhkan file ke sesi",
++            "de": "Eine Datei auf eine Sitzung ziehen",
++            "tr": "Bir dosyayı oturuma bırak",
++            "ko": "파일을 세션에 놓기",
++            "ja": "ファイルをセッションにドロップ"
++          },
++          "detail": {
++            "en": "Let go on a session in the drop card: the file lands in its prompt.",
++            "zh-Hans": "在投放卡片上松开到某个会话：文件就进入它的提示里。",
++            "hi": "ड्रॉप कार्ड में किसी सत्र पर छोड़ें: फ़ाइल उसके प्रॉम्प्ट में पहुँचती है।",
++            "es": "Suéltalo sobre una sesión en la tarjeta: el archivo llega a su prompt.",
++            "ar": "أفلته على جلسة في بطاقة الإفلات: يصل الملف إلى موجّهها.",
++            "fr": "Lâche-le sur une session de la carte de dépôt : le fichier arrive dans son prompt.",
++            "bn": "ড্রপ কার্ডে কোনো সেশনের ওপর ছাড়ুন: ফাইলটি তার প্রম্পটে পৌঁছায়।",
++            "pt-BR": "Solte sobre uma sessão no cartão: o arquivo chega ao prompt dela.",
++            "ru": "Отпустите над сессией в карточке: файл попадёт в её запрос.",
++            "id": "Lepaskan di sebuah sesi pada kartu: file masuk ke prompt-nya.",
++            "de": "Auf einer Sitzung der Ablagekarte loslassen: Die Datei landet in ihrem Prompt.",
++            "tr": "Bırakma kartındaki bir oturumun üstüne bırak: dosya onun komutuna girer.",
++            "ko": "드롭 카드의 세션 위에 놓으면 파일이 그 프롬프트로 들어갑니다.",
++            "ja": "ドロップカードのセッションで離すと、ファイルがそのプロンプトに入ります。"
++          }
++        },
++        {
++          "icon": "phone",
++          "title": {
++            "en": "Start Claude Code from your phone",
++            "zh-Hans": "用手机启动 Claude Code",
++            "hi": "फ़ोन से Claude Code शुरू करें",
++            "es": "Inicia Claude Code desde tu teléfono",
++            "ar": "شغّل Claude Code من هاتفك",
++            "fr": "Lance Claude Code depuis ton téléphone",
++            "bn": "ফোন থেকে Claude Code চালু করুন",
++            "pt-BR": "Inicie o Claude Code pelo celular",
++            "ru": "Запускайте Claude Code с телефона",
++            "id": "Mulai Claude Code dari ponselmu",
++            "de": "Claude Code vom Handy starten",
++            "tr": "Claude Code'u telefonundan başlat",
++            "ko": "휴대폰에서 Claude Code 시작",
++            "ja": "スマホから Claude Code を開始"
++          },
++          "detail": {
++            "en": "With Coucou for Android 0.6.0. Off by default: Settings → Android phone.",
++            "zh-Hans": "需要 Coucou Android 0.6.0。默认关闭：设置 → Android 手机。",
++            "hi": "Coucou Android 0.6.0 के साथ। डिफ़ॉल्ट रूप से बंद: सेटिंग्स → Android फ़ोन।",
++            "es": "Con Coucou para Android 0.6.0. Desactivado por defecto: Ajustes → Teléfono Android.",
++            "ar": "مع Coucou لـ Android 0.6.0. متوقف افتراضيًا: الإعدادات ← هاتف Android.",
++            "fr": "Avec Coucou pour Android 0.6.0. Désactivé par défaut : Réglages → Téléphone Android.",
++            "bn": "Coucou Android 0.6.0 দিয়ে। ডিফল্টভাবে বন্ধ: সেটিংস → Android ফোন।",
++            "pt-BR": "Com o Coucou para Android 0.6.0. Desligado por padrão: Ajustes → Celular Android.",
++            "ru": "С Coucou для Android 0.6.0. По умолчанию выключено: Настройки → Телефон Android.",
++            "id": "Dengan Coucou untuk Android 0.6.0. Mati secara bawaan: Pengaturan → Ponsel Android.",
++            "de": "Mit Coucou für Android 0.6.0. Standardmäßig aus: Einstellungen → Android-Telefon.",
++            "tr": "Android için Coucou 0.6.0 ile. Varsayılan olarak kapalı: Ayarlar → Android telefon.",
++            "ko": "Android용 Coucou 0.6.0과 함께. 기본값은 꺼짐: 설정 → Android 휴대폰.",
++            "ja": "Android 版 Coucou 0.6.0 で。初期設定はオフ：設定 → Android スマートフォン。"
++          }
++        }
++      ]
++    },
+     {
+       "version": "0.6.0",
+       "items": [
+@@ -146,6 +291,271 @@
+         }
+       ]
+     },
 +    {
 +      "version": "0.5.9-sendoa.4",
 +      "items": [
@@ -9099,6 +9420,13 @@ index e98f0d5..d217098 100644
 +        }
 +      ]
 +    },
+     {
+       "version": "0.5.9",
+       "items": [
+@@ -697,6 +1107,382 @@
+         }
+       ]
+     },
 +    {
 +      "version": "0.5.3-sendoa.7",
 +      "items": [
@@ -9361,7 +9689,7 @@ index e98f0d5..d217098 100644
 +            "tr": "Bir bakışta saat ve tarih"
 +          },
 +          "detail": {
-+            "en": "Keeps the closed island visible. A two-line clock beside Mochi and the mini agents. Requests and important alerts keep priority.",
++            "en": "Keeps the island visible with a two-line clock. Requests and important alerts keep priority.",
 +            "zh-Hans": "收起后仍保持显示。Mochi 和迷你智能体旁的双行时钟。请求和重要提醒优先显示。",
 +            "hi": "बंद आइलैंड दिखाई देता रहता है। मोची और छोटे एजेंटों के साथ दो पंक्तियों वाली घड़ी। अनुरोध और ज़रूरी सूचनाएँ पहले दिखती हैं।",
 +            "es": "La isla cerrada permanece visible. Reloj en dos líneas junto a Mochi y los miniagentes. Las solicitudes y los avisos importantes mantienen la prioridad.",
@@ -9476,10 +9804,10 @@ index e98f0d5..d217098 100644
 +      ]
 +    },
      {
-       "version": "0.5.9",
+       "version": "0.5.3",
        "items": [
 diff --git a/windows/src/whats-new/whats-new.ts b/windows/src/whats-new/whats-new.ts
-index 305554e..4ca019e 100644
+index d8ef38b..104e2ee 100644
 --- a/windows/src/whats-new/whats-new.ts
 +++ b/windows/src/whats-new/whats-new.ts
 @@ -186,6 +186,7 @@ export function showsUpdateHint(waiting: boolean, state: BotStateName, pending:
@@ -9764,10 +10092,10 @@ index 98f65c5..0cbeb63 100644
    answers.chat_send = () => new Promise((resolve) => (finish = resolve));
 diff --git a/windows/tests/closed-dance.test.mjs b/windows/tests/closed-dance.test.mjs
 new file mode 100644
-index 0000000..f810670
+index 0000000..271e330
 --- /dev/null
 +++ b/windows/tests/closed-dance.test.mjs
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +import { test, mock } from 'node:test';
 +import assert from 'node:assert/strict';
 +import { installFakeDom } from './fakedom.mjs';
@@ -9788,6 +10116,7 @@ index 0000000..f810670
 +  island.views = new Map();
 +  island.viewsEl = dom.root();
 +  island.uploadCanvas = { el: dom.root() };
++  island.sessionDrop = { sync() {} };
 +  island.engine.dancingLevel = 1;
 +  island.engine.setDancing(true);
 +  island.drawBot = dt => {
@@ -10484,7 +10813,7 @@ index 0000000..b944148
 +serde = { version = "1", features = ["derive"] }
 +serde_json = { version = "1", features = ["preserve_order"] }
 diff --git a/windows/tests/hooks.test.mjs b/windows/tests/hooks.test.mjs
-index 0768ac2..e222fdb 100644
+index e6ccc62..cfb2ad9 100644
 --- a/windows/tests/hooks.test.mjs
 +++ b/windows/tests/hooks.test.mjs
 @@ -1,3 +1,4 @@
@@ -10492,7 +10821,7 @@ index 0768ac2..e222fdb 100644
  // Claude Code hook events → island state (src/island/hooks.ts), driven through
  // the real bridge: events come in the way Rust emits them, and what the island
  // answers is read from the commands it invokes.
-@@ -155,11 +156,11 @@ test("an unknown event changes nothing", () => {
+@@ -165,11 +166,11 @@ test("an unknown event changes nothing", () => {
  
  // ── Stop ──────────────────────────────────────────────────────────────────────
  
@@ -10506,7 +10835,7 @@ index 0768ac2..e222fdb 100644
    seconds(5.1);
    assert.equal(task().state, "finished");
    seconds(0.1);
-@@ -181,12 +182,12 @@ test("a session finishing behind another pill only badges its own, for 5.2 s", (
+@@ -191,12 +192,12 @@ test("a session finishing behind another pill only badges its own, for 5.2 s", (
    assert.equal(task().pillBadge, null);
  });
  
@@ -10521,7 +10850,7 @@ index 0768ac2..e222fdb 100644
    seconds(5.2);
    assert.equal(State.focusId, "integration_n8n");
    State.settings.alertsFromAllPills = false;
-@@ -204,10 +205,10 @@ test("alertsFromAllPills: while the island is open the alert's pill keeps the fr
+@@ -214,10 +215,10 @@ test("alertsFromAllPills: while the island is open the alert's pill keeps the fr
    assert.equal(State.focusId, "integration_n8n");
  });
  
@@ -10534,8 +10863,8 @@ index 0768ac2..e222fdb 100644
    State.setFocus("integration_n8n");
    hook({ hook_event_name: "StopFailure" });
    assert.equal(task().pillBadge, "error");
-@@ -279,6 +280,14 @@ test("an agent's permission request is declined, never shown as Claude Code's",
-   }
+@@ -312,6 +313,14 @@ test("an Antigravity command Coucou puts on the card waits there on its own pill
+   assert.equal(State.pendingApproval, null);
  });
  
 +test("Codex MCP requests show the paths and scopes being authorised", () => {
@@ -10546,10 +10875,10 @@ index 0768ac2..e222fdb 100644
 +  assert.deepEqual(sent("approval_decision"), [], "showing a request never approves it");
 +});
 +
- test("Codex, Copilot CLI and Muse Code get the card on their own pill", () => {
-   for (const agent of ["codex", "copilot", "muse"]) {
+ test("Codex, Copilot CLI, Muse Code and OpenCode get the card on their own pill", () => {
+   for (const agent of ["codex", "copilot", "muse", "opencode"]) {
      State.pendingApproval = null;
-@@ -497,7 +506,7 @@ test("the card names the most specific thing the tool carries", () => {
+@@ -530,7 +539,7 @@ test("the card names the most specific thing the tool carries", () => {
    assert.equal(target("Bash", { command: "rm -rf build", file_path: "x" }), "Bash · rm -rf build");
    assert.equal(target("WebFetch", { url: "https://example.com" }), "WebFetch · https://example.com");
    assert.equal(target("Task", { prompt: "do it" }), "Task · do it");
@@ -10558,7 +10887,7 @@ index 0768ac2..e222fdb 100644
    assert.equal(target(undefined, undefined), "Tool");
  });
  
-@@ -876,3 +885,53 @@ test("Antigravity questions without usable text still alert with a translated la
+@@ -909,3 +918,53 @@ test("Antigravity questions without usable text still alert with a translated la
    assert.equal(asked.length, 5);
    assert.ok(asked.every((request) => request === "alert:overview"));
  });
@@ -10650,6 +10979,34 @@ index 0000000..bd5f619
 +    assert.equal(draw(), 'idle');
 +  } finally { Object.assign(State, saved); }
 +});
+diff --git a/windows/tests/launch.test.mjs b/windows/tests/launch.test.mjs
+index 50c2b0f..93cc9de 100644
+--- a/windows/tests/launch.test.mjs
++++ b/windows/tests/launch.test.mjs
+@@ -137,10 +137,23 @@ function card() {
+   State.view = "launch";
+   const view = buildLaunch(actions);
+   view.el.querySelector(".chat-input").value = ""; // a real field starts empty
++  view.setVisible?.(true);
+   view.sync();
+   return { view, did, $: (cls) => view.el.querySelector(cls) };
+ }
+ 
++test("leaving the launcher releases its draft's hold and returning restores it", () => {
++  const { view, did, $ } = card();
++  const input = $(".chat-input");
++  input.value = "add tests";
++  input.fire("input");
++  view.setVisible(false);
++  assert.deepEqual(did.hold, [true, false]);
++  assert.equal(input.value, "add tests");
++  view.setVisible(true);
++  assert.deepEqual(did.hold, [true, false, true]);
++});
++
+ test("Enter starts Claude Code in the chosen folder with what was typed, then the island folds", async () => {
+   Launch.projects = ["/srv/site", "/srv/api"];
+   Launch.folder = "/srv/site";
 diff --git a/windows/tests/pill-colors.test.mjs b/windows/tests/pill-colors.test.mjs
 index c228887..838df38 100644
 --- a/windows/tests/pill-colors.test.mjs

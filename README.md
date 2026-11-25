@@ -2,7 +2,7 @@
 
 Apariencia EVA-01 aplicada a isla, Hub, ajustes, módulos y Mochi: fondos oscuros, morado y verde vivo. Conserva los colores personalizados de los módulos. Al recoger la isla, el Mochi principal conserva el blanco/gris original.
 
-Setup de **Coucou 0.5.9-sendoa.4** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.5.9, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
+Setup de **Coucou 0.6.0-sendoa.1** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.6.0, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
 
 
 ## Así se ve
@@ -37,7 +37,7 @@ Incluye:
 - Reloj orbital compatible con música; controles MPRIS según capacidades reales y línea temporal solo cuando hay posición conocida. Borde vivo para actividad y solicitudes; movimiento reducido respetado.
 - Conserva el hotfix .5 de tamaño y zoom entre pantallas de distinta escala.
 
-- Base Linux 0.5.9: incorpora el cierre configurable y las mejoras oficiales hasta 0.5.9, incluidos GitLab/Gitea, WhatsApp experimental y la pantalla de novedades. Añade música compacta con carátula, título, artista y onda animada; al pausar vuelve al compacto tras un segundo. Con el reloj activado, la isla cerrada permanece visible. El reloj optativo muestra hora y fecha en dos líneas, con Mochi y miniagentes 2×2. Las solicitudes y alertas conservan la prioridad.
+- Base Linux 0.6.0: conserva el cierre configurable y las mejoras anteriores, incluidos GitLab/Gitea, WhatsApp experimental y la pantalla de novedades. Añade música compacta con carátula, título, artista y onda animada; al pausar vuelve al compacto tras un segundo. Con el reloj activado, la isla cerrada permanece visible. El reloj optativo muestra hora y fecha en dos líneas, con Mochi y miniagentes 2×2. Las solicitudes y alertas conservan la prioridad.
 - Avisos optativos de nuevas versiones del fork `XFunBox/coucou-setup`; el enlace abre su release para actualizar conservando las personalizaciones.
 
 - Sala EVA-01 ampliada (880 × 480): el agente principal y sus subagentes reales de Codex, con rol, modelo, esfuerzo, última herramienta y relación padre/hijo. La isla abre su vista habitual; la oficina se abre desde la pestaña «Sala de agentes». Pulsar un nodo muestra su ficha; el excedente se abre con el botón +N. Al salir el cursor se recoge al notch en 0,6 s; mantiene las solicitudes pendientes. En compacto muestra cuántos subagentes siguen activos.
@@ -150,6 +150,6 @@ Procedencia:
 
 Resultados y límites de las pruebas: [VERIFICATION.md](VERIFICATION.md).
 
-- [Código base oficial de Coucou](https://github.com/Louis-CFM/coucou/tree/74363634b037108393e450428e5f207515c2c29b).
+- [Código base oficial de Coucou](https://github.com/Louis-CFM/coucou/tree/7a0b736e3a93b8622acd446c36642e61ca859474).
 - [Codex CLI 0.159.2](https://github.com/openai/codex/releases/tag/rust-v0.159.2).
 - [Hooks de Codex](https://learn.chatgpt.com/docs/hooks).
