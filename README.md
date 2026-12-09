@@ -2,7 +2,7 @@
 
 Apariencia EVA-01 aplicada a isla, Hub, ajustes, módulos y Mochi: fondos oscuros, morado y verde vivo. Conserva los colores personalizados de los módulos. Al recoger la isla, el Mochi principal conserva el blanco/gris original.
 
-Setup de **Coucou 0.6.0-sendoa.1** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.6.0, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
+Setup de **Coucou 0.7.0-sendoa.3** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.7.0, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
 
 
 ## Así se ve
@@ -25,12 +25,17 @@ Capturas de la personalización EVA-01. Coucou y el personaje Mochi son de Louis
 
 Incluye:
 
+- En **Agentes**, los nodos y enlaces confirmados se animan mientras Codex registra actividad. El mapa se actualiza aproximadamente cada segundo mientras está abierto. Al abrir un agente, **Seguir en directo** muestra la última acción disponible. Puedes seleccionar una anterior y volver al directo.
+
 - Detalle de actividad de Codex: lecturas, ediciones, comandos y estados; selección de archivos, diffs y salida acotada cuando Codex los comunica. Funciona para el agente principal y sus subagentes disponibles.
 - Mochi principal blanco/gris original con la isla recogida, sin tinte de actividad ni traje; ojos e insignias conservan el estado. Mochis compactos más pequeños.
 - Al parar la música y recoger la isla, el Mochi termina la transición del baile y recupera su postura de reposo.
 - Al compactar o cerrar la isla mientras Mochi baila, se evita que quede un fotograma congelado encima del personaje.
 
 - Utilidades compactas con accesos a Terminal, Carpeta personal y Obsidian; vuelta con Atrás o Escape.
+- **Avisos** reúne las aprobaciones, preguntas, tareas terminadas y errores que Coucou observa en Codex. Los avisos y la vista de actividad permiten abrir el chat correspondiente en la app de escritorio. Los avisos recientes se conservan durante la ejecución de Coucou.
+- El detalle de cuota muestra cuándo se reinicia cada ventana. En **Utilidades**, **Proyectos** permite volver al último chat local de cada proyecto y **Diagnóstico** muestra el backend de la isla, las pantallas y las herramientas disponibles.
+- En **Utilidades → Capturas**, puedes seleccionar una región con Spectacle y volver a abrir las imágenes guardadas en `Imágenes/Coucou`. **Ocultar isla al compartir** se activa manualmente. Para recuperar la isla, usa **Volver a mostrar la isla** en el menú de Coucou de la bandeja de Plasma.
 - Música limitada a Spotifast y Spotify, con prioridad para Spotifast. Al cerrar ambos, la tarjeta queda sin reproductor y no selecciona Chrome ni otros servicios MPRIS.
 
 - Anillos de cuota disponible y barras restauradas en el detalle de Codex, con ventanas y reinicios reales; avisos compactos priorizados; historial de hasta 20 eventos por sesión y constelación de agentes reales con navegación.
@@ -38,6 +43,7 @@ Incluye:
 - Conserva el hotfix .5 de tamaño y zoom entre pantallas de distinta escala.
 
 - Base Linux 0.6.0: conserva el cierre configurable y las mejoras anteriores, incluidos GitLab/Gitea, WhatsApp experimental y la pantalla de novedades. Añade música compacta con carátula, título, artista y onda animada; al pausar vuelve al compacto tras un segundo. Con el reloj activado, la isla cerrada permanece visible. El reloj optativo muestra hora y fecha en dos líneas, con Mochi y miniagentes 2×2. Las solicitudes y alertas conservan la prioridad.
+- Base Linux 0.7.0 con el foco por atajo en Wayland y el canvas de tamaño estable de WebKitGTK. La captura del teclado se conserva al volver de Utilidades y se libera al plegar. El reloj reserva ancho para la píldora Claude cuando se muestra junto a él.
 - Avisos optativos de nuevas versiones del fork `XFunBox/coucou-setup`; el enlace abre su release para actualizar conservando las personalizaciones.
 
 - Sala EVA-01 ampliada (880 × 480): el agente principal y sus subagentes reales de Codex, con rol, modelo, esfuerzo, última herramienta y relación padre/hijo. La isla abre su vista habitual; la oficina se abre desde la pestaña «Sala de agentes». Pulsar un nodo muestra su ficha; el excedente se abre con el botón +N. Al salir el cursor se recoge al notch en 0,6 s; mantiene las solicitudes pendientes. En compacto muestra cuántos subagentes siguen activos.
@@ -150,6 +156,6 @@ Procedencia:
 
 Resultados y límites de las pruebas: [VERIFICATION.md](VERIFICATION.md).
 
-- [Código base oficial de Coucou](https://github.com/Louis-CFM/coucou/tree/7a0b736e3a93b8622acd446c36642e61ca859474).
+- [Código base oficial de Coucou](https://github.com/Louis-CFM/coucou/tree/dadb071c628a2db068616592d031f5fc3459b52f).
 - [Codex CLI 0.159.2](https://github.com/openai/codex/releases/tag/rust-v0.159.2).
 - [Hooks de Codex](https://learn.chatgpt.com/docs/hooks).

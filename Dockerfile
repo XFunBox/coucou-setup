@@ -31,6 +31,7 @@ RUN cargo test --manifest-path tests/github-rust/Cargo.toml --target-dir /app/gi
 RUN cargo build --locked --release -p coucou-hook
 RUN cargo test --locked --workspace --release
 RUN dbus-run-session -- cargo test --locked --workspace --release spotify -- --ignored --test-threads=1
+COPY NotchBuddy/Assets.xcassets/Room /app/NotchBuddy/Assets.xcassets/Room
 RUN npm run tauri -- build --config src-tauri/tauri.linux.conf.json --no-bundle
 RUN mkdir -p /out && cp target/release/coucou target/release/coucou-hook /out/ \
  && cp /app/LICENSE /app/LICENSE-ASSETS.md /app/LICENSE-ANDROID /out/ \

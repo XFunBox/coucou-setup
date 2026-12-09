@@ -1,3 +1,13 @@
+# Verificación — 2026-12-09 — Linux 0.7.0-sendoa.3
+
+- Fuente Linux 0.7.0 fijada en `dadb071c628a2db068616592d031f5fc3459b52f`. Se verificaron los SHA-256 de la fuente y el parche y se contrastaron 101 rutas con el código de la compilación local.
+- Pasaron 711 pruebas Node en la versión final, además de TypeScript, Vite, el validador de Novedades y la compilación Tauri release. En la revisión anterior de la misma base pasaron 693 pruebas Rust de la aplicación, 39 del relé, seis MPRIS en D-Bus privado y diez del instalador.
+- WebKitGTK en KWin virtual comprobó con datos de prueba que los nodos y enlaces se animan, conservan su identidad y dejan de animarse al terminar la actividad. Las pruebas automatizadas cubren el seguimiento del detalle del agente y la selección del historial.
+- En una sesión KDE Plasma Wayland se comprobó la actualización, el arranque por la unidad habitual, la superficie layer-shell, el socket y la integridad de los binarios. La configuración, los hooks, las preferencias Flow, los accesos, los atajos y el inicio automático se conservaron. Se verificó la restauración de la copia en seco.
+- Se comprobó la recepción de un aviso de fin y que el menú de Plasma permite ocultar y recuperar la isla. Para vuelta al chat, tarjeta de cuota, lanzador de proyectos, capturas y diagnóstico, la evidencia se limita a las pruebas automatizadas.
+
+---
+
 # Verificación — 2026-11-25 — Linux 0.6.0
 
 Versión **0.6.0-sendoa.1**, sobre el commit oficial `7a0b736e3a93b8622acd446c36642e61ca859474`. Conserva las personalizaciones de 0.5.9-sendoa.4, incluida la corrección del fotograma congelado de Mochi.

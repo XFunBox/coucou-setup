@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.7.0-sendoa.3 — 2026-12-09
+
+- Constelación de Codex en directo. Los nodos mantienen sus posiciones y los enlaces confirmados se animan mientras el agente trabaja. Se respeta el movimiento reducido.
+- El detalle sigue la última acción comunicada por Codex. Seleccionar una acción anterior pausa ese seguimiento y el botón «Seguir en directo» lo reanuda.
+
+## 0.7.0-sendoa.2 — 2026-12-09
+
+- Bandeja de avisos de Codex, enlace al chat exacto y tarjeta con el reinicio de cada ventana de cuota.
+- Proyectos recientes de Codex, capturas de región con Spectacle y diagnóstico de la isla desde Utilidades.
+- Modo manual para ocultar la isla mientras compartes pantalla. El menú de la bandeja de Plasma permite recuperarla.
+
+## 0.7.0-sendoa.1 — 2026-12-09
+
+- Actualiza la base a Coucou Linux 0.7.0 y conserva las personalizaciones.
+- Mantiene Mochi centrado con el canvas estable al plegar y con escala fraccionaria.
+- Conserva la captura del teclado obtenida por atajo al salir de Utilidades hasta plegar la isla.
+- Reserva ancho para el reloj y la píldora Claude cuando se muestran juntos.
+
 ## 0.6.0-sendoa.1 — 2026-11-25
 
 - Actualiza la base a Coucou Linux 0.6.0 conservando las personalizaciones existentes.

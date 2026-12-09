@@ -1,9 +1,9 @@
 {
-  "version": "0.6.0-sendoa.1",
-  "upstreamCommit": "7a0b736e3a93b8622acd446c36642e61ca859474",
-  "sourceUrl": "https://codeload.github.com/Louis-CFM/coucou/tar.gz/7a0b736e3a93b8622acd446c36642e61ca859474",
-  "sourceSha256": "eeeb6325a8502a9f8974fe97ff15d7a6b5a15a44af65cb5a783e5d495706dd1b",
-  "patchSha256": "7a484ea97cc8440cf5e8e6e764177c1e0392fe5f38d469a9c1bc7000b28e0503",
+  "version": "0.7.0-sendoa.3",
+  "upstreamCommit": "dadb071c628a2db068616592d031f5fc3459b52f",
+  "sourceUrl": "https://codeload.github.com/Louis-CFM/coucou/tar.gz/dadb071c628a2db068616592d031f5fc3459b52f",
+  "sourceSha256": "77dedf2749b3ec319e207bd582b62e5bb4d1ff111ae48aa75e9420f7e593890d",
+  "patchSha256": "bcad7d8c185852123bec1196ff96077a1c8c9cce0e04ee5f75f1def5c221714f",
   "nodeImage": "node:22.23.3-bookworm-slim",
   "rustImage": "rust:1.99-bookworm"
 }
