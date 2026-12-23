@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.8.4-sendoa.1 — 2026-12-23
+
+- Actualiza la base a Coucou Linux 0.8.4 con las mejoras oficiales de Memoria y su gráfico.
+- Conserva EVA-01, la actividad y el chat de Codex, Guardian, las cuotas, las utilidades de Plasma y la selección Spotifast/Spotify.
+- En Linux, el historial automático de Memoria → Copias se activa desde su interruptor y guarda la elección. La acción manual para guardar una copia sigue disponible.
+
 ## 0.7.0-sendoa.3 — 2026-12-09
 
 - Constelación de Codex en directo. Los nodos mantienen sus posiciones y los enlaces confirmados se animan mientras el agente trabaja. Se respeta el movimiento reducido.

@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 252cf86..d62dae7 100644
+index be713085b008532f053cea77067271b32fbbc92c..6563bec25c0eb1caafa291dc09614f6919bf815c 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -1,5 +1,34 @@
@@ -36,26 +36,27 @@ index 252cf86..d62dae7 100644
 +
  ## Unreleased
  
- <!-- Kept for the release that comes out with Botan, the device, and the iPhone app's 3.0 (Coucou & Botan):
+ - **Chat from your Android phone through your Mac** *(macOS, GitHub build)* — with its own switch, off by default: the phone talks to the model your Mac's chat uses, with the Mac's key, which never leaves it. Text only
 diff --git a/README.md b/README.md
-index 288f185..bd8452f 100644
+index 48c596d5a113ae022dbce68958817fc382ce8633..47fdb4b1831665eece2d07e5d74757f4b25bfd93 100644
 --- a/README.md
 +++ b/README.md
-@@ -225,6 +225,12 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
+@@ -226,6 +226,13 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
  
  | Windows & Linux | Date | Highlights |
  |---------|------|------------|
++| 0.8.4-sendoa.1 (Linux fork) | Dec 23, 2026 | Official Linux 0.8.4 with the Sendoa customizations |
 +| 0.7.0-sendoa.1 (Linux fork) | Dec 9, 2026 | Official Linux 0.7.0 with the Sendoa customizations |
 +| 0.6.0-sendoa.1 (Linux fork) | Nov 25, 2026 | Official Linux 0.6.0 with the existing Sendoa customizations |
 +| 0.5.9-sendoa.1 (Linux fork) | Nov 4, 2026 | Linux 0.5.9 with EVA-01, Codex IPC, grouped quotas, compact clock/music and logical sizing retained |
 +| 0.5.3-sendoa.4 (Linux fork) | Oct 29, 2026 | Live agent border with reduced-motion support |
 +| 0.5.3-sendoa.3 (Linux fork) | Oct 29, 2026 | Keep the compact clock visible after agents finish |
 +| 0.5.3-sendoa.2 (Linux fork) | Oct 29, 2026 | Compact music with artwork and waveform, persistent two-line clock and MPRIS fallback |
- | 0.7.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.7.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.7.0) | Dec 4, 2026 | Mochi's room, the Wardrobe with 26 skins, nine new outfits, the island on GNOME, Zed on Hyprland, a pill click opens the agent's window, a window that no longer keeps a CPU core busy |
- | 0.6.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.6.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0) | Nov 21, 2026 | Start a Claude Code session from the island or from your Android phone, drop a file on a session, approve Antigravity and OpenCode, Botan founders list |
- | 0.5.9 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.9) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.9) | Nov 3, 2026 | The island never disappears (Mochi or the time when closed), ✕ to fold it, dictation keeps your language, your own dictation key, silence while you speak |
+ | 0.8.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4) | Dec 15, 2026 | The memory no longer spends your Claude limit unasked, Connect for Claude Code on Windows, a readable Graph |
+ | 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | Dec 10, 2026 | The Graph shows on every graphics card, Memory's reading depth, Connect for Claude Code fixed |
+ | 0.8.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2) | Dec 10, 2026 | Settings › Phone laid out like the Mac's |
 diff --git a/scripts/test-whats-new.py b/scripts/test-whats-new.py
-index 686f5f1..f20e5e5 100755
+index 686f5f198c0787b4b97ca23a5b6fca56e929ff4a..f20e5e54bceb6a734093158a8ca12b0b093d3e4f 100755
 --- a/scripts/test-whats-new.py
 +++ b/scripts/test-whats-new.py
 @@ -53,7 +53,7 @@ def windows_langs():
@@ -80,81 +81,74 @@ index 686f5f1..f20e5e5 100755
      if versions != sorted(versions, key=vkey, reverse=True):
          fail(f"newest first, please: {versions}")
 diff --git a/windows/Cargo.lock b/windows/Cargo.lock
-index 8af044e..7ed3ee1 100644
+index b7cc3f7dd2fccb2388989aea85e1f93ca8611db7..68dad73a2b3635bb589612ee6aefa20b7fb91c74 100644
 --- a/windows/Cargo.lock
 +++ b/windows/Cargo.lock
 @@ -804,7 +804,7 @@ dependencies = [
  
  [[package]]
  name = "coucou"
--version = "0.7.0"
-+version = "0.7.0-sendoa.3"
+-version = "0.8.4"
++version = "0.8.4-sendoa.1"
  dependencies = [
   "arboard",
-  "cpal",
-@@ -841,7 +841,7 @@ dependencies = [
+  "clipboard-win",
+@@ -842,7 +842,7 @@ dependencies = [
  
  [[package]]
  name = "coucou-hook"
--version = "0.7.0"
-+version = "0.7.0-sendoa.3"
+-version = "0.8.4"
++version = "0.8.4-sendoa.1"
  dependencies = [
   "libc",
   "serde_json",
 diff --git a/windows/Cargo.toml b/windows/Cargo.toml
-index 0115cda..2821fe0 100644
+index 8d2825890a472244b4adb78296524f86341386c1..fc11c2b21edc9e4a4218f0e07ecc5f792a2c4dd2 100644
 --- a/windows/Cargo.toml
 +++ b/windows/Cargo.toml
 @@ -3,7 +3,7 @@ members = ["src-tauri", "hook"]
  resolver = "2"
  
  [workspace.package]
--version = "0.7.0"
-+version = "0.7.0-sendoa.3"
+-version = "0.8.4"
++version = "0.8.4-sendoa.1"
  edition = "2021"
  license = "MIT"
  
 diff --git a/windows/package-lock.json b/windows/package-lock.json
-index 00597d8..7479684 100644
+index c91e2513216e0bb146ece4fd58e77647f52b3ae5..5b1f4212f50253270f8d1e590baf2af3e2d819ea 100644
 --- a/windows/package-lock.json
 +++ b/windows/package-lock.json
 @@ -1,12 +1,12 @@
  {
    "name": "coucou-windows",
--  "version": "0.7.0",
-+  "version": "0.7.0-sendoa.3",
+-  "version": "0.8.4",
++  "version": "0.8.4-sendoa.1",
    "lockfileVersion": 3,
    "requires": true,
    "packages": {
      "": {
        "name": "coucou-windows",
--      "version": "0.7.0",
-+      "version": "0.7.0-sendoa.3",
+-      "version": "0.8.4",
++      "version": "0.8.4-sendoa.1",
        "dependencies": {
          "@tauri-apps/api": "^2"
        },
 diff --git a/windows/package.json b/windows/package.json
-index c7d20e2..8c7e73b 100644
+index 33562351a7e374a695aad0f710d5a38df9080705..d525680aeeb9ea69aba08edabcdbbefa3e67ad22 100644
 --- a/windows/package.json
 +++ b/windows/package.json
-@@ -1,13 +1,13 @@
+@@ -1,7 +1,7 @@
  {
    "name": "coucou-windows",
    "private": true,
--  "version": "0.7.0",
-+  "version": "0.7.0-sendoa.3",
+-  "version": "0.8.4",
++  "version": "0.8.4-sendoa.1",
    "type": "module",
    "scripts": {
      "dev": "vite",
-     "build": "tsc --noEmit && vite build",
-     "preview": "vite preview",
--    "test": "node --import ./tests/setup.mjs --test \"tests/**/*.test.mjs\"",
-+    "test": "node --experimental-transform-types --import ./tests/setup.mjs --test \"tests/**/*.test.mjs\"",
-     "icons": "node scripts/gen-icons.mjs",
-     "tauri": "tauri",
-     "predev": "cargo build --release -p coucou-hook",
 diff --git a/windows/settings.html b/windows/settings.html
-index e2c8a8b..a406038 100644
+index e2c8a8b507b19261d5a08c8c6cf3c7ef862cf8bc..a406038566a7192082cf720d86a8d87bfda7d80f 100644
 --- a/windows/settings.html
 +++ b/windows/settings.html
 @@ -5,7 +5,7 @@
@@ -166,9 +160,140 @@ index e2c8a8b..a406038 100644
      <div id="hub"><p style="padding: 24px">Loading…</p></div>
      <script type="module" src="/src/settings/main.ts"></script>
    </body>
+diff --git a/windows/src-tauri/src/clips.rs b/windows/src-tauri/src/clips.rs
+index 6ec016712072f6f8204d013b278ee70af79ea431..2dbf2ad351b6afd0943d52662f2870a2752e97f2 100644
+--- a/windows/src-tauri/src/clips.rs
++++ b/windows/src-tauri/src/clips.rs
+@@ -2,14 +2,15 @@
+ //
+ // The last copies stay in memory only (never on disk) and go when Coucou quits; Keep saves one in
+ // Coucou's folder (clips/kept.json). What password managers mark as not to be watched and Coucou's
+-// own pastes (Flow) are left out. A kept text can be summed up or corrected by Claude, the way
++// own pastes (Flow) are left out where the platform exposes those markers. A kept text
++// can be summed up or corrected by Claude, the way
+ // Flow cleans up a dictation (your key, or your own Claude Code).
+ //
+ // The clipboard is glanced at once a second, only while the watch is on: on Windows its sequence
+ // number, nothing read until it changes; on Linux its text, compared with the last one.
+ 
+ use std::collections::HashSet;
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+@@ -85,8 +86,11 @@ fn kept_file() -> PathBuf {
+     dir().join("kept.json")
+ }
+ 
+-fn watch_file() -> PathBuf {
+-    dir().join("watch-off")
++// Linux requires an explicit opt-in; keep the existing opt-out marker elsewhere.
++const WATCHING_BY_DEFAULT: bool = !cfg!(target_os = "linux");
++
++fn watch_file(dir: &Path) -> PathBuf {
++    dir.join(if WATCHING_BY_DEFAULT { "watch-off" } else { "watch-on" })
+ }
+ 
+ fn now_ms() -> u64 {
+@@ -100,9 +104,13 @@ fn new_id() -> String {
+     format!("{:x}-{:x}", now_ms(), *n)
+ }
+ 
+-/// On unless turned off (as on the Mac).
++/// The watcher is off on Linux until explicitly enabled in Memory → Copies.
+ pub fn watching() -> bool {
+-    !watch_file().exists()
++    watching_in(&dir())
++}
++
++fn watching_in(dir: &Path) -> bool {
++    WATCHING_BY_DEFAULT != watch_file(dir).is_file()
+ }
+ 
+ fn load_kept() -> Vec<Clip> {
+@@ -153,8 +161,16 @@ pub fn push_recent(recent: &mut Vec<Clip>, clip: Clip) {
+ fn add(text: String) {
+     let app = crate::flow::os::foreground_app().map(|(_, name)| name);
+     let clip = Clip { id: new_id(), text, date: now_ms(), app, summary: None, corrected: None };
+-    with(|k| push_recent(&mut k.recent, clip));
+-    changed();
++    let saved = with(|k| {
++        if !watching() {
++            return false;
++        }
++        push_recent(&mut k.recent, clip);
++        true
++    });
++    if saved {
++        changed();
++    }
+ }
+ 
+ // ── Watching ────────────────────────────────────────────────────────────────
+@@ -238,21 +254,28 @@ fn secret_on_clipboard() -> bool {
+ // ── Keeping ─────────────────────────────────────────────────────────────────
+ 
+ pub fn set_watching(on: bool) -> Result<(), String> {
+-    let _ = std::fs::create_dir_all(dir());
+-    if on {
+-        match std::fs::remove_file(watch_file()) {
+-            Ok(()) => {}
+-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+-            Err(e) => return Err(e.to_string()),
+-        }
+-    } else {
+-        std::fs::write(watch_file(), b"").map_err(|e| e.to_string())?;
++    set_watching_in(&dir(), on).map_err(|e| e.to_string())?;
++    if !on {
+         with(|k| k.recent.clear());
+     }
+     changed();
+     Ok(())
+ }
+ 
++fn set_watching_in(dir: &Path, on: bool) -> std::io::Result<()> {
++    let marker = watch_file(dir);
++    if on == WATCHING_BY_DEFAULT {
++        match std::fs::remove_file(marker) {
++            Ok(()) => Ok(()),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
++            Err(e) => Err(e),
++        }
++    } else {
++        std::fs::create_dir_all(dir)?;
++        std::fs::write(marker, b"")
++    }
++}
++
+ pub fn keep(id: &str) {
+     with(|k| {
+         let Some(i) = k.recent.iter().position(|c| c.id == id) else { return };
+@@ -385,6 +408,21 @@ mod tests {
+         Clip { id: text.into(), text: text.into(), date: 0, app: None, summary: None, corrected: None }
+     }
+ 
++    #[cfg(target_os = "linux")]
++    #[test]
++    fn clipboard_history_requires_explicit_opt_in_on_linux() {
++        let dir = std::env::temp_dir().join(format!("coucou-clip-watch-{}-{}", std::process::id(), now_ms()));
++        std::fs::create_dir(&dir).unwrap();
++        assert!(!watching_in(&dir));
++        std::fs::write(dir.join("watch-off"), b"").unwrap();
++        assert!(!watching_in(&dir));
++        set_watching_in(&dir, true).unwrap();
++        assert!(watching_in(&dir));
++        set_watching_in(&dir, false).unwrap();
++        assert!(!watching_in(&dir));
++        std::fs::remove_dir_all(&dir).unwrap();
++    }
++
+     #[test]
+     fn the_newest_copy_comes_first_once_and_the_list_stays_short() {
+         let mut recent = Vec::new();
 diff --git a/windows/src-tauri/src/codex_agents.rs b/windows/src-tauri/src/codex_agents.rs
 new file mode 100644
-index 0000000..1aa3453
+index 0000000000000000000000000000000000000000..1aa34536edf94dfb63dd85707575454eb52d4ff7
 --- /dev/null
 +++ b/windows/src-tauri/src/codex_agents.rs
 @@ -0,0 +1,567 @@
@@ -741,7 +866,7 @@ index 0000000..1aa3453
 +}
 diff --git a/windows/src-tauri/src/codex_chat.rs b/windows/src-tauri/src/codex_chat.rs
 new file mode 100644
-index 0000000..a89d4fa
+index 0000000000000000000000000000000000000000..a89d4fa822a8b3a1e2e5502a87a33f06303e2b6a
 --- /dev/null
 +++ b/windows/src-tauri/src/codex_chat.rs
 @@ -0,0 +1,724 @@
@@ -1470,7 +1595,7 @@ index 0000000..a89d4fa
 +    }
 +}
 diff --git a/windows/src-tauri/src/codex_plan.rs b/windows/src-tauri/src/codex_plan.rs
-index 9a8ab12..411d490 100644
+index 9a8ab12207201cd46d2b6b9eabbb468f9d9e8479..411d490f204d4228ac892bf144929e4d0df96b1d 100644
 --- a/windows/src-tauri/src/codex_plan.rs
 +++ b/windows/src-tauri/src/codex_plan.rs
 @@ -128,6 +128,7 @@ pub fn first_answer(reader: impl BufRead) -> Option<Value> {
@@ -1496,7 +1621,7 @@ index 9a8ab12..411d490 100644
          assert!(kept.get("account").is_none());
      }
 diff --git a/windows/src-tauri/src/desktop.rs b/windows/src-tauri/src/desktop.rs
-index 3290752..a8cf094 100644
+index 32907522bb7128bfe1930d883663453949abc9ca..a8cf0944d53c15248b37c308e4d1ba8a2b990899 100644
 --- a/windows/src-tauri/src/desktop.rs
 +++ b/windows/src-tauri/src/desktop.rs
 @@ -995,8 +995,8 @@ mod tests {
@@ -1511,7 +1636,7 @@ index 3290752..a8cf094 100644
      }
  
 diff --git a/windows/src-tauri/src/github.rs b/windows/src-tauri/src/github.rs
-index f1b2907..a59485e 100644
+index f1b2907c5446f36936507df887e49be8d7709ce8..a59485e863ef6e72d286d9db2cad5d23104212d4 100644
 --- a/windows/src-tauri/src/github.rs
 +++ b/windows/src-tauri/src/github.rs
 @@ -93,6 +93,90 @@ pub struct GitHubPulse {
@@ -1634,7 +1759,7 @@ index f1b2907..a59485e 100644
          json!({
            "data": {
 diff --git a/windows/src-tauri/src/hooks.rs b/windows/src-tauri/src/hooks.rs
-index 22a09d6..711f6f9 100644
+index 22a09d6ad78f65a79eff967d4d9df9b91fc301e4..711f6f9a86e8f0ec07942b18a2ed61aa5c8f3e91 100644
 --- a/windows/src-tauri/src/hooks.rs
 +++ b/windows/src-tauri/src/hooks.rs
 @@ -395,6 +395,11 @@ pub fn ensure_hook_exe(app: &AppHandle) {
@@ -1650,7 +1775,7 @@ index 22a09d6..711f6f9 100644
              candidates.push(parent.join("../release").join(platform::HOOK_EXE));
              // Belt and braces: where the old glob form used to land it.
 diff --git a/windows/src-tauri/src/integrations.rs b/windows/src-tauri/src/integrations.rs
-index 99ad0ee..3136325 100644
+index 99ad0eeb176249075c6ff9c1206cc36e4934557b..31363250d9bf562790634cf6ebc5b50c7a7eaa95 100644
 --- a/windows/src-tauri/src/integrations.rs
 +++ b/windows/src-tauri/src/integrations.rs
 @@ -17,7 +17,7 @@ use serde_json::{json, Value};
@@ -1898,7 +2023,7 @@ index 99ad0ee..3136325 100644
      };
      if had_data {
 diff --git a/windows/src-tauri/src/island.rs b/windows/src-tauri/src/island.rs
-index 16b96fd..68d91d6 100644
+index 16b96fd8efae3555bc9f859616c520b776290da7..68d91d6f94bd60e06a0d73af1ed18eb0ed9ae3ca 100644
 --- a/windows/src-tauri/src/island.rs
 +++ b/windows/src-tauri/src/island.rs
 @@ -10,15 +10,16 @@ use std::sync::{Arc, Condvar, Mutex};
@@ -1991,10 +2116,10 @@ index 16b96fd..68d91d6 100644
          }
      }
 diff --git a/windows/src-tauri/src/lib.rs b/windows/src-tauri/src/lib.rs
-index 39284e0..4f65afe 100644
+index 2f6436a3b09a5a93bd2f90c98f8c70ce235ae528..fa049dd1f8eecae17bf97b43a2adae1f443760a7 100644
 --- a/windows/src-tauri/src/lib.rs
 +++ b/windows/src-tauri/src/lib.rs
-@@ -8,6 +8,8 @@ mod chat;
+@@ -10,6 +10,8 @@ mod chat;
  mod claude;
  mod claude_code;
  mod cli_relay;
@@ -2003,7 +2128,7 @@ index 39284e0..4f65afe 100644
  mod codex_plan;
  mod config_file;
  mod desktop;
-@@ -33,8 +35,10 @@ mod pipe;
+@@ -35,8 +37,10 @@ mod pipe;
  mod platform;
  #[cfg(target_os = "linux")]
  mod portal;
@@ -2014,7 +2139,7 @@ index 39284e0..4f65afe 100644
  mod session_window;
  mod settings;
  mod shortcuts;
-@@ -216,6 +220,42 @@ fn focus_window(app: AppHandle, focused: bool) {
+@@ -221,6 +225,42 @@ fn focus_window(app: AppHandle, focused: bool) {
      }
  }
  
@@ -2057,7 +2182,7 @@ index 39284e0..4f65afe 100644
  /// A keyboard shortcut opened the island: it keeps the keyboard until it folds.
  #[tauri::command]
  fn grab_keyboard(app: AppHandle) {
-@@ -239,6 +279,12 @@ fn reposition(app: AppHandle, shared: State<Shared>) {
+@@ -244,6 +284,12 @@ fn reposition(app: AppHandle, shared: State<Shared>) {
  fn fit_zoom(app: AppHandle, dpr: f64) -> bool {
      let Some(win) = island::window(&app) else { return false };
      let scale = win.scale_factor().unwrap_or(1.0);
@@ -2070,7 +2195,7 @@ index 39284e0..4f65afe 100644
      static ZOOM: std::sync::Mutex<f64> = std::sync::Mutex::new(1.0);
      let mut zoom = ZOOM.lock().unwrap();
      if let Some(new_zoom) = island::calculate_zoom_correction(*zoom, scale, dpr) {
-@@ -571,6 +617,78 @@ async fn codex_plan_usage() -> Option<serde_json::Value> {
+@@ -576,6 +622,78 @@ async fn codex_plan_usage() -> Option<serde_json::Value> {
      tauri::async_runtime::spawn_blocking(codex_plan::read).await.ok().flatten()
  }
  
@@ -2149,16 +2274,16 @@ index 39284e0..4f65afe 100644
  #[tauri::command]
  fn approval_decision(app: AppHandle, request_id: String, decision: String) {
      recap::record_decision(&app, &request_id, &decision);
-@@ -965,6 +1083,8 @@ pub fn run() {
-         .manage(recap::load())
-         .invoke_handler(tauri::generate_handler![
-             boot,
+@@ -1107,6 +1225,8 @@ pub fn run() {
+             clips_rework,
+             clips_apply_correction,
+             clips_drop_correction,
 +            quick_actions::list_quick_actions,
 +            quick_actions::run_quick_action,
              mail::mail_refresh,
              mail::mail_more,
              mail::mail_search,
-@@ -1011,6 +1131,20 @@ pub fn run() {
+@@ -1153,6 +1273,20 @@ pub fn run() {
              status_line_preview,
              status_line_apply,
              codex_plan_usage,
@@ -2180,7 +2305,7 @@ index 39284e0..4f65afe 100644
              approval_answer,
              approval_ack,
 diff --git a/windows/src-tauri/src/main.rs b/windows/src-tauri/src/main.rs
-index 1893b83..c2b2983 100644
+index 1893b835cb298677fd4d7163bd3ce8b8f4d85a17..c2b2983fd805b4127c3697e2b215ed1796fa367c 100644
 --- a/windows/src-tauri/src/main.rs
 +++ b/windows/src-tauri/src/main.rs
 @@ -2,5 +2,19 @@
@@ -2204,7 +2329,7 @@ index 1893b83..c2b2983 100644
      coucou_lib::run()
  }
 diff --git a/windows/src-tauri/src/platform/linux.rs b/windows/src-tauri/src/platform/linux.rs
-index b85c4c0..8e689e4 100644
+index b85c4c01ad8c6f57a0abdbe42f9f9639af6f3e72..8e689e499fb691d931b48e1f83fef69f52b11297 100644
 --- a/windows/src-tauri/src/platform/linux.rs
 +++ b/windows/src-tauri/src/platform/linux.rs
 @@ -560,12 +560,16 @@ pub fn make_non_activating(win: &WebviewWindow) {
@@ -2228,7 +2353,7 @@ index b85c4c0..8e689e4 100644
                  apply_input_region(&w, *INPUT_REGION.lock().unwrap());
 diff --git a/windows/src-tauri/src/quick_actions.rs b/windows/src-tauri/src/quick_actions.rs
 new file mode 100644
-index 0000000..c1e7347
+index 0000000000000000000000000000000000000000..c1e73476e4786b77a9ac8ba01007335633dc8957
 --- /dev/null
 +++ b/windows/src-tauri/src/quick_actions.rs
 @@ -0,0 +1,159 @@
@@ -2393,7 +2518,7 @@ index 0000000..c1e7347
 +}
 diff --git a/windows/src-tauri/src/sendoa_tools.rs b/windows/src-tauri/src/sendoa_tools.rs
 new file mode 100644
-index 0000000..abcc59e
+index 0000000000000000000000000000000000000000..abcc59ed5540dd1e5048ea0eef16cd3841558e33
 --- /dev/null
 +++ b/windows/src-tauri/src/sendoa_tools.rs
 @@ -0,0 +1,429 @@
@@ -2827,7 +2952,7 @@ index 0000000..abcc59e
 +    }
 +}
 diff --git a/windows/src-tauri/src/spotify.rs b/windows/src-tauri/src/spotify.rs
-index cb008bf..50539bd 100644
+index cb008bf2fe6e81718fadb273165c562ad32b71c2..50539bdd2951eb6a842a0d4d3964553d66e6225a 100644
 --- a/windows/src-tauri/src/spotify.rs
 +++ b/windows/src-tauri/src/spotify.rs
 @@ -2,13 +2,15 @@
@@ -3859,7 +3984,7 @@ index cb008bf..50539bd 100644
          assert_eq!(json["track"]["id"], "spotify:track:ID1");
          assert!(json["track"].get("objectPath").is_none());
 diff --git a/windows/src-tauri/src/tray.rs b/windows/src-tauri/src/tray.rs
-index a43d477..92a5e5c 100644
+index a43d477f0fb08b79381212073649952e42a29d3f..92a5e5c3186e95df1b46360342a86a152ae98c37 100644
 --- a/windows/src-tauri/src/tray.rs
 +++ b/windows/src-tauri/src/tray.rs
 @@ -26,6 +26,8 @@ const ITEMS: [(&str, &str); 6] = [
@@ -3913,7 +4038,7 @@ index a43d477..92a5e5c 100644
  pub fn retitle(app: &AppHandle) {
      let Some(items) = app.try_state::<Items>() else { return };
 diff --git a/windows/src-tauri/src/update.rs b/windows/src-tauri/src/update.rs
-index 2b3304c..68fb16d 100644
+index 2b3304c2db60199638c278d36e6db940137e58e1..68fb16db052ea0f32def2652fdd9decab1dbb922 100644
 --- a/windows/src-tauri/src/update.rs
 +++ b/windows/src-tauri/src/update.rs
 @@ -5,7 +5,7 @@
@@ -4058,22 +4183,34 @@ index 2b3304c..68fb16d 100644
      #[test]
      fn versions_compare_as_numbers() {
          assert!(is_newer("0.10.0", "0.9.3"));
+diff --git a/windows/src-tauri/src/yandex_music.rs b/windows/src-tauri/src/yandex_music.rs
+index cfc164331af3252ccee8a1167e11fbcba816dd5c..a9268f87e16adc35164b815bb7f16b6435db1a63 100644
+--- a/windows/src-tauri/src/yandex_music.rs
++++ b/windows/src-tauri/src/yandex_music.rs
+@@ -763,6 +763,7 @@ mod tests {
+             shuffle: false,
+             repeat: false,
+             volume: 40,
++            ..PlayerState::default()
+         };
+         let json = serde_json::to_value(&state).unwrap();
+         assert_eq!(json["running"], true);
 diff --git a/windows/src-tauri/tauri.conf.json b/windows/src-tauri/tauri.conf.json
-index d226b1e..3511e34 100644
+index 88b38efa4081552e4db1410b5186bbaf0376ed69..a4bc205ea4831fc464b56fd070969256e95f0256 100644
 --- a/windows/src-tauri/tauri.conf.json
 +++ b/windows/src-tauri/tauri.conf.json
 @@ -1,7 +1,7 @@
  {
    "$schema": "https://schema.tauri.app/config/2",
    "productName": "Coucou",
--  "version": "0.7.0",
-+  "version": "0.7.0-sendoa.3",
+-  "version": "0.8.4",
++  "version": "0.8.4-sendoa.1",
    "identifier": "fr.louisraille.coucou",
    "build": {
      "beforeDevCommand": "npm run dev",
 diff --git a/windows/src/core/agent-room.ts b/windows/src/core/agent-room.ts
 new file mode 100644
-index 0000000..1958171
+index 0000000000000000000000000000000000000000..19581718fb22a80eef6e8d21d26874e987e4db9d
 --- /dev/null
 +++ b/windows/src/core/agent-room.ts
 @@ -0,0 +1,36 @@
@@ -4114,10 +4251,10 @@ index 0000000..1958171
 +  return `${symbol} ${t(label)}`;
 +}
 diff --git a/windows/src/core/bridge.ts b/windows/src/core/bridge.ts
-index 67e7f86..24ec5d5 100644
+index 0e2f921056e49ead90742b054a828e2fad7fa0d7..71dbbd06212f44200b7347a590e1eb897934331d 100644
 --- a/windows/src/core/bridge.ts
 +++ b/windows/src/core/bridge.ts
-@@ -24,6 +24,29 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T |
+@@ -25,6 +25,29 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T |
    }
  }
  
@@ -4147,7 +4284,7 @@ index 67e7f86..24ec5d5 100644
  export interface BootInfo {
    settings: Settings;
    /** Logical screen rect of the monitor the island lives on. */
-@@ -214,6 +237,7 @@ export interface PhoneAnswersStatus {
+@@ -215,6 +238,7 @@ export interface PhoneAnswersStatus {
  
  export const Bridge = {
    boot: () => call<BootInfo>("boot"),
@@ -4155,7 +4292,7 @@ index 67e7f86..24ec5d5 100644
    /** The system's languages as the webview sees them, for Rust's own texts (i18n.rs). */
    setSystemLanguages: (languages: string[]) => call<void>("set_system_languages", { languages }),
  
-@@ -401,6 +425,12 @@ export const Bridge = {
+@@ -402,6 +426,12 @@ export const Bridge = {
  
    // ── Chat, files, secrets ──────────────────────────────────────────────────
    /** One chat turn. The API key and any file bytes never leave Rust. */
@@ -4168,7 +4305,7 @@ index 67e7f86..24ec5d5 100644
    chatSend: (query: string, context: ChatContext | null, mail = false) =>
      callOrThrow<{ text: string }>("chat_send", { query, context, mail }),
    chatReset: () => call<void>("chat_reset"),
-@@ -446,6 +476,8 @@ export const Bridge = {
+@@ -447,6 +477,8 @@ export const Bridge = {
  
    /** Tray → Pause. Stops the integration pollers, not just the island. */
    setPaused: (paused: boolean) => call<void>("set_paused", { paused }),
@@ -4179,7 +4316,7 @@ index 67e7f86..24ec5d5 100644
    /** How each global shortcut went when Rust last registered them. */
 diff --git a/windows/src/core/codex-flow.ts b/windows/src/core/codex-flow.ts
 new file mode 100644
-index 0000000..252e1e7
+index 0000000000000000000000000000000000000000..252e1e754dbf1c7e0560d62e7ace9457db2e110e
 --- /dev/null
 +++ b/windows/src/core/codex-flow.ts
 @@ -0,0 +1,31 @@
@@ -4216,7 +4353,7 @@ index 0000000..252e1e7
 +}
 diff --git a/windows/src/core/codex-notices.ts b/windows/src/core/codex-notices.ts
 new file mode 100644
-index 0000000..1bd7c56
+index 0000000000000000000000000000000000000000..1bd7c563b441c982de168411536f53eeb0ae8324
 --- /dev/null
 +++ b/windows/src/core/codex-notices.ts
 @@ -0,0 +1,85 @@
@@ -4306,7 +4443,7 @@ index 0000000..1bd7c56
 +
 +export const codexNotices = new CodexNotices();
 diff --git a/windows/src/core/github.ts b/windows/src/core/github.ts
-index f959afb..3bc0bbc 100644
+index f959afb55e4a0fa8d4246a98f11e8786083dbbcc..3bc0bbc4954f19f70dc4be755789b9cb9f6e17c9 100644
 --- a/windows/src/core/github.ts
 +++ b/windows/src/core/github.ts
 @@ -10,7 +10,22 @@ import { dayMonth, t, tn } from "../i18n/i18n";
@@ -4357,7 +4494,7 @@ index f959afb..3bc0bbc 100644
    const a = data.activity;
    if (!isObj(a) || !Array.isArray(a.weeks) || typeof a.total !== "number") return null;
 diff --git a/windows/src/core/layout.ts b/windows/src/core/layout.ts
-index d7c00a9..350a82a 100644
+index d7c00a9310feb63547dd25fd97dd0fe726c25d25..350a82ade7fb44c8bb534ffd511062133a4fe6e3 100644
 --- a/windows/src/core/layout.ts
 +++ b/windows/src/core/layout.ts
 @@ -5,6 +5,7 @@
@@ -4464,7 +4601,7 @@ index d7c00a9..350a82a 100644
        return "rgba(34,211,238,0.38)";
      case "indigo":
 diff --git a/windows/src/core/pill-colors.ts b/windows/src/core/pill-colors.ts
-index e6b990b..e28da2a 100644
+index e6b990b4974439d4458c91c1960747c71ca92928..e28da2a64628951d06516bfb612cfc9b7d1f86d0 100644
 --- a/windows/src/core/pill-colors.ts
 +++ b/windows/src/core/pill-colors.ts
 @@ -4,14 +4,14 @@
@@ -4487,7 +4624,7 @@ index e6b990b..e28da2a 100644
  
  /** "#RRGGBB" in upper case, or null for anything that is not six hex digits. */
 diff --git a/windows/src/core/plan.ts b/windows/src/core/plan.ts
-index 47bac31..7436ba4 100644
+index 47bac317c42e404b9d105744a0c5630ba88e97bf..7436ba4a58acc747094203a0dfcf397c27c53e69 100644
 --- a/windows/src/core/plan.ts
 +++ b/windows/src/core/plan.ts
 @@ -12,6 +12,8 @@
@@ -4596,7 +4733,7 @@ index 47bac31..7436ba4 100644
  
  /** What to show for a window: 0 once its reset time has passed. */
 diff --git a/windows/src/core/spotify.ts b/windows/src/core/spotify.ts
-index 47d7c20..26e8d1c 100644
+index 47d7c20149b95cc422113270153d275a75937145..26e8d1c3a426287ca307f8b0e9e7442941c92c60 100644
 --- a/windows/src/core/spotify.ts
 +++ b/windows/src/core/spotify.ts
 @@ -21,6 +21,17 @@ export interface SpotifyTrack {
@@ -4658,7 +4795,7 @@ index 47d7c20..26e8d1c 100644
  export const Spotify = {
    state: { ...IDLE_SPOTIFY } as SpotifyState,
 diff --git a/windows/src/core/state.ts b/windows/src/core/state.ts
-index 0f39ded..5df9ad5 100644
+index 4faeab132ab7e7f02501ecaf199e4bde6aec5073..f478b029e5b188cf639f2a2344055fbb3bf898f0 100644
 --- a/windows/src/core/state.ts
 +++ b/windows/src/core/state.ts
 @@ -1,6 +1,7 @@
@@ -4669,7 +4806,7 @@ index 0f39ded..5df9ad5 100644
  import type { EyeShape } from "../mochi/engine";
  import {
    DEFAULT_MAIN_PILL, HOST_OS, availablePills, orderPills, pillDefinition, sanitizeDeclared,
-@@ -18,6 +19,7 @@ export type AgentSource = "claudeCode" | "n8n" | "agent";
+@@ -19,6 +20,7 @@ export type AgentSource = "claudeCode" | "n8n" | "agent";
  export type PillBadge = "approval" | "finished" | "error";
  
  export interface AgentTask {
@@ -4677,7 +4814,7 @@ index 0f39ded..5df9ad5 100644
    id: string;
    name: string;
    color: string;
-@@ -233,6 +235,7 @@ class AppState {
+@@ -236,6 +238,7 @@ class AppState {
  
    isPinned = false;
    paused = false;
@@ -4685,7 +4822,7 @@ index 0f39ded..5df9ad5 100644
  
    uploadProgress = 0;
    uploadDuration = 2.4;
-@@ -303,7 +306,7 @@ class AppState {
+@@ -306,7 +309,7 @@ class AppState {
    }
  
    get effectiveState(): BotStateName {
@@ -4694,7 +4831,7 @@ index 0f39ded..5df9ad5 100644
    }
  
    /** Spotify plays on a declared pill: Mochi dances (Linux; never on Windows yet). */
-@@ -539,7 +542,8 @@ class AppState {
+@@ -547,7 +550,8 @@ class AppState {
     */
    defaultView(): IslandViewName {
      if (this.pendingApproval) return this.pendingApproval.questions ? "question" : "approval";
@@ -4706,7 +4843,7 @@ index 0f39ded..5df9ad5 100644
  
 diff --git a/windows/src/core/task-history.ts b/windows/src/core/task-history.ts
 new file mode 100644
-index 0000000..2205388
+index 0000000000000000000000000000000000000000..22053880523441b6b2b8bd1db842968157c32d18
 --- /dev/null
 +++ b/windows/src/core/task-history.ts
 @@ -0,0 +1,58 @@
@@ -4769,7 +4906,7 @@ index 0000000..2205388
 +
 +export const taskHistory = new TaskHistory();
 diff --git a/windows/src/hub/hero.ts b/windows/src/hub/hero.ts
-index b3b993a..20d853c 100644
+index 08ae742af13d623156a162304e89f529f966cea4..665921ba4497d715f5ee11403f8d788af9b66d03 100644
 --- a/windows/src/hub/hero.ts
 +++ b/windows/src/hub/hero.ts
 @@ -234,7 +234,7 @@ export function backdrop(canvas: HTMLCanvasElement, color: string, pointerFrom:
@@ -4790,7 +4927,7 @@ index b3b993a..20d853c 100644
    const engine = new BotEngine();
    engine.bodyColor = hexToRGB(color);
    engine.setState(state, true);
-@@ -544,7 +544,7 @@ export function glowCard(color: string, ...content: (HTMLElement | string)[]): H
+@@ -559,7 +559,7 @@ export function glowCard(color: string, ...content: (HTMLElement | string)[]): H
  }
  
  /** An empty page: a Mochi asleep, and a line. */
@@ -4800,7 +4937,7 @@ index b3b993a..20d853c 100644
    el.className = "hub-empty";
    const canvas = document.createElement("canvas");
 diff --git a/windows/src/hub/hub.css b/windows/src/hub/hub.css
-index a05e199..6b5399e 100644
+index 00890a6dda5bcf225a8586b16d697b684e3d2f52..f5a84970934664a13b6e5c15df2ba901e14495a0 100644
 --- a/windows/src/hub/hub.css
 +++ b/windows/src/hub/hub.css
 @@ -1,24 +1,26 @@
@@ -4843,7 +4980,7 @@ index a05e199..6b5399e 100644
    color: var(--hub-text);
    font: 400 13px/1.45 var(--font);
    -webkit-font-smoothing: antialiased;
-@@ -246,7 +248,7 @@ body.hub-window {
+@@ -462,7 +464,7 @@ body.hub-window {
    height: 32px;
    border-radius: 9px;
    background: transparent;
@@ -4852,7 +4989,7 @@ index a05e199..6b5399e 100644
    font: 500 13.5px var(--font);
    text-align: start;
  }
-@@ -264,7 +266,7 @@ body.hub-window {
+@@ -480,7 +482,7 @@ body.hub-window {
  }
  
  .hub-item:hover:not(:disabled) {
@@ -4861,7 +4998,7 @@ index a05e199..6b5399e 100644
    transform: none;
  }
  
-@@ -273,8 +275,8 @@ body.hub-window {
+@@ -489,8 +491,8 @@ body.hub-window {
  }
  
  .hub-item.on {
@@ -4872,7 +5009,7 @@ index a05e199..6b5399e 100644
    font-weight: 600;
  }
  
-@@ -289,7 +291,7 @@ body.hub-window {
+@@ -505,7 +507,7 @@ body.hub-window {
    gap: 8px;
    padding: 10px 12px;
    border-radius: 11px;
@@ -4881,7 +5018,7 @@ index a05e199..6b5399e 100644
    color: var(--hub-secondary);
    font-size: 12px;
    line-height: 1.3;
-@@ -358,7 +360,7 @@ body.hub-window {
+@@ -574,7 +576,7 @@ body.hub-window {
    border-radius: 18px;
    overflow: hidden;
    flex: 0 0 auto;
@@ -4890,7 +5027,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-hero.compact {
-@@ -404,7 +406,7 @@ body.hub-window {
+@@ -620,7 +622,7 @@ body.hub-window {
  
  .hub-hero p {
    font-size: 14px;
@@ -4899,7 +5036,7 @@ index a05e199..6b5399e 100644
    max-width: 420px;
  }
  
-@@ -473,7 +475,7 @@ body.hub-window {
+@@ -689,7 +691,7 @@ body.hub-window {
    display: inline-flex;
    align-items: center;
    border-radius: 7px;
@@ -4908,7 +5045,7 @@ index a05e199..6b5399e 100644
    white-space: nowrap;
  }
  
-@@ -481,7 +483,7 @@ button.hub-btn {
+@@ -697,7 +699,7 @@ button.hub-btn {
    border-radius: 10px;
    padding: 8px 14px;
    font: 600 12.5px var(--font);
@@ -4917,7 +5054,7 @@ index a05e199..6b5399e 100644
    color: var(--hub-text);
  }
  
-@@ -491,12 +493,13 @@ button.hub-btn.primary {
+@@ -707,12 +709,13 @@ button.hub-btn.primary {
  }
  
  button.hub-btn.primary:hover:not(:disabled) {
@@ -4934,7 +5071,7 @@ index a05e199..6b5399e 100644
  }
  
  button.hub-btn.small {
-@@ -512,8 +515,8 @@ button.hub-icon {
+@@ -728,8 +731,8 @@ button.hub-icon {
    display: inline-flex;
    align-items: center;
    justify-content: center;
@@ -4945,7 +5082,7 @@ index a05e199..6b5399e 100644
  }
  
  button.hub-icon svg {
-@@ -532,7 +535,7 @@ button.hub-icon svg {
+@@ -748,7 +751,7 @@ button.hub-icon svg {
    font: 400 13px var(--font);
    color: var(--hub-text);
    background: var(--hub-field);
@@ -4954,7 +5091,7 @@ index a05e199..6b5399e 100644
    border-radius: 9px;
    padding: 7px 10px;
    outline: none;
-@@ -541,7 +544,7 @@ button.hub-icon svg {
+@@ -757,7 +760,7 @@ button.hub-icon svg {
  .hub-input:focus,
  .hub-textarea:focus,
  .hub-select:focus {
@@ -4963,7 +5100,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-textarea {
-@@ -554,7 +557,7 @@ button.hub-icon svg {
+@@ -770,7 +773,7 @@ button.hub-icon svg {
    display: inline-flex;
    padding: 2px;
    border-radius: 9px;
@@ -4972,7 +5109,7 @@ index a05e199..6b5399e 100644
    gap: 2px;
  }
  
-@@ -562,12 +565,12 @@ button.hub-icon svg {
+@@ -778,12 +781,12 @@ button.hub-icon svg {
    border-radius: 7px;
    padding: 5px 14px;
    background: transparent;
@@ -4987,7 +5124,7 @@ index a05e199..6b5399e 100644
    color: var(--hub-text);
  }
  
-@@ -576,7 +579,7 @@ button.hub-icon svg {
+@@ -792,7 +795,7 @@ button.hub-icon svg {
    height: 17px;
    flex: 0 0 17px;
    border-radius: 50%;
@@ -4996,7 +5133,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-radio.on {
-@@ -587,7 +590,7 @@ button.hub-icon svg {
+@@ -803,7 +806,7 @@ button.hub-icon svg {
    width: 120px;
    height: 6px;
    border-radius: 3px;
@@ -5005,7 +5142,7 @@ index a05e199..6b5399e 100644
    overflow: hidden;
  }
  
-@@ -609,9 +612,9 @@ button.hub-icon svg {
+@@ -825,9 +828,9 @@ button.hub-icon svg {
  .hub-warn {
    border-radius: 12px;
    padding: 12px 14px;
@@ -5018,7 +5155,7 @@ index a05e199..6b5399e 100644
    font-size: 12.5px;
  }
  
-@@ -674,7 +677,7 @@ button.hub-icon svg {
+@@ -890,7 +893,7 @@ button.hub-icon svg {
    font-size: 11px;
    padding: 1px 7px;
    border-radius: 5px;
@@ -5027,7 +5164,7 @@ index a05e199..6b5399e 100644
    color: var(--hub-secondary);
    max-width: 100%;
    overflow: hidden;
-@@ -725,7 +728,7 @@ button.hub-icon svg {
+@@ -941,7 +944,7 @@ button.hub-icon svg {
    position: relative;
    border-radius: 14px;
    overflow: hidden;
@@ -5036,7 +5173,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-glow canvas {
-@@ -817,7 +820,7 @@ button.hub-icon svg {
+@@ -1033,7 +1036,7 @@ button.hub-icon svg {
    align-items: flex-end;
    gap: 4px;
    height: 180px;
@@ -5045,7 +5182,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-bars i {
-@@ -857,7 +860,7 @@ button.hub-icon svg {
+@@ -1073,7 +1076,7 @@ button.hub-icon svg {
  .hub-app-bar .track {
    height: 5px;
    border-radius: 3px;
@@ -5054,7 +5191,7 @@ index a05e199..6b5399e 100644
    overflow: hidden;
  }
  
-@@ -882,7 +885,7 @@ button.hub-icon svg {
+@@ -1098,7 +1101,7 @@ button.hub-icon svg {
    gap: 6px;
    padding: 5px 6px 5px 12px;
    border-radius: 999px;
@@ -5063,7 +5200,7 @@ index a05e199..6b5399e 100644
    font-size: 13px;
  }
  
-@@ -958,7 +961,7 @@ button.hub-icon svg {
+@@ -1174,7 +1177,7 @@ button.hub-icon svg {
    border-radius: 14px;
    overflow: hidden;
    border: 1px solid var(--hub-line);
@@ -5072,7 +5209,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-notes-list {
-@@ -981,7 +984,7 @@ button.hub-icon svg {
+@@ -1197,7 +1200,7 @@ button.hub-icon svg {
  }
  
  .hub-note-item.on {
@@ -5081,7 +5218,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-note-item .t {
-@@ -1021,7 +1024,7 @@ button.hub-icon svg {
+@@ -1237,7 +1240,7 @@ button.hub-icon svg {
    gap: 7px;
    padding: 4px 10px 4px 4px;
    border-radius: 999px;
@@ -5090,7 +5227,7 @@ index a05e199..6b5399e 100644
    font-size: 13px;
    color: var(--hub-text);
  }
-@@ -1034,7 +1037,7 @@ button.hub-icon svg {
+@@ -1250,7 +1253,7 @@ button.hub-icon svg {
    align-items: center;
    justify-content: center;
    font: 700 11px var(--font);
@@ -5099,7 +5236,7 @@ index a05e199..6b5399e 100644
  }
  
  .hub-line {
-@@ -1083,7 +1086,7 @@ button.hub-icon svg {
+@@ -1299,7 +1302,7 @@ button.hub-icon svg {
    height: 8px;
    border-radius: 50%;
    background: var(--hub-red);
@@ -5109,7 +5246,7 @@ index a05e199..6b5399e 100644
  
  @media (max-width: 1000px) {
 diff --git a/windows/src/hub/pages/dictation.ts b/windows/src/hub/pages/dictation.ts
-index 7c81177..673966a 100644
+index 7c81177e3273e22d571c16b2d05e3f07d66943fa..673966a68ae37c4d9ec442f39f5e017a0a851674 100644
 --- a/windows/src/hub/pages/dictation.ts
 +++ b/windows/src/hub/pages/dictation.ts
 @@ -37,7 +37,7 @@ export async function dictationPage(page: HTMLElement, ctx: HubContext) {
@@ -5140,7 +5277,7 @@ index 7c81177..673966a 100644
    body.append(row(t("Turn on dictation"), null, toggle(status.prefs.enabled, (on) => {
      void ctx.setPrefs((p) => (p.enabled = on)).then(() => ctx.navigate("dictation"));
 diff --git a/windows/src/hub/pages/notes.ts b/windows/src/hub/pages/notes.ts
-index 473800b..3581160 100644
+index 473800ba29df1f83583695bf73266c59292ebec1..35811601fb8c53ed1a9f5faf163cd72163c87eac 100644
 --- a/windows/src/hub/pages/notes.ts
 +++ b/windows/src/hub/pages/notes.ts
 @@ -30,7 +30,7 @@ export async function notesPage(page: HTMLElement, ctx: HubContext) {
@@ -5162,10 +5299,10 @@ index 473800b..3581160 100644
    }
  
 diff --git a/windows/src/hub/shell.ts b/windows/src/hub/shell.ts
-index c930207..99afa8f 100644
+index fd0c2902cd1cbf3b00f8b194e8bc66fce4f2bbea..0a24fcad6d67e240d0a11361b4b3a8b8b21b35b9 100644
 --- a/windows/src/hub/shell.ts
 +++ b/windows/src/hub/shell.ts
-@@ -138,18 +138,18 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
+@@ -215,18 +215,18 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
    function drawStatus() {
      clear(statusLine);
      const models = status.models.parakeet.state;
@@ -5189,193 +5326,13 @@ index c930207..99afa8f 100644
      }
      statusLine.append(h("i", { class: "dot", style: `background:${color}` }), h("span", { text }));
 diff --git a/windows/src/i18n/extra.json b/windows/src/i18n/extra.json
-index e4f6c83..f1fdb83 100644
+index fefd800cc322fd9e2e2ec2127c3e7210107a19f1..d2b21cb02f39a0cb911016dc9cdbab3d97f71833 100644
 --- a/windows/src/i18n/extra.json
 +++ b/windows/src/i18n/extra.json
-@@ -7563,6 +7563,621 @@
-       "tr": "Son çalıştırma",
-       "ko": "마지막 실행",
-       "ja": "前回の実行"
-+    },
-+    "Latest commits": {
-+      "es": "Últimos commits",
-+      "zh-Hans": "最新提交",
-+      "hi": "नवीनतम कमिट",
-+      "ar": "أحدث عمليات الإيداع",
-+      "fr": "Derniers commits",
-+      "bn": "সর্বশেষ কমিট",
-+      "pt-BR": "Últimos commits",
-+      "ru": "Последние коммиты",
-+      "id": "Commit terbaru",
-+      "de": "Letzte Commits",
-+      "tr": "Son commitler",
-+      "ko": "최근 커밋",
-+      "ja": "最新のコミット"
-+    },
-+    "Running pipelines": {
-+      "es": "Pipelines activos",
-+      "zh-Hans": "运行中的流水线",
-+      "hi": "चल रही पाइपलाइन",
-+      "ar": "خطوط التنفيذ النشطة",
-+      "fr": "Pipelines en cours",
-+      "bn": "চলমান পাইপলাইন",
-+      "pt-BR": "Pipelines em execução",
-+      "ru": "Выполняющиеся пайплайны",
-+      "id": "Pipeline yang berjalan",
-+      "de": "Laufende Pipelines",
-+      "tr": "Çalışan işlem hatları",
-+      "ko": "실행 중인 파이프라인",
-+      "ja": "実行中のパイプライン"
-+    },
-+    "No repositories visible. Check token access.": {
-+      "es": "Sin repositorios visibles. Revisa el acceso del token.",
-+      "zh-Hans": "没有可见的仓库。请检查令牌的访问权限。",
-+      "hi": "कोई रिपॉज़िटरी दिखाई नहीं दे रही। टोकन की पहुँच जाँचें।",
-+      "ar": "لا توجد مستودعات مرئية. تحقق من وصول الرمز.",
-+      "fr": "Aucun dépôt visible. Vérifiez les accès du jeton.",
-+      "bn": "কোনো রিপোজিটরি দেখা যাচ্ছে না। টোকেনের অ্যাক্সেস পরীক্ষা করুন।",
-+      "pt-BR": "Nenhum repositório visível. Verifique o acesso do token.",
-+      "ru": "Нет доступных репозиториев. Проверьте доступ токена.",
-+      "id": "Tidak ada repositori yang terlihat. Periksa akses token.",
-+      "de": "Keine Repositorys sichtbar. Token-Zugriff prüfen.",
-+      "tr": "Görünür depo yok. Token erişimini kontrol edin.",
-+      "ko": "표시할 저장소가 없어요. 토큰 접근 권한을 확인하세요.",
-+      "ja": "表示できるリポジトリがありません。トークンのアクセス権を確認してください。"
-+    },
-+    "No commits available.": {
-+      "es": "Sin commits disponibles.",
-+      "zh-Hans": "没有可用的提交。",
-+      "hi": "कोई कमिट उपलब्ध नहीं है।",
-+      "ar": "لا توجد عمليات إيداع متاحة.",
-+      "fr": "Aucun commit disponible.",
-+      "bn": "কোনো কমিট পাওয়া যায়নি।",
-+      "pt-BR": "Nenhum commit disponível.",
-+      "ru": "Нет доступных коммитов.",
-+      "id": "Tidak ada commit yang tersedia.",
-+      "de": "Keine Commits verfügbar.",
-+      "tr": "Kullanılabilir commit yok.",
-+      "ko": "표시할 커밋이 없어요.",
-+      "ja": "表示できるコミットがありません。"
-+    },
-+    "No pipelines running.": {
-+      "es": "No hay pipelines en ejecución.",
-+      "zh-Hans": "没有正在运行的流水线。",
-+      "hi": "कोई पाइपलाइन नहीं चल रही।",
-+      "ar": "لا توجد خطوط تنفيذ نشطة.",
-+      "fr": "Aucun pipeline en cours.",
-+      "bn": "কোনো পাইপলাইন চলছে না।",
-+      "pt-BR": "Nenhum pipeline em execução.",
-+      "ru": "Нет выполняющихся пайплайнов.",
-+      "id": "Tidak ada pipeline yang berjalan.",
-+      "de": "Keine Pipelines aktiv.",
-+      "tr": "Çalışan işlem hattı yok.",
-+      "ko": "실행 중인 파이프라인이 없어요.",
-+      "ja": "実行中のパイプラインはありません。"
-+    },
-+    "Check token permissions to load this section.": {
-+      "es": "Revisa los permisos del token para ver este apartado.",
-+      "zh-Hans": "请检查令牌权限以加载此部分。",
-+      "hi": "यह अनुभाग लोड करने के लिए टोकन की अनुमतियाँ जाँचें।",
-+      "ar": "تحقق من أذونات الرمز لتحميل هذا القسم.",
-+      "fr": "Vérifiez les permissions du jeton pour charger cette section.",
-+      "bn": "এই বিভাগ লোড করতে টোকেনের অনুমতি পরীক্ষা করুন।",
-+      "pt-BR": "Verifique as permissões do token para carregar esta seção.",
-+      "ru": "Проверьте разрешения токена для загрузки этого раздела.",
-+      "id": "Periksa izin token untuk memuat bagian ini.",
-+      "de": "Token-Berechtigungen prüfen, um diesen Bereich zu laden.",
-+      "tr": "Bu bölümü yüklemek için token izinlerini kontrol edin.",
-+      "ko": "이 섹션을 불러오려면 토큰 권한을 확인하세요.",
-+      "ja": "この項目を読み込むにはトークンの権限を確認してください。"
-+    },
-+    "Partial": {
-+      "es": "Parcial",
-+      "zh-Hans": "部分",
-+      "hi": "आंशिक",
-+      "ar": "جزئي",
-+      "fr": "Partiel",
-+      "bn": "আংশিক",
-+      "pt-BR": "Parcial",
-+      "ru": "Частично",
-+      "id": "Sebagian",
-+      "de": "Teilweise",
-+      "tr": "Kısmi",
-+      "ko": "일부",
-+      "ja": "一部"
-+    },
-+    "Private": {
-+      "es": "Privado",
-+      "zh-Hans": "私有",
-+      "hi": "निजी",
-+      "ar": "خاص",
-+      "fr": "Privé",
-+      "bn": "ব্যক্তিগত",
-+      "pt-BR": "Privado",
-+      "ru": "Приватный",
-+      "id": "Pribadi",
-+      "de": "Privat",
-+      "tr": "Özel",
-+      "ko": "비공개",
-+      "ja": "非公開"
-+    },
-+    "Last updated": {
-+      "es": "Última actualización",
-+      "zh-Hans": "最后更新",
-+      "hi": "अंतिम अपडेट",
-+      "ar": "آخر تحديث",
-+      "fr": "Dernière mise à jour",
-+      "bn": "সর্বশেষ আপডেট",
-+      "pt-BR": "Última atualização",
-+      "ru": "Последнее обновление",
-+      "id": "Terakhir diperbarui",
-+      "de": "Zuletzt aktualisiert",
-+      "tr": "Son güncelleme",
-+      "ko": "마지막 업데이트",
-+      "ja": "最終更新"
-+    },
-+    "Reviews": {
-+      "es": "Revisiones",
-+      "zh-Hans": "审查",
-+      "hi": "समीक्षाएँ",
-+      "ar": "المراجعات",
-+      "fr": "Revues",
-+      "bn": "পর্যালোচনা",
-+      "pt-BR": "Revisões",
-+      "ru": "Проверки",
-+      "id": "Ulasan",
-+      "de": "Reviews",
-+      "tr": "İncelemeler",
-+      "ko": "리뷰",
-+      "ja": "レビュー"
-+    },
-+    "Open {player}": {
-+      "zh-Hans": "打开 {player}",
-+      "hi": "{player} खोलें",
-+      "es": "Abrir {player}",
-+      "ar": "فتح {player}",
-+      "fr": "Ouvrir {player}",
-+      "bn": "{player} খুলুন",
-+      "pt-BR": "Abrir o {player}",
-+      "ru": "Открыть {player}",
-+      "id": "Buka {player}",
-+      "de": "{player} öffnen",
-+      "tr": "{player} aç",
-+      "ko": "{player} 열기",
-+      "ja": "{player} を開く"
-+    },
-+    "{0} — open {player}": {
-+      "zh-Hans": "{0} — 打开 {player}",
-+      "hi": "{0} — {player} खोलें",
-+      "es": "{0} — abrir {player}",
-+      "ar": "{0} — فتح {player}",
-+      "fr": "{0} — ouvrir {player}",
-+      "bn": "{0} — {player} খুলুন",
-+      "pt-BR": "{0} — abrir o {player}",
-+      "ru": "{0} — открыть {player}",
-+      "id": "{0} — buka {player}",
-+      "de": "{0} — {player} öffnen",
-+      "tr": "{0} — {player} aç",
-+      "ko": "{0} — {player} 열기",
-+      "ja": "{0} — {player} を開く"
+@@ -8508,6 +8508,621 @@
+       "tr": "{1} konuşmadan {0}. özetleniyor…",
+       "ko": "대화 {1}개 중 {0}번째 요약 중…",
+       "ja": "{1} 件中 {0} 件目の会話を要約中…"
 +    },
 +    "Agent room": {
 +      "es": "Sala de agentes",
@@ -5392,6 +5349,21 @@ index e4f6c83..f1fdb83 100644
 +      "ko": "에이전트 방",
 +      "ja": "エージェントルーム"
 +    },
++    "Check token permissions to load this section.": {
++      "es": "Revisa los permisos del token para ver este apartado.",
++      "zh-Hans": "请检查令牌权限以加载此部分。",
++      "hi": "यह अनुभाग लोड करने के लिए टोकन की अनुमतियाँ जाँचें।",
++      "ar": "تحقق من أذونات الرمز لتحميل هذا القسم.",
++      "fr": "Vérifiez les permissions du jeton pour charger cette section.",
++      "bn": "এই বিভাগ লোড করতে টোকেনের অনুমতি পরীক্ষা করুন।",
++      "pt-BR": "Verifique as permissões do token para carregar esta seção.",
++      "ru": "Проверьте разрешения токена для загрузки этого раздела.",
++      "id": "Periksa izin token untuk memuat bagian ini.",
++      "de": "Token-Berechtigungen prüfen, um diesen Bereich zu laden.",
++      "tr": "Bu bölümü yüklemek için token izinlerini kontrol edin.",
++      "ko": "이 섹션을 불러오려면 토큰 권한을 확인하세요.",
++      "ja": "この項目を読み込むにはトークンの権限を確認してください。"
++    },
 +    "Connect an agent in Settings to see its activity here.": {
 +      "es": "Conecta un agente en Ajustes para ver su actividad aquí.",
 +      "zh-Hans": "在设置中连接智能体，即可在此查看其活动。",
@@ -5406,6 +5378,471 @@ index e4f6c83..f1fdb83 100644
 +      "tr": "Etkinliğini burada görmek için Ayarlar bölümünde bir ajan bağlayın.",
 +      "ko": "설정에서 에이전트를 연결하면 활동이 여기에 표시돼요.",
 +      "ja": "設定でエージェントを接続すると、ここに活動が表示されます。"
++    },
++    "Finished": {
++      "es": "Terminado",
++      "zh-Hans": "已完成",
++      "hi": "पूरा हुआ",
++      "ar": "مكتمل",
++      "fr": "Terminé",
++      "bn": "সম্পন্ন",
++      "pt-BR": "Concluído",
++      "ru": "Завершено",
++      "id": "Selesai",
++      "de": "Fertig",
++      "tr": "Tamamlandı",
++      "ko": "완료",
++      "ja": "完了"
++    },
++    "Last updated": {
++      "es": "Última actualización",
++      "zh-Hans": "最后更新",
++      "hi": "अंतिम अपडेट",
++      "ar": "آخر تحديث",
++      "fr": "Dernière mise à jour",
++      "bn": "সর্বশেষ আপডেট",
++      "pt-BR": "Última atualização",
++      "ru": "Последнее обновление",
++      "id": "Terakhir diperbarui",
++      "de": "Zuletzt aktualisiert",
++      "tr": "Son güncelleme",
++      "ko": "마지막 업데이트",
++      "ja": "最終更新"
++    },
++    "Latest commits": {
++      "es": "Últimos commits",
++      "zh-Hans": "最新提交",
++      "hi": "नवीनतम कमिट",
++      "ar": "أحدث عمليات الإيداع",
++      "fr": "Derniers commits",
++      "bn": "সর্বশেষ কমিট",
++      "pt-BR": "Últimos commits",
++      "ru": "Последние коммиты",
++      "id": "Commit terbaru",
++      "de": "Letzte Commits",
++      "tr": "Son commitler",
++      "ko": "최근 커밋",
++      "ja": "最新のコミット"
++    },
++    "Live hook activity · Select an agent to see details": {
++      "zh-Hans": "实时钩子活动 · 选择代理查看详情",
++      "hi": "लाइव हुक गतिविधि · विवरण देखने के लिए एजेंट चुनें",
++      "es": "Actividad de hooks en directo · Selecciona un agente para ver los detalles",
++      "ar": "نشاط الخطافات المباشر · حدد وكيلاً لعرض التفاصيل",
++      "fr": "Activité des hooks en direct · Sélectionnez un agent pour voir les détails",
++      "bn": "সরাসরি হুক কার্যকলাপ · বিস্তারিত দেখতে একজন এজেন্ট নির্বাচন করুন",
++      "pt-BR": "Atividade dos hooks ao vivo · Selecione um agente para ver os detalhes",
++      "ru": "Активность хуков · Выберите агента для просмотра подробностей",
++      "id": "Aktivitas hook langsung · Pilih agen untuk melihat detail",
++      "de": "Live-Hook-Aktivität · Agenten auswählen, um Details anzuzeigen",
++      "tr": "Canlı hook etkinliği · Ayrıntılar için bir ajan seçin",
++      "ko": "실시간 훅 활동 · 에이전트를 선택하면 세부 정보를 볼 수 있어요",
++      "ja": "リアルタイムのフック活動 · エージェントを選択して詳細を表示"
++    },
++    "More agents": {
++      "zh-Hans": "更多代理",
++      "hi": "और एजेंट",
++      "es": "Más agentes",
++      "ar": "المزيد من الوكلاء",
++      "fr": "Plus d’agents",
++      "bn": "আরও এজেন্ট",
++      "pt-BR": "Mais agentes",
++      "ru": "Другие агенты",
++      "id": "Agen lainnya",
++      "de": "Weitere Agenten",
++      "tr": "Diğer ajanlar",
++      "ko": "에이전트 더 보기",
++      "ja": "他のエージェント"
++    },
++    "Needs an answer": {
++      "es": "Espera una respuesta",
++      "zh-Hans": "等待回答",
++      "hi": "जवाब चाहिए",
++      "ar": "ينتظر إجابة",
++      "fr": "Attend une réponse",
++      "bn": "উত্তর প্রয়োজন",
++      "pt-BR": "Aguardando resposta",
++      "ru": "Ждёт ответа",
++      "id": "Menunggu jawaban",
++      "de": "Benötigt eine Antwort",
++      "tr": "Yanıt gerekiyor",
++      "ko": "답변 필요",
++      "ja": "回答が必要"
++    },
++    "Needs permission": {
++      "es": "Necesita permiso",
++      "zh-Hans": "需要许可",
++      "hi": "अनुमति चाहिए",
++      "ar": "يحتاج إلى إذن",
++      "fr": "Autorisation requise",
++      "bn": "অনুমতি প্রয়োজন",
++      "pt-BR": "Precisa de permissão",
++      "ru": "Нужно разрешение",
++      "id": "Perlu izin",
++      "de": "Benötigt Erlaubnis",
++      "tr": "İzin gerekiyor",
++      "ko": "권한 승인 필요",
++      "ja": "許可が必要"
++    },
++    "No commits available.": {
++      "es": "Sin commits disponibles.",
++      "zh-Hans": "没有可用的提交。",
++      "hi": "कोई कमिट उपलब्ध नहीं है।",
++      "ar": "لا توجد عمليات إيداع متاحة.",
++      "fr": "Aucun commit disponible.",
++      "bn": "কোনো কমিট পাওয়া যায়নি।",
++      "pt-BR": "Nenhum commit disponível.",
++      "ru": "Нет доступных коммитов.",
++      "id": "Tidak ada commit yang tersedia.",
++      "de": "Keine Commits verfügbar.",
++      "tr": "Kullanılabilir commit yok.",
++      "ko": "표시할 커밋이 없어요.",
++      "ja": "表示できるコミットがありません。"
++    },
++    "No data": {
++      "zh-Hans": "无数据",
++      "hi": "कोई डेटा नहीं",
++      "es": "Sin datos",
++      "ar": "لا توجد بيانات",
++      "fr": "Aucune donnée",
++      "bn": "কোনো তথ্য নেই",
++      "pt-BR": "Sem dados",
++      "ru": "Нет данных",
++      "id": "Tidak ada data",
++      "de": "Keine Daten",
++      "tr": "Veri yok",
++      "ko": "데이터 없음",
++      "ja": "データなし"
++    },
++    "No pipelines running.": {
++      "es": "No hay pipelines en ejecución.",
++      "zh-Hans": "没有正在运行的流水线。",
++      "hi": "कोई पाइपलाइन नहीं चल रही।",
++      "ar": "لا توجد خطوط تنفيذ نشطة.",
++      "fr": "Aucun pipeline en cours.",
++      "bn": "কোনো পাইপলাইন চলছে না।",
++      "pt-BR": "Nenhum pipeline em execução.",
++      "ru": "Нет выполняющихся пайплайнов.",
++      "id": "Tidak ada pipeline yang berjalan.",
++      "de": "Keine Pipelines aktiv.",
++      "tr": "Çalışan işlem hattı yok.",
++      "ko": "실행 중인 파이프라인이 없어요.",
++      "ja": "実行中のパイプラインはありません。"
++    },
++    "No repositories visible. Check token access.": {
++      "es": "Sin repositorios visibles. Revisa el acceso del token.",
++      "zh-Hans": "没有可见的仓库。请检查令牌的访问权限。",
++      "hi": "कोई रिपॉज़िटरी दिखाई नहीं दे रही। टोकन की पहुँच जाँचें।",
++      "ar": "لا توجد مستودعات مرئية. تحقق من وصول الرمز.",
++      "fr": "Aucun dépôt visible. Vérifiez les accès du jeton.",
++      "bn": "কোনো রিপোজিটরি দেখা যাচ্ছে না। টোকেনের অ্যাক্সেস পরীক্ষা করুন।",
++      "pt-BR": "Nenhum repositório visível. Verifique o acesso do token.",
++      "ru": "Нет доступных репозиториев. Проверьте доступ токена.",
++      "id": "Tidak ada repositori yang terlihat. Periksa akses token.",
++      "de": "Keine Repositorys sichtbar. Token-Zugriff prüfen.",
++      "tr": "Görünür depo yok. Token erişimini kontrol edin.",
++      "ko": "표시할 저장소가 없어요. 토큰 접근 권한을 확인하세요.",
++      "ja": "表示できるリポジトリがありません。トークンのアクセス権を確認してください。"
++    },
++    "Open {player}": {
++      "zh-Hans": "打开 {player}",
++      "hi": "{player} खोलें",
++      "es": "Abrir {player}",
++      "ar": "فتح {player}",
++      "fr": "Ouvrir {player}",
++      "bn": "{player} খুলুন",
++      "pt-BR": "Abrir o {player}",
++      "ru": "Открыть {player}",
++      "id": "Buka {player}",
++      "de": "{player} öffnen",
++      "tr": "{player} aç",
++      "ko": "{player} 열기",
++      "ja": "{player} を開く"
++    },
++    "Orbit: minutes within the hour": {
++      "zh-Hans": "轨道：当前小时内的分钟数",
++      "hi": "कक्षा: वर्तमान घंटे के मिनट",
++      "es": "Órbita: minutos de la hora actual",
++      "ar": "المدار: الدقائق ضمن الساعة الحالية",
++      "fr": "Orbite : minutes de l’heure en cours",
++      "bn": "কক্ষপথ: বর্তমান ঘণ্টার মিনিট",
++      "pt-BR": "Órbita: minutos da hora atual",
++      "ru": "Орбита: минуты текущего часа",
++      "id": "Orbit: menit dalam jam saat ini",
++      "de": "Umlauf: Minuten der aktuellen Stunde",
++      "tr": "Yörünge: geçerli saatin dakikaları",
++      "ko": "궤도: 현재 시간의 경과 분",
++      "ja": "軌道：現在の時刻の経過分"
++    },
++    "Partial": {
++      "es": "Parcial",
++      "zh-Hans": "部分",
++      "hi": "आंशिक",
++      "ar": "جزئي",
++      "fr": "Partiel",
++      "bn": "আংশিক",
++      "pt-BR": "Parcial",
++      "ru": "Частично",
++      "id": "Sebagian",
++      "de": "Teilweise",
++      "tr": "Kısmi",
++      "ko": "일부",
++      "ja": "一部"
++    },
++    "Permission requested": {
++      "es": "Permiso solicitado",
++      "fr": "Autorisation demandée",
++      "de": "Berechtigung angefordert",
++      "pt-BR": "Permissão solicitada",
++      "zh-Hans": "已请求权限",
++      "hi": "अनुमति मांगी गई",
++      "ar": "طُلب الإذن",
++      "bn": "অনুমতি চাওয়া হয়েছে",
++      "ru": "Запрошено разрешение",
++      "id": "Izin diminta",
++      "tr": "İzin istendi",
++      "ko": "권한 요청됨",
++      "ja": "許可を要求"
++    },
++    "Private": {
++      "es": "Privado",
++      "zh-Hans": "私有",
++      "hi": "निजी",
++      "ar": "خاص",
++      "fr": "Privé",
++      "bn": "ব্যক্তিগত",
++      "pt-BR": "Privado",
++      "ru": "Приватный",
++      "id": "Pribadi",
++      "de": "Privat",
++      "tr": "Özel",
++      "ko": "비공개",
++      "ja": "非公開"
++    },
++    "Rate limited": {
++      "es": "Límite alcanzado",
++      "zh-Hans": "达到速率限制",
++      "hi": "दर सीमा पहुँची",
++      "ar": "تم بلوغ حد المعدل",
++      "fr": "Limite atteinte",
++      "bn": "সীমায় পৌঁছেছে",
++      "pt-BR": "Limite atingido",
++      "ru": "Достигнут лимит",
++      "id": "Batas tercapai",
++      "de": "Ratenlimit erreicht",
++      "tr": "Hız sınırına ulaşıldı",
++      "ko": "사용 한도 도달",
++      "ja": "使用上限に到達"
++    },
++    "Recovering": {
++      "es": "Recuperándose",
++      "zh-Hans": "恢复中",
++      "hi": "पुनर्प्राप्ति जारी",
++      "ar": "جارٍ التعافي",
++      "fr": "Récupération",
++      "bn": "পুনরুদ্ধার চলছে",
++      "pt-BR": "Recuperando",
++      "ru": "Восстанавливается",
++      "id": "Memulihkan",
++      "de": "Erholt sich",
++      "tr": "Toparlanıyor",
++      "ko": "복구 중",
++      "ja": "復旧中"
++    },
++    "Reviews": {
++      "es": "Revisiones",
++      "zh-Hans": "审查",
++      "hi": "समीक्षाएँ",
++      "ar": "المراجعات",
++      "fr": "Revues",
++      "bn": "পর্যালোচনা",
++      "pt-BR": "Revisões",
++      "ru": "Проверки",
++      "id": "Ulasan",
++      "de": "Reviews",
++      "tr": "İncelemeler",
++      "ko": "리뷰",
++      "ja": "レビュー"
++    },
++    "Running pipelines": {
++      "es": "Pipelines activos",
++      "zh-Hans": "运行中的流水线",
++      "hi": "चल रही पाइपलाइन",
++      "ar": "خطوط التنفيذ النشطة",
++      "fr": "Pipelines en cours",
++      "bn": "চলমান পাইপলাইন",
++      "pt-BR": "Pipelines em execução",
++      "ru": "Выполняющиеся пайплайны",
++      "id": "Pipeline yang berjalan",
++      "de": "Laufende Pipelines",
++      "tr": "Çalışan işlem hatları",
++      "ko": "실행 중인 파이프라인",
++      "ja": "実行中のパイプライン"
++    },
++    "Searching": {
++      "es": "Buscando",
++      "zh-Hans": "搜索中",
++      "hi": "खोज जारी",
++      "ar": "يبحث",
++      "fr": "Recherche",
++      "bn": "খুঁজছে",
++      "pt-BR": "Buscando",
++      "ru": "Ищет",
++      "id": "Mencari",
++      "de": "Sucht",
++      "tr": "Arıyor",
++      "ko": "검색 중",
++      "ja": "検索中"
++    },
++    "Show {count} more agents": {
++      "zh-Hans": "显示另外 {count} 个代理",
++      "hi": "{count} और एजेंट दिखाएँ",
++      "es": "Mostrar {count} agentes más",
++      "ar": "إظهار {count} وكلاء آخرين",
++      "fr": "Afficher {count} agents supplémentaires",
++      "bn": "আরও {count} জন এজেন্ট দেখান",
++      "pt-BR": "Mostrar mais {count} agentes",
++      "ru": "Показать ещё {count} агентов",
++      "id": "Tampilkan {count} agen lainnya",
++      "de": "{count} weitere Agenten anzeigen",
++      "tr": "{count} ajan daha göster",
++      "ko": "에이전트 {count}개 더 보기",
++      "ja": "他の {count} 件のエージェントを表示"
++    },
++    "Sleeping": {
++      "es": "Descansando",
++      "zh-Hans": "休息中",
++      "hi": "विश्राम",
++      "ar": "يستريح",
++      "fr": "Au repos",
++      "bn": "বিশ্রাম নিচ্ছে",
++      "pt-BR": "Descansando",
++      "ru": "Отдыхает",
++      "id": "Beristirahat",
++      "de": "Schläft",
++      "tr": "Uyuyor",
++      "ko": "대기 중",
++      "ja": "待機中"
++    },
++    "Thinking": {
++      "es": "Pensando",
++      "zh-Hans": "思考中",
++      "hi": "सोच रहा है",
++      "ar": "يفكر",
++      "fr": "Réfléchit",
++      "bn": "ভাবছে",
++      "pt-BR": "Pensando",
++      "ru": "Думает",
++      "id": "Berpikir",
++      "de": "Denkt nach",
++      "tr": "Düşünüyor",
++      "ko": "생각 중",
++      "ja": "思考中"
++    },
++    "Tool finished": {
++      "es": "Herramienta finalizada",
++      "fr": "Outil terminé",
++      "de": "Werkzeug beendet",
++      "pt-BR": "Ferramenta concluída",
++      "zh-Hans": "工具已结束",
++      "hi": "टूल समाप्त हुआ",
++      "ar": "انتهت الأداة",
++      "bn": "টুল শেষ হয়েছে",
++      "ru": "Инструмент завершён",
++      "id": "Alat selesai",
++      "tr": "Araç tamamlandı",
++      "ko": "도구 완료",
++      "ja": "ツール完了"
++    },
++    "Tool started": {
++      "es": "Herramienta iniciada",
++      "fr": "Outil démarré",
++      "de": "Werkzeug gestartet",
++      "pt-BR": "Ferramenta iniciada",
++      "zh-Hans": "工具已启动",
++      "hi": "टूल शुरू हुआ",
++      "ar": "بدأت الأداة",
++      "bn": "টুল শুরু হয়েছে",
++      "ru": "Инструмент запущен",
++      "id": "Alat dimulai",
++      "tr": "Araç başlatıldı",
++      "ko": "도구 시작",
++      "ja": "ツール開始"
++    },
++    "Turn cancelled": {
++      "es": "Turno cancelado",
++      "fr": "Tour annulé",
++      "de": "Durchgang abgebrochen",
++      "pt-BR": "Turno cancelado",
++      "zh-Hans": "轮次已取消",
++      "hi": "चरण रद्द हुआ",
++      "ar": "أُلغيت الجولة",
++      "bn": "পর্ব বাতিল হয়েছে",
++      "ru": "Ход отменён",
++      "id": "Giliran dibatalkan",
++      "tr": "Tur iptal edildi",
++      "ko": "턴 취소됨",
++      "ja": "ターンをキャンセル"
++    },
++    "Turn failed": {
++      "es": "Turno fallido",
++      "fr": "Échec du tour",
++      "de": "Durchgang fehlgeschlagen",
++      "pt-BR": "Falha no turno",
++      "zh-Hans": "轮次失败",
++      "hi": "चरण विफल हुआ",
++      "ar": "فشلت الجولة",
++      "bn": "পর্ব ব্যর্থ হয়েছে",
++      "ru": "Ошибка хода",
++      "id": "Giliran gagal",
++      "tr": "Tur başarısız oldu",
++      "ko": "턴 실패",
++      "ja": "ターン失敗"
++    },
++    "Turn finished": {
++      "es": "Turno finalizado",
++      "fr": "Tour terminé",
++      "de": "Durchgang beendet",
++      "pt-BR": "Turno concluído",
++      "zh-Hans": "轮次已结束",
++      "hi": "चरण समाप्त हुआ",
++      "ar": "انتهت الجولة",
++      "bn": "পর্ব শেষ হয়েছে",
++      "ru": "Ход завершён",
++      "id": "Giliran selesai",
++      "tr": "Tur tamamlandı",
++      "ko": "턴 완료",
++      "ja": "ターン完了"
++    },
++    "Unknown window": {
++      "zh-Hans": "未知时间窗口",
++      "hi": "अज्ञात अवधि",
++      "es": "Ventana desconocida",
++      "ar": "فترة غير معروفة",
++      "fr": "Période inconnue",
++      "bn": "অজানা সময়সীমা",
++      "pt-BR": "Período desconhecido",
++      "ru": "Неизвестный период",
++      "id": "Periode tidak diketahui",
++      "de": "Unbekanntes Zeitfenster",
++      "tr": "Bilinmeyen dönem",
++      "ko": "알 수 없는 기간",
++      "ja": "不明な期間"
++    },
++    "Update pending": {
++      "zh-Hans": "等待更新",
++      "hi": "अपडेट लंबित",
++      "es": "Actualización pendiente",
++      "ar": "التحديث قيد الانتظار",
++      "fr": "Mise à jour en attente",
++      "bn": "আপডেট বাকি",
++      "pt-BR": "Atualização pendente",
++      "ru": "Ожидается обновление",
++      "id": "Pembaruan tertunda",
++      "de": "Aktualisierung ausstehend",
++      "tr": "Güncelleme bekleniyor",
++      "ko": "업데이트 대기 중",
++      "ja": "更新待ち"
 +    },
 +    "Waiting for activity": {
 +      "es": "Esperando actividad",
@@ -5437,185 +5874,20 @@ index e4f6c83..f1fdb83 100644
 +      "ko": "작업 중",
 +      "ja": "作業中"
 +    },
-+    "Thinking": {
-+      "es": "Pensando",
-+      "zh-Hans": "思考中",
-+      "hi": "सोच रहा है",
-+      "ar": "يفكر",
-+      "fr": "Réfléchit",
-+      "bn": "ভাবছে",
-+      "pt-BR": "Pensando",
-+      "ru": "Думает",
-+      "id": "Berpikir",
-+      "de": "Denkt nach",
-+      "tr": "Düşünüyor",
-+      "ko": "생각 중",
-+      "ja": "思考中"
-+    },
-+    "Searching": {
-+      "es": "Buscando",
-+      "zh-Hans": "搜索中",
-+      "hi": "खोज जारी",
-+      "ar": "يبحث",
-+      "fr": "Recherche",
-+      "bn": "খুঁজছে",
-+      "pt-BR": "Buscando",
-+      "ru": "Ищет",
-+      "id": "Mencari",
-+      "de": "Sucht",
-+      "tr": "Arıyor",
-+      "ko": "검색 중",
-+      "ja": "検索中"
-+    },
-+    "Needs permission": {
-+      "es": "Necesita permiso",
-+      "zh-Hans": "需要许可",
-+      "hi": "अनुमति चाहिए",
-+      "ar": "يحتاج إلى إذن",
-+      "fr": "Autorisation requise",
-+      "bn": "অনুমতি প্রয়োজন",
-+      "pt-BR": "Precisa de permissão",
-+      "ru": "Нужно разрешение",
-+      "id": "Perlu izin",
-+      "de": "Benötigt Erlaubnis",
-+      "tr": "İzin gerekiyor",
-+      "ko": "권한 승인 필요",
-+      "ja": "許可が必要"
-+    },
-+    "Needs an answer": {
-+      "es": "Espera una respuesta",
-+      "zh-Hans": "等待回答",
-+      "hi": "जवाब चाहिए",
-+      "ar": "ينتظر إجابة",
-+      "fr": "Attend une réponse",
-+      "bn": "উত্তর প্রয়োজন",
-+      "pt-BR": "Aguardando resposta",
-+      "ru": "Ждёт ответа",
-+      "id": "Menunggu jawaban",
-+      "de": "Benötigt eine Antwort",
-+      "tr": "Yanıt gerekiyor",
-+      "ko": "답변 필요",
-+      "ja": "回答が必要"
-+    },
-+    "Finished": {
-+      "es": "Terminado",
-+      "zh-Hans": "已完成",
-+      "hi": "पूरा हुआ",
-+      "ar": "مكتمل",
-+      "fr": "Terminé",
-+      "bn": "সম্পন্ন",
-+      "pt-BR": "Concluído",
-+      "ru": "Завершено",
-+      "id": "Selesai",
-+      "de": "Fertig",
-+      "tr": "Tamamlandı",
-+      "ko": "완료",
-+      "ja": "完了"
-+    },
-+    "Rate limited": {
-+      "es": "Límite alcanzado",
-+      "zh-Hans": "达到速率限制",
-+      "hi": "दर सीमा पहुँची",
-+      "ar": "تم بلوغ حد المعدل",
-+      "fr": "Limite atteinte",
-+      "bn": "সীমায় পৌঁছেছে",
-+      "pt-BR": "Limite atingido",
-+      "ru": "Достигнут лимит",
-+      "id": "Batas tercapai",
-+      "de": "Ratenlimit erreicht",
-+      "tr": "Hız sınırına ulaşıldı",
-+      "ko": "사용 한도 도달",
-+      "ja": "使用上限に到達"
-+    },
-+    "Sleeping": {
-+      "es": "Descansando",
-+      "zh-Hans": "休息中",
-+      "hi": "विश्राम",
-+      "ar": "يستريح",
-+      "fr": "Au repos",
-+      "bn": "বিশ্রাম নিচ্ছে",
-+      "pt-BR": "Descansando",
-+      "ru": "Отдыхает",
-+      "id": "Beristirahat",
-+      "de": "Schläft",
-+      "tr": "Uyuyor",
-+      "ko": "대기 중",
-+      "ja": "待機中"
-+    },
-+    "Recovering": {
-+      "es": "Recuperándose",
-+      "zh-Hans": "恢复中",
-+      "hi": "पुनर्प्राप्ति जारी",
-+      "ar": "جارٍ التعافي",
-+      "fr": "Récupération",
-+      "bn": "পুনরুদ্ধার চলছে",
-+      "pt-BR": "Recuperando",
-+      "ru": "Восстанавливается",
-+      "id": "Memulihkan",
-+      "de": "Erholt sich",
-+      "tr": "Toparlanıyor",
-+      "ko": "복구 중",
-+      "ja": "復旧中"
-+    },
-+    "Unknown window": {
-+      "zh-Hans": "未知时间窗口",
-+      "hi": "अज्ञात अवधि",
-+      "es": "Ventana desconocida",
-+      "ar": "فترة غير معروفة",
-+      "fr": "Période inconnue",
-+      "bn": "অজানা সময়সীমা",
-+      "pt-BR": "Período desconhecido",
-+      "ru": "Неизвестный период",
-+      "id": "Periode tidak diketahui",
-+      "de": "Unbekanntes Zeitfenster",
-+      "tr": "Bilinmeyen dönem",
-+      "ko": "알 수 없는 기간",
-+      "ja": "不明な期間"
-+    },
-+    "No data": {
-+      "zh-Hans": "无数据",
-+      "hi": "कोई डेटा नहीं",
-+      "es": "Sin datos",
-+      "ar": "لا توجد بيانات",
-+      "fr": "Aucune donnée",
-+      "bn": "কোনো তথ্য নেই",
-+      "pt-BR": "Sem dados",
-+      "ru": "Нет данных",
-+      "id": "Tidak ada data",
-+      "de": "Keine Daten",
-+      "tr": "Veri yok",
-+      "ko": "데이터 없음",
-+      "ja": "データなし"
-+    },
-+    "{n}% available": {
-+      "zh-Hans": "剩余 {n}%",
-+      "hi": "{n}% उपलब्ध",
-+      "es": "{n}% disponible",
-+      "ar": "{n}% متاح",
-+      "fr": "{n}% disponible",
-+      "bn": "{n}% উপলব্ধ",
-+      "pt-BR": "{n}% disponível",
-+      "ru": "Доступно {n}%",
-+      "id": "{n}% tersedia",
-+      "de": "{n}% verfügbar",
-+      "tr": "%{n} kullanılabilir",
-+      "ko": "{n}% 사용 가능",
-+      "ja": "{n}% 利用可能"
-+    },
-+    "Update pending": {
-+      "zh-Hans": "等待更新",
-+      "hi": "अपडेट लंबित",
-+      "es": "Actualización pendiente",
-+      "ar": "التحديث قيد الانتظار",
-+      "fr": "Mise à jour en attente",
-+      "bn": "আপডেট বাকি",
-+      "pt-BR": "Atualização pendente",
-+      "ru": "Ожидается обновление",
-+      "id": "Pembaruan tertunda",
-+      "de": "Aktualisierung ausstehend",
-+      "tr": "Güncelleme bekleniyor",
-+      "ko": "업데이트 대기 중",
-+      "ja": "更新待ち"
++    "{0} — open {player}": {
++      "zh-Hans": "{0} — 打开 {player}",
++      "hi": "{0} — {player} खोलें",
++      "es": "{0} — abrir {player}",
++      "ar": "{0} — فتح {player}",
++      "fr": "{0} — ouvrir {player}",
++      "bn": "{0} — {player} খুলুন",
++      "pt-BR": "{0} — abrir o {player}",
++      "ru": "{0} — открыть {player}",
++      "id": "{0} — buka {player}",
++      "de": "{0} — {player} öffnen",
++      "tr": "{0} — {player} aç",
++      "ko": "{0} — {player} 열기",
++      "ja": "{0} — {player} を開く"
 +    },
 +    "{n} d": {
 +      "zh-Hans": "{n} 天",
@@ -5662,161 +5934,26 @@ index e4f6c83..f1fdb83 100644
 +      "ko": "{n}분",
 +      "ja": "{n}分"
 +    },
-+    "Orbit: minutes within the hour": {
-+      "zh-Hans": "轨道：当前小时内的分钟数",
-+      "hi": "कक्षा: वर्तमान घंटे के मिनट",
-+      "es": "Órbita: minutos de la hora actual",
-+      "ar": "المدار: الدقائق ضمن الساعة الحالية",
-+      "fr": "Orbite : minutes de l’heure en cours",
-+      "bn": "কক্ষপথ: বর্তমান ঘণ্টার মিনিট",
-+      "pt-BR": "Órbita: minutos da hora atual",
-+      "ru": "Орбита: минуты текущего часа",
-+      "id": "Orbit: menit dalam jam saat ini",
-+      "de": "Umlauf: Minuten der aktuellen Stunde",
-+      "tr": "Yörünge: geçerli saatin dakikaları",
-+      "ko": "궤도: 현재 시간의 경과 분",
-+      "ja": "軌道：現在の時刻の経過分"
-+    },
-+    "Tool started": {
-+      "es": "Herramienta iniciada",
-+      "fr": "Outil démarré",
-+      "de": "Werkzeug gestartet",
-+      "pt-BR": "Ferramenta iniciada",
-+      "zh-Hans": "工具已启动",
-+      "hi": "टूल शुरू हुआ",
-+      "ar": "بدأت الأداة",
-+      "bn": "টুল শুরু হয়েছে",
-+      "ru": "Инструмент запущен",
-+      "id": "Alat dimulai",
-+      "tr": "Araç başlatıldı",
-+      "ko": "도구 시작",
-+      "ja": "ツール開始"
-+    },
-+    "Tool finished": {
-+      "es": "Herramienta finalizada",
-+      "fr": "Outil terminé",
-+      "de": "Werkzeug beendet",
-+      "pt-BR": "Ferramenta concluída",
-+      "zh-Hans": "工具已结束",
-+      "hi": "टूल समाप्त हुआ",
-+      "ar": "انتهت الأداة",
-+      "bn": "টুল শেষ হয়েছে",
-+      "ru": "Инструмент завершён",
-+      "id": "Alat selesai",
-+      "tr": "Araç tamamlandı",
-+      "ko": "도구 완료",
-+      "ja": "ツール完了"
-+    },
-+    "Permission requested": {
-+      "es": "Permiso solicitado",
-+      "fr": "Autorisation demandée",
-+      "de": "Berechtigung angefordert",
-+      "pt-BR": "Permissão solicitada",
-+      "zh-Hans": "已请求权限",
-+      "hi": "अनुमति मांगी गई",
-+      "ar": "طُلب الإذن",
-+      "bn": "অনুমতি চাওয়া হয়েছে",
-+      "ru": "Запрошено разрешение",
-+      "id": "Izin diminta",
-+      "tr": "İzin istendi",
-+      "ko": "권한 요청됨",
-+      "ja": "許可を要求"
-+    },
-+    "Turn finished": {
-+      "es": "Turno finalizado",
-+      "fr": "Tour terminé",
-+      "de": "Durchgang beendet",
-+      "pt-BR": "Turno concluído",
-+      "zh-Hans": "轮次已结束",
-+      "hi": "चरण समाप्त हुआ",
-+      "ar": "انتهت الجولة",
-+      "bn": "পর্ব শেষ হয়েছে",
-+      "ru": "Ход завершён",
-+      "id": "Giliran selesai",
-+      "tr": "Tur tamamlandı",
-+      "ko": "턴 완료",
-+      "ja": "ターン完了"
-+    },
-+    "Turn failed": {
-+      "es": "Turno fallido",
-+      "fr": "Échec du tour",
-+      "de": "Durchgang fehlgeschlagen",
-+      "pt-BR": "Falha no turno",
-+      "zh-Hans": "轮次失败",
-+      "hi": "चरण विफल हुआ",
-+      "ar": "فشلت الجولة",
-+      "bn": "পর্ব ব্যর্থ হয়েছে",
-+      "ru": "Ошибка хода",
-+      "id": "Giliran gagal",
-+      "tr": "Tur başarısız oldu",
-+      "ko": "턴 실패",
-+      "ja": "ターン失敗"
-+    },
-+    "Turn cancelled": {
-+      "es": "Turno cancelado",
-+      "fr": "Tour annulé",
-+      "de": "Durchgang abgebrochen",
-+      "pt-BR": "Turno cancelado",
-+      "zh-Hans": "轮次已取消",
-+      "hi": "चरण रद्द हुआ",
-+      "ar": "أُلغيت الجولة",
-+      "bn": "পর্ব বাতিল হয়েছে",
-+      "ru": "Ход отменён",
-+      "id": "Giliran dibatalkan",
-+      "tr": "Tur iptal edildi",
-+      "ko": "턴 취소됨",
-+      "ja": "ターンをキャンセル"
-+    },
-+    "More agents": {
-+      "zh-Hans": "更多代理",
-+      "hi": "और एजेंट",
-+      "es": "Más agentes",
-+      "ar": "المزيد من الوكلاء",
-+      "fr": "Plus d’agents",
-+      "bn": "আরও এজেন্ট",
-+      "pt-BR": "Mais agentes",
-+      "ru": "Другие агенты",
-+      "id": "Agen lainnya",
-+      "de": "Weitere Agenten",
-+      "tr": "Diğer ajanlar",
-+      "ko": "에이전트 더 보기",
-+      "ja": "他のエージェント"
-+    },
-+    "Show {count} more agents": {
-+      "zh-Hans": "显示另外 {count} 个代理",
-+      "hi": "{count} और एजेंट दिखाएँ",
-+      "es": "Mostrar {count} agentes más",
-+      "ar": "إظهار {count} وكلاء آخرين",
-+      "fr": "Afficher {count} agents supplémentaires",
-+      "bn": "আরও {count} জন এজেন্ট দেখান",
-+      "pt-BR": "Mostrar mais {count} agentes",
-+      "ru": "Показать ещё {count} агентов",
-+      "id": "Tampilkan {count} agen lainnya",
-+      "de": "{count} weitere Agenten anzeigen",
-+      "tr": "{count} ajan daha göster",
-+      "ko": "에이전트 {count}개 더 보기",
-+      "ja": "他の {count} 件のエージェントを表示"
-+    },
-+    "Live hook activity · Select an agent to see details": {
-+      "zh-Hans": "实时钩子活动 · 选择代理查看详情",
-+      "hi": "लाइव हुक गतिविधि · विवरण देखने के लिए एजेंट चुनें",
-+      "es": "Actividad de hooks en directo · Selecciona un agente para ver los detalles",
-+      "ar": "نشاط الخطافات المباشر · حدد وكيلاً لعرض التفاصيل",
-+      "fr": "Activité des hooks en direct · Sélectionnez un agent pour voir les détails",
-+      "bn": "সরাসরি হুক কার্যকলাপ · বিস্তারিত দেখতে একজন এজেন্ট নির্বাচন করুন",
-+      "pt-BR": "Atividade dos hooks ao vivo · Selecione um agente para ver os detalhes",
-+      "ru": "Активность хуков · Выберите агента для просмотра подробностей",
-+      "id": "Aktivitas hook langsung · Pilih agen untuk melihat detail",
-+      "de": "Live-Hook-Aktivität · Agenten auswählen, um Details anzuzeigen",
-+      "tr": "Canlı hook etkinliği · Ayrıntılar için bir ajan seçin",
-+      "ko": "실시간 훅 활동 · 에이전트를 선택하면 세부 정보를 볼 수 있어요",
-+      "ja": "リアルタイムのフック活動 · エージェントを選択して詳細を表示"
++    "{n}% available": {
++      "zh-Hans": "剩余 {n}%",
++      "hi": "{n}% उपलब्ध",
++      "es": "{n}% disponible",
++      "ar": "{n}% متاح",
++      "fr": "{n}% disponible",
++      "bn": "{n}% উপলব্ধ",
++      "pt-BR": "{n}% disponível",
++      "ru": "Доступно {n}%",
++      "id": "{n}% tersedia",
++      "de": "{n}% verfügbar",
++      "tr": "%{n} kullanılabilir",
++      "ko": "{n}% 사용 가능",
++      "ja": "{n}% 利用可能"
      }
    }
  }
 diff --git a/windows/src/island/codex-flow.ts b/windows/src/island/codex-flow.ts
 new file mode 100644
-index 0000000..c4fe38a
+index 0000000000000000000000000000000000000000..c4fe38a804e1d48b32dc0d12b15dae295ffc38d7
 --- /dev/null
 +++ b/windows/src/island/codex-flow.ts
 @@ -0,0 +1,42 @@
@@ -5864,7 +6001,7 @@ index 0000000..c4fe38a
 +}
 diff --git a/windows/src/island/compact.ts b/windows/src/island/compact.ts
 new file mode 100644
-index 0000000..fece898
+index 0000000000000000000000000000000000000000..fece8985120681dc711ca431b072358132fa21f1
 --- /dev/null
 +++ b/windows/src/island/compact.ts
 @@ -0,0 +1,75 @@
@@ -5944,7 +6081,7 @@ index 0000000..fece898
 +  return view;
 +}
 diff --git a/windows/src/island/fsm.ts b/windows/src/island/fsm.ts
-index f811666..51c3c15 100644
+index f811666c3074f0e6f86a88e53f2055ee586c0911..51c3c154e5645153705efe8cb24ca8730dd2d508 100644
 --- a/windows/src/island/fsm.ts
 +++ b/windows/src/island/fsm.ts
 @@ -29,6 +29,14 @@ export class IslandStateMachine {
@@ -5992,7 +6129,7 @@ index f811666..51c3c15 100644
          this.transition("petit");
        }
 diff --git a/windows/src/island/hooks.ts b/windows/src/island/hooks.ts
-index dc747a6..31913f9 100644
+index dc747a6181425a981326d5c476cbf33c63872869..31913f9f280903a713afed19d3c5eee4920adebe 100644
 --- a/windows/src/island/hooks.ts
 +++ b/windows/src/island/hooks.ts
 @@ -1,3 +1,5 @@
@@ -6083,7 +6220,7 @@ index dc747a6..31913f9 100644
    State.notify();
  }
 diff --git a/windows/src/island/island.ts b/windows/src/island/island.ts
-index f7f77db..abe4fc3 100644
+index 95935b26d83b94b6fea6654240d0e46507d22def..de2e64def321493c7282ae0238680d7324a882c3 100644
 --- a/windows/src/island/island.ts
 +++ b/windows/src/island/island.ts
 @@ -1,3 +1,4 @@
@@ -6091,7 +6228,7 @@ index f7f77db..abe4fc3 100644
  // The island: DOM shell, sizing animation, Mochi placement, mouse handling.
  // Mirrors IslandRootView.swift + IslandWindowController.swift.
  
-@@ -25,12 +26,18 @@ import { UploadCanvas } from "../upload/canvas";
+@@ -26,12 +27,18 @@ import { UploadCanvas } from "../upload/canvas";
  import { USC, UploadSeq, uploadProgressCurve } from "../upload/sequence";
  import { dominantPct, planColor } from "../core/plan";
  import { language, t, tl } from "../i18n/i18n";
@@ -6111,7 +6248,7 @@ index f7f77db..abe4fc3 100644
  import { refreshHookPills } from "./integrations";
  import { restoreAlertFocus } from "./hooks";
  import { DesktopLink } from "./desktop";
-@@ -56,8 +63,8 @@ const BOT_CANVAS_MIN = 120;
+@@ -57,8 +64,8 @@ const BOT_CANVAS_MIN = 120;
  /** Same margin as the Rust hit test (src-tauri/src/island.rs). */
  const HIT_MARGIN = 14;
  
@@ -6122,7 +6259,7 @@ index f7f77db..abe4fc3 100644
  
  /** The three views the drop sequence owns; leaving them stops the engine. */
  const UPLOAD_VIEWS: ReadonlySet<IslandViewName> = new Set(["upload", "uploading", "choose"]);
-@@ -87,8 +94,15 @@ export class Island {
+@@ -88,8 +95,15 @@ export class Island {
    private botGlow!: HTMLElement;
    private greetingCanvas!: HTMLCanvasElement;
    private miniGrid!: HTMLElement;
@@ -6138,7 +6275,7 @@ index f7f77db..abe4fc3 100644
    /** The closed island's one line (core/closed.ts), and what it last showed. */
    private closedEl!: HTMLElement;
    private closedDot!: HTMLElement;
-@@ -118,6 +132,8 @@ export class Island {
+@@ -119,6 +133,8 @@ export class Island {
    private sessionDrop!: SessionDropList;
  
    private width = new Tracked(NOTCH_W);
@@ -6147,7 +6284,7 @@ index f7f77db..abe4fc3 100644
    private height = new Tracked(0);
    private radius = new Tracked(ROUNDED_CORNER);
    private botCx = new Spring(46);
-@@ -141,7 +157,7 @@ export class Island {
+@@ -142,7 +158,7 @@ export class Island {
    private collapseTimer: number | null = null;
    private wasInIsland = false;
    /** A reply is being typed in a card (WhatsApp): the island stays open. */
@@ -6156,7 +6293,7 @@ index f7f77db..abe4fc3 100644
    /** Last shape handed to Rust for the click-through test. */
    private pushedRect = { x: -1, y: -1, w: -1, h: -1 };
  
-@@ -153,7 +169,7 @@ export class Island {
+@@ -154,7 +170,7 @@ export class Island {
  
    private confusedRecovery: number | null = null;
    private prevViewBeforeConfused: IslandViewName = "overview";
@@ -6165,7 +6302,7 @@ index f7f77db..abe4fc3 100644
  
    /** The launch greeting ended, or the island came out of hidden — two of the
     *  moments the Monday recap may open (see src/recap/recap.ts). */
-@@ -170,6 +186,7 @@ export class Island {
+@@ -171,6 +187,7 @@ export class Island {
    private uploadTens = 0;
    private uploadDone = false;
    private dragLeaveTimer: number | null = null;
@@ -6173,7 +6310,7 @@ index f7f77db..abe4fc3 100644
  
    constructor(root: HTMLElement) {
      this.root = root;
-@@ -187,6 +204,7 @@ export class Island {
+@@ -188,6 +205,7 @@ export class Island {
        this.onGreetingDone?.();
      };
      State.subscribe(() => {
@@ -6181,7 +6318,7 @@ index f7f77db..abe4fc3 100644
        this.dirty = true;
        this.ensureRunning();
      });
-@@ -233,6 +251,7 @@ export class Island {
+@@ -234,6 +252,7 @@ export class Island {
    private build() {
      const actions: ViewActions = {
        setView: (v) => this.setView(v),
@@ -6189,7 +6326,7 @@ index f7f77db..abe4fc3 100644
        cancelDrop: () => this.discardDrop(),
        collapse: () => this.collapse(),
        foldApproval: () => this.foldApproval(),
-@@ -330,19 +349,23 @@ export class Island {
+@@ -332,19 +351,23 @@ export class Island {
          State.notify();
        },
        keyboard: (on) => {
@@ -6219,7 +6356,7 @@ index f7f77db..abe4fc3 100644
            this.fsm.pinned = true;
            this.fsm.cancelTimers();
          } else {
-@@ -360,7 +383,26 @@ export class Island {
+@@ -362,7 +385,26 @@ export class Island {
      this.botCanvas = h("canvas", { id: "bot-canvas" });
      this.greetingCanvas = h("canvas", { id: "greeting-canvas" });
      this.miniGrid = h("div", { id: "mini-grid" });
@@ -6247,7 +6384,7 @@ index f7f77db..abe4fc3 100644
      this.countdown = h("div", { id: "countdown" });
      this.compactPlanDot = h("i", { class: "compact-plan-dot" });
      this.compactPlanLabel = h("span", { class: "compact-plan-label" });
-@@ -417,8 +459,12 @@ export class Island {
+@@ -419,8 +461,12 @@ export class Island {
        this.botGlow,
        this.botCanvas,
        this.miniGrid,
@@ -6260,7 +6397,7 @@ index f7f77db..abe4fc3 100644
        this.closedEl,
        this.countdown,
      );
-@@ -438,6 +484,7 @@ export class Island {
+@@ -440,6 +486,7 @@ export class Island {
    private wireFsm() {
      this.fsm.homeToPetitDelay = State.settings.autoCloseInterval;
      this.fsm.openOnHover = State.settings.openOnHover;
@@ -6268,7 +6405,7 @@ index f7f77db..abe4fc3 100644
      this.fsm.onTransition = (from, to) => {
        // The greeting is over, however it ended: back to his desktop spot.
        if (from === "coucou" && to !== "coucou") this.desktop.launch();
-@@ -484,11 +531,13 @@ export class Island {
+@@ -486,11 +533,13 @@ export class Island {
        Sound.play("close");
        // A folded card is still waiting: it keeps the island pinned.
        if (!State.pendingApproval) State.isPinned = false;
@@ -6282,7 +6419,7 @@ index f7f77db..abe4fc3 100644
        closePlanCard();
        this.engine.resetMorph();
        // Nothing can be seen of the sequence once the island is shut, and leaving
-@@ -538,6 +587,7 @@ export class Island {
+@@ -540,6 +589,7 @@ export class Island {
    }
  
    setView(view: IslandViewName) {
@@ -6290,7 +6427,7 @@ index f7f77db..abe4fc3 100644
      this.stopSequenceIfLeaving(view);
      if (view !== "overview") closePlanCard();
      if (State.mode !== "expanded") {
-@@ -554,6 +604,24 @@ export class Island {
+@@ -556,6 +606,24 @@ export class Island {
      State.notify();
    }
  
@@ -6315,7 +6452,7 @@ index f7f77db..abe4fc3 100644
    collapse() {
      // A waiting card is only ever folded, never dropped by a close.
      if (State.pendingApproval) {
-@@ -573,6 +641,9 @@ export class Island {
+@@ -575,6 +643,9 @@ export class Island {
      this.fsm.pinned = State.isPinned;
      this.fsm.forceHome();
      this.expand(view);
@@ -6325,7 +6462,7 @@ index f7f77db..abe4fc3 100644
    }
  
    /** A new Coucou waits and Mochi has nothing else to say (he is blue). */
-@@ -666,6 +737,7 @@ export class Island {
+@@ -668,6 +739,7 @@ export class Island {
  
    /** No click comes with a keyboard shortcut, so the island takes the keyboard outright. */
    grabKeyboard() {
@@ -6333,7 +6470,7 @@ index f7f77db..abe4fc3 100644
      void Bridge.grabKeyboard();
    }
  
-@@ -883,6 +955,19 @@ export class Island {
+@@ -885,6 +957,19 @@ export class Island {
  
    // ── Geometry ────────────────────────────────────────────────────────────────
  
@@ -6353,7 +6490,7 @@ index f7f77db..abe4fc3 100644
    /** The closed island stays on screen (anything but "hidden"). */
    private get closedShows(): boolean {
      return closedIsland(State.settings.closedIsland) !== "hidden";
-@@ -893,9 +978,15 @@ export class Island {
+@@ -895,9 +980,15 @@ export class Island {
        return { w: this.closedW, h: CLOSED_H, r: 10 };
      }
      let { w, h } = islandSize(State.mode, State.view, State.chatHistory.length);
@@ -6370,7 +6507,7 @@ index f7f77db..abe4fc3 100644
        w += COMPACT_PLAN_ROOM;
      }
      if (State.mode === "expanded" && State.view === "question" && State.pendingApproval?.questions) {
-@@ -907,6 +998,7 @@ export class Island {
+@@ -909,6 +1000,7 @@ export class Island {
  
    private animateGeometry(shrinking: boolean) {
      const { w, h, r } = this.targetSize();
@@ -6378,7 +6515,7 @@ index f7f77db..abe4fc3 100644
      if (shrinking) {
        this.width.curveTowards(w);
        this.height.curveTowards(h);
-@@ -1102,6 +1194,7 @@ export class Island {
+@@ -1104,6 +1196,7 @@ export class Island {
          return;
        }
        if (State.mode !== "expanded") {
@@ -6386,7 +6523,7 @@ index f7f77db..abe4fc3 100644
          this.fsm.click();
          return;
        }
-@@ -1146,6 +1239,7 @@ export class Island {
+@@ -1148,6 +1241,7 @@ export class Island {
      window.addEventListener("keydown", (e) => {
        if (e.key === "Escape" && State.mode === "expanded") {
          if (State.pendingApproval) this.foldApproval();
@@ -6394,7 +6531,7 @@ index f7f77db..abe4fc3 100644
          else if (!State.isPinned) this.collapse();
        }
        State.lastActivity = performance.now();
-@@ -1230,6 +1324,7 @@ export class Island {
+@@ -1232,6 +1326,7 @@ export class Island {
        this.fsm.mouseEntered();
      }
      if (!inIsland && wasIn) {
@@ -6402,7 +6539,7 @@ index f7f77db..abe4fc3 100644
        this.fsm.mouseLeft();
      }
  
-@@ -1373,8 +1468,8 @@ export class Island {
+@@ -1375,8 +1470,8 @@ export class Island {
      if (UploadSeq.isActive) this.stepSequence();
      this.updateCountdown(nowMs);
  
@@ -6413,7 +6550,7 @@ index f7f77db..abe4fc3 100644
      // "hidden"`, and engine.busy is permanently true for any state with a
      // looping animation — breathing, ratelimit sweat, sleeping z's, the search
      // sweep — so a hidden island went on burning frames in exactly the states it
-@@ -1390,7 +1485,7 @@ export class Island {
+@@ -1392,7 +1487,7 @@ export class Island {
        // Mochi always finishes shrinking: stopped half-way, whatever the closed
        // island shows, he stayed big over the closed island.
        ? settling || following || botMoving ||
@@ -6422,7 +6559,7 @@ index f7f77db..abe4fc3 100644
        : settling ||
          !this.botCx.settled || !this.botCy.settled || !this.botSize.settled ||
          greetingActive || this.engine.busy || UploadSeq.isActive || viewAnimating || following;
-@@ -1422,7 +1517,7 @@ export class Island {
+@@ -1424,7 +1519,7 @@ export class Island {
      // The drop canvas draws its own Mochi; two of them would overlap. Out on the
      // desktop, he isn't here at all.
      const away = State.mochiOnDesktop;
@@ -6431,7 +6568,7 @@ index f7f77db..abe4fc3 100644
      this.botCanvas.style.opacity = visible ? "1" : "0";
  
      if (State.mode === "expanded" && State.view !== "uploading" && !greetingActive && !this.uploadActive && !away) {
-@@ -1444,7 +1539,6 @@ export class Island {
+@@ -1446,7 +1541,6 @@ export class Island {
      const size = this.botSize.value;
      const w = Math.max(1, Math.round(size));
      const hCss = w + BOT_OVERHANG;
@@ -6439,7 +6576,7 @@ index f7f77db..abe4fc3 100644
      const dpr = Math.min(2, window.devicePixelRatio || 1);
      // The bitmap only ever grows (to the biggest Mochi yet, at least
      // BOT_CANVAS_MIN), and Mochi is drawn centred in it. Resized every frame of
-@@ -1463,7 +1557,7 @@ export class Island {
+@@ -1465,7 +1559,7 @@ export class Island {
      }
      const fw = this.canvasPx + BOT_SIDE * 2;
      const fh = this.canvasPx + BOT_OVERHANG;
@@ -6448,7 +6585,7 @@ index f7f77db..abe4fc3 100644
      const oy = (fh - hCss) / 2;
      this.botCanvas.style.left = `${this.botCx.value - fw / 2}px`;
      this.botCanvas.style.top = `${this.botCy.value - BOT_OVERHANG / 2 - fh / 2}px`;
-@@ -1474,6 +1568,7 @@ export class Island {
+@@ -1476,6 +1570,7 @@ export class Island {
      const focus = State.focusTask;
      // A new Coucou waits: over an idle or sleeping Mochi, the blue and the arrow
      // badge (whats-new.ts). Anything Mochi has to say comes first.
@@ -6456,7 +6593,7 @@ index f7f77db..abe4fc3 100644
      this.engine.setUpdateHint(this.updateHintOn() ? UPDATE_BLUE_RGB : null);
      // While a plan card is open Mochi wears the plan's colour, like its pill.
      this.engine.bodyColor = planCardOpen()
-@@ -1503,7 +1598,7 @@ export class Island {
+@@ -1505,7 +1600,7 @@ export class Island {
      const mainFocused = State.focusId == null || State.focusId === State.mainPillId;
      const showOutfit = mainFocused || State.mode !== "expanded" || inWardrobe;
      const outfit = State.wardrobePreview ?? this.seasons.get(parseOutfit(State.settings.mochiOutfit));
@@ -6464,8 +6601,8 @@ index f7f77db..abe4fc3 100644
 +    this.engine.setOutfit(showOutfit && !this.engine.originalBody ? outfit : "none", !inWardrobe);
      // Dances while music plays: always in the compact island, expanded only on
      // the music pill's card (BotCanvasView, macOS). Asked every frame.
-     this.engine.setDancing(islandDances({
-@@ -1559,8 +1654,22 @@ export class Island {
+     this.engine.setDancing(
+@@ -1569,8 +1664,22 @@ export class Island {
  
    // ── DOM sync ────────────────────────────────────────────────────────────────
  
@@ -6488,7 +6625,7 @@ index f7f77db..abe4fc3 100644
      const greetingActive = expanded && State.view === "greeting";
  
      const live = expanded && !greetingActive;
-@@ -1581,41 +1690,59 @@ export class Island {
+@@ -1591,41 +1700,59 @@ export class Island {
      for (const [name, view] of this.views) {
        const on = name === State.view;
        view.el.classList.toggle("on", on);
@@ -6561,7 +6698,7 @@ index f7f77db..abe4fc3 100644
      this.compactPlan.style.opacity = showPlan ? "1" : "0";
      this.compactPlan.style.pointerEvents = showPlan ? "auto" : "none";
      if (showPlan) {
-@@ -1631,23 +1758,71 @@ export class Island {
+@@ -1641,23 +1768,71 @@ export class Island {
        ? `${parseFloat(this.compactPlan.style.right) + this.compactPlan.offsetWidth + 8}px`
        : "";
  
@@ -6642,7 +6779,7 @@ index f7f77db..abe4fc3 100644
    }
  
    /** Applies settings coming from Rust at boot. */
-@@ -1664,9 +1839,12 @@ export class Island {
+@@ -1674,9 +1849,12 @@ export class Island {
      Sound.setVolume(State.settings.soundVolume);
      this.fsm.homeToPetitDelay = State.settings.autoCloseInterval;
      this.fsm.openOnHover = State.settings.openOnHover;
@@ -6656,7 +6793,7 @@ index f7f77db..abe4fc3 100644
    }
  
    get panelSize() {
-@@ -1674,6 +1852,6 @@ export class Island {
+@@ -1684,6 +1862,6 @@ export class Island {
    }
  
    get chatHeight() {
@@ -6666,7 +6803,7 @@ index f7f77db..abe4fc3 100644
  }
 diff --git a/windows/src/island/notice.ts b/windows/src/island/notice.ts
 new file mode 100644
-index 0000000..5b3eb2f
+index 0000000000000000000000000000000000000000..5b3eb2fc674050895c133c338560dd85b3dffcd9
 --- /dev/null
 +++ b/windows/src/island/notice.ts
 @@ -0,0 +1,127 @@
@@ -6798,7 +6935,7 @@ index 0000000..5b3eb2f
 +  }};
 +}
 diff --git a/windows/src/island/shortcuts.ts b/windows/src/island/shortcuts.ts
-index 4cff264..b5cf6eb 100644
+index 4cff26412f7334f5944a62ddcbd34b11edcd9e24..b5cf6ebeb6ca02e58aea3778d302d2dfb003fa36 100644
 --- a/windows/src/island/shortcuts.ts
 +++ b/windows/src/island/shortcuts.ts
 @@ -63,6 +63,7 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
@@ -6834,7 +6971,7 @@ index 4cff264..b5cf6eb 100644
        if (!action) return;
        e.preventDefault();
 diff --git a/windows/src/main.ts b/windows/src/main.ts
-index 42c078a..eaa1a6b 100644
+index ff59f89ddbe7b0a0d348754e6abadc42ec07dd8e..18d1a149d8f1417427c7fd6e2b732afff010f6ae 100644
 --- a/windows/src/main.ts
 +++ b/windows/src/main.ts
 @@ -5,6 +5,7 @@ import { Bridge, IS_TAURI, onEvent } from "./core/bridge";
@@ -6845,7 +6982,7 @@ index 42c078a..eaa1a6b 100644
  import { registerHookHandlers } from "./island/hooks";
  import { loadUserSkins } from "./mochi/skin-loader";
  import { registerPhoneLink } from "./island/phone-link";
-@@ -70,6 +71,13 @@ async function main() {
+@@ -72,6 +73,13 @@ async function main() {
    // X11: the pointer off the island too, for Mochi's eyes (platform/linux.rs).
    await onEvent<{ x: number; y: number }>("cursor-global", ({ x, y }) => island.onGlobalCursor(x, y));
    await onEvent<null>("closed-hover", () => island.wakeFromClosed());
@@ -6859,7 +6996,7 @@ index 42c078a..eaa1a6b 100644
  
    /** Pause has to reach Rust too, or the pollers keep calling out. */
    const setPaused = (on: boolean) => {
-@@ -165,6 +173,7 @@ async function main() {
+@@ -167,6 +175,7 @@ async function main() {
    });
  
    registerHookHandlers(island);
@@ -6868,7 +7005,7 @@ index 42c078a..eaa1a6b 100644
    registerIntegrationHandlers(island);
    registerShortcutHandlers(island, () => setPaused(false));
 diff --git a/windows/src/mochi/engine.ts b/windows/src/mochi/engine.ts
-index d76f16e..9471030 100644
+index d76f16e95887e6176c7adf501f7559361a440477..947103003cd720f821bdc8de1bbe5223d51ab37e 100644
 --- a/windows/src/mochi/engine.ts
 +++ b/windows/src/mochi/engine.ts
 @@ -67,8 +67,10 @@ const EYE_W = 0.25;
@@ -6971,7 +7108,7 @@ index d76f16e..9471030 100644
        x.beginPath();
        x.ellipse(0, 0, hew, heh, 0, 0, Math.PI * 2);
 diff --git a/windows/src/pill/main.ts b/windows/src/pill/main.ts
-index 07dc64c..89af3be 100644
+index 07dc64c3cee7fd214af0ecdc5b7624dd02f10a00..89af3be7ea856cfc6f1a285e176c6122b933bb08 100644
 --- a/windows/src/pill/main.ts
 +++ b/windows/src/pill/main.ts
 @@ -49,7 +49,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text = ""):
@@ -6993,7 +7130,7 @@ index 07dc64c..89af3be 100644
        } else {
          c.append(mochiSlot(), el("span", "message", messageText() ?? ""));
 diff --git a/windows/src/pill/pill.css b/windows/src/pill/pill.css
-index 33459c1..f953964 100644
+index 33459c17d6f59bc4e7026de37f6a4d07a756a477..f9539640bd1829ce4cbd2eca0acc52927b8d6393 100644
 --- a/windows/src/pill/pill.css
 +++ b/windows/src/pill/pill.css
 @@ -1,3 +1,5 @@
@@ -7179,7 +7316,7 @@ index 33459c1..f953964 100644
    display: inline-flex;
    align-items: center;
 diff --git a/windows/src/settings/settings.css b/windows/src/settings/settings.css
-index 11af38a..6dc3602 100644
+index 11af38a024deade91bb33a0ae80bf4b9d7149020..6dc3602ed08bef7f8773b60f9804dc7e7707bfe0 100644
 --- a/windows/src/settings/settings.css
 +++ b/windows/src/settings/settings.css
 @@ -1,3 +1,5 @@
@@ -7416,7 +7553,7 @@ index 11af38a..6dc3602 100644
  
  /* Arabic: the window reads right to left (main.ts sets <html dir="rtl">);
 diff --git a/windows/src/settings/updates.ts b/windows/src/settings/updates.ts
-index f05e0b2..5b9baa5 100644
+index f05e0b298aaed7750342581e7001c072c0c658d9..5b9baa555cbdd31cd2459962788d0bb4050f954e 100644
 --- a/windows/src/settings/updates.ts
 +++ b/windows/src/settings/updates.ts
 @@ -50,7 +50,7 @@ export function updateRows(toggle: Toggle, version: string): HTMLElement[] {
@@ -7429,7 +7566,7 @@ index f05e0b2..5b9baa5 100644
  
    updatesListener = (fresh) => {
 diff --git a/windows/src/style.css b/windows/src/style.css
-index f314b53..a6e259b 100644
+index f314b539e3c1ba00c52a313ee6298119ff3d160c..a6e259b6c6c7bcec43e6074319a33732ca200b9e 100644
 --- a/windows/src/style.css
 +++ b/windows/src/style.css
 @@ -1,5 +1,6 @@
@@ -8526,7 +8663,7 @@ index f314b53..a6e259b 100644
 +}
 diff --git a/windows/src/theme.css b/windows/src/theme.css
 new file mode 100644
-index 0000000..91a8088
+index 0000000000000000000000000000000000000000..91a808819cd8f5d9c18373fef8799384c2a8780b
 --- /dev/null
 +++ b/windows/src/theme.css
 @@ -0,0 +1,60 @@
@@ -8592,7 +8729,7 @@ index 0000000..91a8088
 +}
 diff --git a/windows/src/views/agent-room.ts b/windows/src/views/agent-room.ts
 new file mode 100644
-index 0000000..0299a51
+index 0000000000000000000000000000000000000000..0299a51c97498d86b6678dbde7cbe8cfba34d7ae
 --- /dev/null
 +++ b/windows/src/views/agent-room.ts
 @@ -0,0 +1,177 @@
@@ -8774,7 +8911,7 @@ index 0000000..0299a51
 +  } };
 +}
 diff --git a/windows/src/views/chat.ts b/windows/src/views/chat.ts
-index 4ddde19..836b8be 100644
+index 4ddde198b975e9676d2380bfdaeef1c795526478..836b8bef0e1554a98ee36cafb79d75d1d6d036cf 100644
 --- a/windows/src/views/chat.ts
 +++ b/windows/src/views/chat.ts
 @@ -1,3 +1,4 @@
@@ -8837,7 +8974,7 @@ index 4ddde19..836b8be 100644
 +}
 diff --git a/windows/src/views/codex-activity.ts b/windows/src/views/codex-activity.ts
 new file mode 100644
-index 0000000..e49c291
+index 0000000000000000000000000000000000000000..e49c291afe9b9bdb2b9e84422e6690277da9bdc0
 --- /dev/null
 +++ b/windows/src/views/codex-activity.ts
 @@ -0,0 +1,168 @@
@@ -9011,7 +9148,7 @@ index 0000000..e49c291
 +}
 diff --git a/windows/src/views/codex-chat.ts b/windows/src/views/codex-chat.ts
 new file mode 100644
-index 0000000..3c2ed82
+index 0000000000000000000000000000000000000000..3c2ed82e8cdac137d09d34356d733e75ad05fb11
 --- /dev/null
 +++ b/windows/src/views/codex-chat.ts
 @@ -0,0 +1,171 @@
@@ -9187,7 +9324,7 @@ index 0000000..3c2ed82
 +  } };
 +}
 diff --git a/windows/src/views/github.ts b/windows/src/views/github.ts
-index 11f0065..adb9039 100644
+index 11f00652e6d7a62596757264ee1fc7e9efabc185..adb90399ca0b2efca9f7a1e468d62f27005fb099 100644
 --- a/windows/src/views/github.ts
 +++ b/windows/src/views/github.ts
 @@ -14,8 +14,9 @@ import {
@@ -9354,7 +9491,7 @@ index 11f0065..adb9039 100644
 +      : h("div", { class: "int-card" }, backButton(sectionTitle(openSection), onBack), h("div", { class: "gh-empty", text: t("Check token permissions to load this section.") }));
  }
 diff --git a/windows/src/views/integrations.ts b/windows/src/views/integrations.ts
-index 3aa8375..0cf6060 100644
+index 3aa8375d73fcc2f59a30ee7e6fb224410916f015..0cf606028da4d5106c88cb63e56b8caebe52508a 100644
 --- a/windows/src/views/integrations.ts
 +++ b/windows/src/views/integrations.ts
 @@ -8,7 +8,7 @@ import { State, type AgentTask } from "../core/state";
@@ -9382,7 +9519,7 @@ index 3aa8375..0cf6060 100644
    }
    if (task.id === "integration_gitlab") {
 diff --git a/windows/src/views/launch.ts b/windows/src/views/launch.ts
-index eb48fd0..c2fe9cc 100644
+index eb48fd08ad3349a68f285a2b7ee1514e1d0d7ca8..c2fe9cc498f03985a1a31e77d85cfebbe79dbedd 100644
 --- a/windows/src/views/launch.ts
 +++ b/windows/src/views/launch.ts
 @@ -52,6 +52,16 @@ export function buildLaunch(actions: ViewActions): ViewHost {
@@ -9454,7 +9591,7 @@ index eb48fd0..c2fe9cc 100644
      focus() {
 diff --git a/windows/src/views/sendoa-tools.ts b/windows/src/views/sendoa-tools.ts
 new file mode 100644
-index 0000000..90d0056
+index 0000000000000000000000000000000000000000..90d0056d1f0ee300e849aebf7905a39608f13ede
 --- /dev/null
 +++ b/windows/src/views/sendoa-tools.ts
 @@ -0,0 +1,196 @@
@@ -9655,7 +9792,7 @@ index 0000000..90d0056
 +  };
 +}
 diff --git a/windows/src/views/spotify.ts b/windows/src/views/spotify.ts
-index 27fc2e5..ad093f2 100644
+index 27fc2e5e9b9d9847e19adf50858e8060002e675a..ad093f21fc35050b04f0e78e5fc4dd5678a39669 100644
 --- a/windows/src/views/spotify.ts
 +++ b/windows/src/views/spotify.ts
 @@ -12,7 +12,7 @@ import { ICONS } from "./icons";
@@ -9834,7 +9971,7 @@ index 27fc2e5..ad093f2 100644
  
 diff --git a/windows/src/views/task-history.ts b/windows/src/views/task-history.ts
 new file mode 100644
-index 0000000..f5aeb0b
+index 0000000000000000000000000000000000000000..f5aeb0b1269635c67095198e7c89b3f49eb0d05e
 --- /dev/null
 +++ b/windows/src/views/task-history.ts
 @@ -0,0 +1,51 @@
@@ -9890,7 +10027,7 @@ index 0000000..f5aeb0b
 +  return { el, sync };
 +}
 diff --git a/windows/src/views/update.ts b/windows/src/views/update.ts
-index e851100..3bcc407 100644
+index e851100d9035a0df65761cae88ed53958e9eb164..3bcc407e4798a3c5df70131ef21f1eef3ecdf7ff 100644
 --- a/windows/src/views/update.ts
 +++ b/windows/src/views/update.ts
 @@ -48,7 +48,7 @@ export function buildUpdate(): ViewHost {
@@ -9903,7 +10040,7 @@ index e851100..3bcc407 100644
            btn(t("Yes, tell me"), "primary", () => Updates.answer(true)),
            btn(t("No thanks"), "secondary", () => Updates.answer(false)),
 diff --git a/windows/src/views/usage.ts b/windows/src/views/usage.ts
-index d383339..1da393d 100644
+index d383339f7b768226dec57c6c7ca3373f7fe6f525..1da393d4e1cf0ea116b7d7136f03d0e94311835b 100644
 --- a/windows/src/views/usage.ts
 +++ b/windows/src/views/usage.ts
 @@ -12,13 +12,13 @@
@@ -10044,7 +10181,7 @@ index d383339..1da393d 100644
  }
 diff --git a/windows/src/views/utilities.ts b/windows/src/views/utilities.ts
 new file mode 100644
-index 0000000..4031642
+index 0000000000000000000000000000000000000000..4031642e5275076bcad0f4995b2720d8f9604526
 --- /dev/null
 +++ b/windows/src/views/utilities.ts
 @@ -0,0 +1,155 @@
@@ -10204,7 +10341,7 @@ index 0000000..4031642
 +  };
 +}
 diff --git a/windows/src/views/views.ts b/windows/src/views/views.ts
-index c8ae800..6253bc1 100644
+index fcd0476cd8720d5eb58ccb975edd2d2f4f30dcef..d0d7e661b4f760f8b20c71b8769175f55d1727ef 100644
 --- a/windows/src/views/views.ts
 +++ b/windows/src/views/views.ts
 @@ -1,3 +1,5 @@
@@ -10226,7 +10363,7 @@ index c8ae800..6253bc1 100644
  import { buildWhatsNew } from "./whatsnew";
  import { buildLaunch } from "./launch";
  import { buildSpotifyCard, buildSpotifyPill, type SpotifyPillHost } from "./spotify";
-@@ -36,6 +41,7 @@ import type { ViewCommand } from "../island/shortcuts";
+@@ -38,6 +43,7 @@ import type { ViewCommand } from "../island/shortcuts";
  
  export interface ViewActions {
    setView(v: IslandViewName): void;
@@ -10234,7 +10371,7 @@ index c8ae800..6253bc1 100644
    /** "Cancel" on a dropped file: forgets it and goes back home. */
    cancelDrop(): void;
    collapse(): void;
-@@ -63,7 +69,7 @@ export interface ViewActions {
+@@ -65,7 +71,7 @@ export interface ViewActions {
    /** The island takes the keyboard (a text field in a card) or gives it back. */
    keyboard(on: boolean): void;
    /** Something is being typed in a card: the island stays open until it is sent or cleared. */
@@ -10243,7 +10380,7 @@ index c8ae800..6253bc1 100644
    /** A Claude Code session was started from the launch card: Mochi is pleased, the island folds. */
    launched(): void;
  }
-@@ -71,6 +77,9 @@ export interface ViewActions {
+@@ -73,6 +79,9 @@ export interface ViewActions {
  export interface ViewHost {
    el: HTMLElement;
    sync(): void;
@@ -10253,7 +10390,7 @@ index c8ae800..6253bc1 100644
    /** Called when the view becomes active, for views with a text field. */
    focus?(): void;
    /** Called every frame while the view is on screen. True = needs another frame. */
-@@ -121,6 +130,7 @@ function stack(padLeft: number, padRight: number, ...children: Node[]): HTMLElem
+@@ -123,6 +132,7 @@ function stack(padLeft: number, padRight: number, ...children: Node[]): HTMLElem
  
  export function buildHeader(actions: ViewActions): ViewHost {
    const tabHome = h("button", { class: "tab", title: tl("Overview"), onclick: () => go("overview") }, svg(ICONS.house, 17));
@@ -10261,7 +10398,7 @@ index c8ae800..6253bc1 100644
    const tabChat = h("button", { class: "tab", title: tl("Ask"), onclick: () => go("prompt") }, svg(ICONS.bubbleRound, 19));
    const tabDrop = h("button", { class: "tab", title: tl("Drop"), onclick: () => go("upload") }, svg(ICONS.plus, 16));
    // A new Claude Code session, in a project, from here (Mac: the terminal tab).
-@@ -130,6 +140,8 @@ export function buildHeader(actions: ViewActions): ViewHost {
+@@ -132,6 +142,8 @@ export function buildHeader(actions: ViewActions): ViewHost {
      svg(ICONS.terminal, 17, { stroke: 1.7 }),
    );
  
@@ -10270,7 +10407,7 @@ index c8ae800..6253bc1 100644
    const gearBtn = h("button", { title: tl("Settings"), onclick: () => go("settings") }, svg(ICONS.gearLine, 18, { stroke: 1.6 }));
    const soundBtn = h("button", { title: tl("Mute"), onclick: () => actions.toggleSound() }, svg(ICONS.speakerLine, 18, { stroke: 1.6 }));
    // Folds back to the compact island now, without waiting for the timer (the
-@@ -149,7 +161,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
+@@ -151,7 +163,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
    const el = h(
      "div",
      { id: "header" },
@@ -10279,7 +10416,7 @@ index c8ae800..6253bc1 100644
      h("div", { class: "header-actions" }, planPills, gearBtn, soundBtn, closeBtn),
    );
    const headerActions = el.lastElementChild as HTMLElement;
-@@ -158,7 +170,13 @@ export function buildHeader(actions: ViewActions): ViewHost {
+@@ -160,7 +172,13 @@ export function buildHeader(actions: ViewActions): ViewHost {
      el,
      sync() {
        const v = State.view;
@@ -10293,7 +10430,7 @@ index c8ae800..6253bc1 100644
        tabChat.classList.toggle("on", v === "prompt");
        tabDrop.classList.toggle("on", v === "upload");
        tabLaunch.classList.toggle("on", v === "launch");
-@@ -205,6 +223,11 @@ function buildOverview(actions: ViewActions): ViewHost {
+@@ -207,6 +225,11 @@ function buildOverview(actions: ViewActions): ViewHost {
      activeDiffId = diffId;
      State.notify();
    });
@@ -10305,7 +10442,7 @@ index c8ae800..6253bc1 100644
    const who = h("div", { class: "who" });
    const tickerBody = h("div", { class: "card-body" }, who, ticker.el);
    const leftBody = h("div", { class: "left-body" });
-@@ -324,6 +347,7 @@ function buildOverview(actions: ViewActions): ViewHost {
+@@ -328,6 +351,7 @@ function buildOverview(actions: ViewActions): ViewHost {
        const task = State.focusTask;
        if (task?.id !== lastFocus) {
          lastFocus = task?.id ?? null;
@@ -10313,7 +10450,7 @@ index c8ae800..6253bc1 100644
          detailOpen = false;
          activeDiffId = null;
          cardKey = "";
-@@ -387,6 +411,12 @@ function buildOverview(actions: ViewActions): ViewHost {
+@@ -391,6 +415,12 @@ function buildOverview(actions: ViewActions): ViewHost {
              text: `${Math.min(task.stepIndex + 1, task.steps.length)}/${task.steps.length}`,
            }));
          }
@@ -10326,7 +10463,7 @@ index c8ae800..6253bc1 100644
          ticker.sync(task);
        } else if (task && task.id === SPOTIFY_ID) {
          // Its own card for every state: playing, idle, not installed.
-@@ -585,6 +615,7 @@ function buildApproval(actions: ViewActions): ViewHost {
+@@ -602,6 +632,7 @@ function buildApproval(actions: ViewActions): ViewHost {
        // is the command, the file path or the URL being authorised, not just the
        // name of the tool asking.
        code.textContent = State.pendingApproval?.command || State.pendingApproval?.tool || "…";
@@ -10334,7 +10471,7 @@ index c8ae800..6253bc1 100644
        // Two buttons, built once per kind of card. Rebuilding them between a
        // mouse-down and a mouse-up would swallow the click. "Always" is gone until
        // the remembered-rules list exists to back it. Antigravity waits on the card:
-@@ -865,6 +896,7 @@ export function buildViews(
+@@ -882,6 +913,7 @@ export function buildViews(
  ): Map<IslandViewName, ViewHost> {
    const map = new Map<IslandViewName, ViewHost>();
    map.set("overview", buildOverview(actions));
@@ -10342,7 +10479,7 @@ index c8ae800..6253bc1 100644
    map.set("empty", buildEmpty(actions));
    map.set("approval", buildApproval(actions));
    map.set("question", buildQuestion(actions));
-@@ -872,6 +904,20 @@ export function buildViews(
+@@ -889,6 +921,20 @@ export function buildViews(
    map.set("finished", buildFinished(actions));
    map.set("confused", buildConfused());
    map.set("note", buildNote());
@@ -10364,13 +10501,95 @@ index c8ae800..6253bc1 100644
    map.set("prompt", buildPrompt(onChatHeightChange));
    map.set("upload", buildUpload());
 diff --git a/windows/src/whats-new/whats-new.json b/windows/src/whats-new/whats-new.json
-index 0210f5d..155ab5c 100644
+index 44caac81a1a70950a70e8f59aa363f6d13b058d8..bdd9ad2acb7284bf5e878b7fe4dc8cfd4ab1733d 100644
 --- a/windows/src/whats-new/whats-new.json
 +++ b/windows/src/whats-new/whats-new.json
-@@ -1,6 +1,231 @@
+@@ -1,6 +1,81 @@
  {
    "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
    "releases": [
++    {
++      "version": "0.8.4-sendoa.1",
++      "items": [
++        {
++          "icon": "shield",
++          "title": {
++            "en": "Your Claude limit stays yours",
++            "zh-Hans": "你的 Claude 额度只归你用",
++            "hi": "आपकी Claude सीमा आपकी ही रहती है",
++            "es": "Tu límite de Claude es tuyo",
++            "ar": "حدّ Claude يبقى لك",
++            "fr": "Ta limite Claude reste à toi",
++            "bn": "আপনার Claude সীমা আপনারই থাকে",
++            "pt-BR": "Seu limite do Claude é seu",
++            "ru": "Ваш лимит Claude — только ваш",
++            "id": "Batas Claude tetap milikmu",
++            "de": "Dein Claude-Limit bleibt deins",
++            "tr": "Claude limitin sende kalır",
++            "ko": "Claude 한도는 내 것",
++            "ja": "Claude の上限はあなたのもの"
++          },
++          "detail": {
++            "en": "The memory no longer reads your sessions on its own: Live or Full asks first, 20 a day at most.",
++            "zh-Hans": "记忆不再自行读取你的会话：实时或完整模式会先询问，每天最多 20 个。",
++            "hi": "मेमोरी अब ख़ुद आपके सेशन नहीं पढ़ती: Live या Full पहले पूछता है, दिन में ज़्यादा से ज़्यादा 20।",
++            "es": "La memoria ya no lee tus sesiones sola: Live o Full preguntan antes, 20 al día como máximo.",
++            "ar": "لم تعد الذاكرة تقرأ جلساتك وحدها: Live أو Full يسألان أولًا، 20 في اليوم كحدّ أقصى.",
++            "fr": "La mémoire ne lit plus tes sessions toute seule : Live ou Full demande d'abord, 20 par jour au plus.",
++            "bn": "মেমরি আর নিজে থেকে আপনার সেশন পড়ে না: Live বা Full আগে জিজ্ঞেস করে, দিনে সর্বোচ্চ ২০টি।",
++            "pt-BR": "A memória não lê mais suas sessões sozinha: Live ou Full perguntam antes, no máximo 20 por dia.",
++            "ru": "Память больше не читает сессии сама: Live или Full сначала спросят, не больше 20 в день.",
++            "id": "Memori tak lagi membaca sesimu sendiri: Live atau Full bertanya dulu, maksimal 20 sehari.",
++            "de": "Das Gedächtnis liest deine Sitzungen nicht mehr von selbst: Live oder Full fragt erst, höchstens 20 am Tag.",
++            "tr": "Hafıza oturumlarını artık kendi kendine okumaz: Live veya Full önce sorar, günde en fazla 20.",
++            "ko": "메모리가 더 이상 세션을 혼자 읽지 않아요. Live나 Full은 먼저 묻고, 하루 최대 20개예요.",
++            "ja": "メモリーが勝手にセッションを読むことはもうありません。Live か Full は先に確認し、1 日最大 20 件。"
++          }
++        },
++        {
++          "icon": "sparkles",
++          "title": {
++            "en": "A clearer Graph",
++            "zh-Hans": "更清晰的图谱",
++            "hi": "साफ़ ग्राफ़",
++            "es": "Un Grafo más claro",
++            "ar": "رسم أوضح",
++            "fr": "Un Graphe plus lisible",
++            "bn": "আরও স্পষ্ট গ্রাফ",
++            "pt-BR": "Um Grafo mais claro",
++            "ru": "Граф стал понятнее",
++            "id": "Grafik lebih jelas",
++            "de": "Ein klarerer Graph",
++            "tr": "Daha net bir Grafik",
++            "ko": "더 선명한 그래프",
++            "ja": "見やすくなったグラフ"
++          },
++          "detail": {
++            "en": "Stars spread over the galaxy, bigger, with each project's name, even with a young memory.",
++            "zh-Hans": "即使记忆还少，星星也会铺满星系，更大，并显示每个项目的名字。",
++            "hi": "नई मेमोरी में भी तारे पूरी आकाशगंगा में फैलते हैं, बड़े, हर प्रोजेक्ट के नाम के साथ।",
++            "es": "Las estrellas se reparten por la galaxia, más grandes y con el nombre de cada proyecto.",
++            "ar": "تنتشر النجوم في المجرّة، أكبر حجمًا ومع اسم كل مشروع، حتى مع ذاكرة صغيرة.",
++            "fr": "Les étoiles occupent toute la galaxie, plus grosses, avec le nom de chaque projet.",
++            "bn": "নতুন মেমরিতেও তারারা পুরো গ্যালাক্সিতে ছড়ায়, বড় হয়ে, প্রতিটি প্রজেক্টের নাম সহ।",
++            "pt-BR": "As estrelas se espalham pela galáxia, maiores e com o nome de cada projeto.",
++            "ru": "Звёзды занимают всю галактику, они крупнее и с названием каждого проекта.",
++            "id": "Bintang tersebar di seluruh galaksi, lebih besar, dengan nama tiap proyek.",
++            "de": "Die Sterne verteilen sich über die Galaxie, größer, mit dem Namen jedes Projekts.",
++            "tr": "Yıldızlar galaksiye yayılır, daha büyük ve her projenin adıyla.",
++            "ko": "메모리가 적어도 별이 은하 전체에 퍼지고, 더 크게, 프로젝트 이름과 함께 보여요.",
++            "ja": "メモリーが少なくても、星は銀河全体に広がり、大きく、各プロジェクト名付きで表示。"
++          }
++        }
++      ]
++    },
+     {
+       "version": "0.8.4",
+       "items": [
+@@ -446,6 +521,231 @@
+         }
+       ]
+     },
 +    {
 +      "version": "0.7.0-sendoa.3",
 +      "items": [
@@ -10599,16 +10818,37 @@ index 0210f5d..155ab5c 100644
      {
        "version": "0.7.0",
        "items": [
-@@ -146,6 +371,151 @@
-         }
+@@ -592,7 +892,7 @@
        ]
      },
-+    {
+     {
+-      "version": "0.6.0",
 +      "version": "0.6.0-sendoa.1",
-+      "items": [
-+        {
+       "items": [
+         {
+           "icon": "shield",
+@@ -737,22 +1037,432 @@
+       ]
+     },
+     {
+-      "version": "0.5.9",
++      "version": "0.6.0",
+       "items": [
+         {
+-          "icon": "eye",
 +          "icon": "shield",
-+          "title": {
+           "title": {
+-            "en": "The island stays on screen",
+-            "zh-Hans": "灵动岛一直在屏幕上",
+-            "hi": "आइलैंड स्क्रीन पर बना रहता है",
+-            "es": "La isla se queda en pantalla",
+-            "ar": "تبقى الجزيرة على الشاشة",
+-            "fr": "L'île reste à l'écran",
+-            "bn": "আইল্যান্ড স্ক্রিনে থাকে",
+-            "pt-BR": "A ilha fica na tela",
+-            "ru": "Остров остаётся на экране",
+-            "id": "Pulau tetap di layar",
+-            "de": "Die Insel bleibt auf dem Bildschirm",
 +            "en": "Approve Antigravity and OpenCode",
 +            "zh-Hans": "批准 Antigravity 和 OpenCode",
 +            "hi": "Antigravity और OpenCode को मंज़ूरी",
@@ -10712,50 +10952,6 @@ index 0210f5d..155ab5c 100644
 +          }
 +        },
 +        {
-+          "icon": "phone",
-+          "title": {
-+            "en": "Start Claude Code from your phone",
-+            "zh-Hans": "用手机启动 Claude Code",
-+            "hi": "फ़ोन से Claude Code शुरू करें",
-+            "es": "Inicia Claude Code desde tu teléfono",
-+            "ar": "شغّل Claude Code من هاتفك",
-+            "fr": "Lance Claude Code depuis ton téléphone",
-+            "bn": "ফোন থেকে Claude Code চালু করুন",
-+            "pt-BR": "Inicie o Claude Code pelo celular",
-+            "ru": "Запускайте Claude Code с телефона",
-+            "id": "Mulai Claude Code dari ponselmu",
-+            "de": "Claude Code vom Handy starten",
-+            "tr": "Claude Code'u telefonundan başlat",
-+            "ko": "휴대폰에서 Claude Code 시작",
-+            "ja": "スマホから Claude Code を開始"
-+          },
-+          "detail": {
-+            "en": "With Coucou for Android 0.6.0. Off by default: Settings → Android phone.",
-+            "zh-Hans": "需要 Coucou Android 0.6.0。默认关闭：设置 → Android 手机。",
-+            "hi": "Coucou Android 0.6.0 के साथ। डिफ़ॉल्ट रूप से बंद: सेटिंग्स → Android फ़ोन।",
-+            "es": "Con Coucou para Android 0.6.0. Desactivado por defecto: Ajustes → Teléfono Android.",
-+            "ar": "مع Coucou لـ Android 0.6.0. متوقف افتراضيًا: الإعدادات ← هاتف Android.",
-+            "fr": "Avec Coucou pour Android 0.6.0. Désactivé par défaut : Réglages → Téléphone Android.",
-+            "bn": "Coucou Android 0.6.0 দিয়ে। ডিফল্টভাবে বন্ধ: সেটিংস → Android ফোন।",
-+            "pt-BR": "Com o Coucou para Android 0.6.0. Desligado por padrão: Ajustes → Celular Android.",
-+            "ru": "С Coucou для Android 0.6.0. По умолчанию выключено: Настройки → Телефон Android.",
-+            "id": "Dengan Coucou untuk Android 0.6.0. Mati secara bawaan: Pengaturan → Ponsel Android.",
-+            "de": "Mit Coucou für Android 0.6.0. Standardmäßig aus: Einstellungen → Android-Telefon.",
-+            "tr": "Android için Coucou 0.6.0 ile. Varsayılan olarak kapalı: Ayarlar → Android telefon.",
-+            "ko": "Android용 Coucou 0.6.0과 함께. 기본값은 꺼짐: 설정 → Android 휴대폰.",
-+            "ja": "Android 版 Coucou 0.6.0 で。初期設定はオフ：設定 → Android スマートフォン。"
-+          }
-+        }
-+      ]
-+    },
-     {
-       "version": "0.6.0",
-       "items": [
-@@ -255,38 +625,303 @@
-           }
-         },
-         {
--          "icon": "phone",
 +          "icon": "phone",
 +          "title": {
 +            "en": "Start Claude Code from your phone",
@@ -11022,21 +11218,7 @@ index 0210f5d..155ab5c 100644
 +        },
 +        {
 +          "icon": "bell",
-           "title": {
--            "en": "Start Claude Code from your phone",
--            "zh-Hans": "用手机启动 Claude Code",
--            "hi": "फ़ोन से Claude Code शुरू करें",
--            "es": "Inicia Claude Code desde tu teléfono",
--            "ar": "شغّل Claude Code من هاتفك",
--            "fr": "Lance Claude Code depuis ton téléphone",
--            "bn": "ফোন থেকে Claude Code চালু করুন",
--            "pt-BR": "Inicie o Claude Code pelo celular",
--            "ru": "Запускайте Claude Code с телефона",
--            "id": "Mulai Claude Code dari ponselmu",
--            "de": "Claude Code vom Handy starten",
--            "tr": "Claude Code'u telefonundan başlat",
--            "ko": "휴대폰에서 Claude Code 시작",
--            "ja": "スマホから Claude Code を開始"
++          "title": {
 +            "en": "Silence while you speak",
 +            "zh-Hans": "说话时保持安静",
 +            "hi": "बोलते समय शांति",
@@ -11051,22 +11233,8 @@ index 0210f5d..155ab5c 100644
 +            "tr": "Konuşurken sessizlik",
 +            "ko": "말하는 동안 조용히",
 +            "ja": "話している間は静かに"
-           },
-           "detail": {
--            "en": "With Coucou for Android 0.6.0. Off by default: Settings → Android phone.",
--            "zh-Hans": "需要 Coucou Android 0.6.0。默认关闭：设置 → Android 手机。",
--            "hi": "Coucou Android 0.6.0 के साथ। डिफ़ॉल्ट रूप से बंद: सेटिंग्स → Android फ़ोन।",
--            "es": "Con Coucou para Android 0.6.0. Desactivado por defecto: Ajustes → Teléfono Android.",
--            "ar": "مع Coucou لـ Android 0.6.0. متوقف افتراضيًا: الإعدادات ← هاتف Android.",
--            "fr": "Avec Coucou pour Android 0.6.0. Désactivé par défaut : Réglages → Téléphone Android.",
--            "bn": "Coucou Android 0.6.0 দিয়ে। ডিফল্টভাবে বন্ধ: সেটিংস → Android ফোন।",
--            "pt-BR": "Com o Coucou para Android 0.6.0. Desligado por padrão: Ajustes → Celular Android.",
--            "ru": "С Coucou для Android 0.6.0. По умолчанию выключено: Настройки → Телефон Android.",
--            "id": "Dengan Coucou untuk Android 0.6.0. Mati secara bawaan: Pengaturan → Ponsel Android.",
--            "de": "Mit Coucou für Android 0.6.0. Standardmäßig aus: Einstellungen → Android-Telefon.",
--            "tr": "Android için Coucou 0.6.0 ile. Varsayılan olarak kapalı: Ayarlar → Android telefon.",
--            "ko": "Android용 Coucou 0.6.0과 함께. 기본값은 꺼짐: 설정 → Android 휴대폰.",
--            "ja": "Android 版 Coucou 0.6.0 で。初期設定はオフ：設定 → Android スマートフォン。"
++          },
++          "detail": {
 +            "en": "On Windows, videos, music and calls go quiet while Coucou listens, then come back.",
 +            "zh-Hans": "在 Windows 上，Coucou 聆听时视频、音乐和通话会静音，之后恢复。",
 +            "hi": "Windows पर Coucou के सुनते समय वीडियो, संगीत और कॉल शांत होकर फिर लौट आते हैं।",
@@ -11081,10 +11249,31 @@ index 0210f5d..155ab5c 100644
 +            "tr": "Windows'ta Coucou dinlerken videolar, müzik ve aramalar susar, sonra geri gelir.",
 +            "ko": "Windows에서 Coucou가 듣는 동안 영상·음악·통화가 조용해졌다가 돌아와요.",
 +            "ja": "Windows では Coucou が聞く間、動画・音楽・通話が静かになり、その後戻ります。"
-           }
-         }
-       ]
-@@ -842,6 +1477,382 @@
++          }
++        }
++      ]
++    },
++    {
++      "version": "0.5.9",
++      "items": [
++        {
++          "icon": "eye",
++          "title": {
++            "en": "The island stays on screen",
++            "zh-Hans": "灵动岛一直在屏幕上",
++            "hi": "आइलैंड स्क्रीन पर बना रहता है",
++            "es": "La isla se queda en pantalla",
++            "ar": "تبقى الجزيرة على الشاشة",
++            "fr": "L'île reste à l'écran",
++            "bn": "আইল্যান্ড স্ক্রিনে থাকে",
++            "pt-BR": "A ilha fica na tela",
++            "ru": "Остров остаётся на экране",
++            "id": "Pulau tetap di layar",
++            "de": "Die Insel bleibt auf dem Bildschirm",
+             "tr": "Ada ekranda kalır",
+             "ko": "아일랜드가 화면에 남아요",
+             "ja": "アイランドが画面に残る"
+@@ -1287,6 +1997,382 @@
          }
        ]
      },
@@ -11468,7 +11657,7 @@ index 0210f5d..155ab5c 100644
        "version": "0.5.3",
        "items": [
 diff --git a/windows/src/whats-new/whats-new.ts b/windows/src/whats-new/whats-new.ts
-index d8ef38b..104e2ee 100644
+index d8ef38b8e468fdb54d76bb72ca636bd0d410aa91..104e2ee972362d26fd9fae16d6e8455bee48fc73 100644
 --- a/windows/src/whats-new/whats-new.ts
 +++ b/windows/src/whats-new/whats-new.ts
 @@ -186,6 +186,7 @@ export function showsUpdateHint(waiting: boolean, state: BotStateName, pending:
@@ -11481,7 +11670,7 @@ index d8ef38b..104e2ee 100644
  
 diff --git a/windows/tests/agent-constellation.test.mjs b/windows/tests/agent-constellation.test.mjs
 new file mode 100644
-index 0000000..88f66f3
+index 0000000000000000000000000000000000000000..88f66f34e4ed271a7714b648dbab98b3dd8b4e1f
 --- /dev/null
 +++ b/windows/tests/agent-constellation.test.mjs
 @@ -0,0 +1,169 @@
@@ -11656,7 +11845,7 @@ index 0000000..88f66f3
 +});
 diff --git a/windows/tests/agent-room.test.mjs b/windows/tests/agent-room.test.mjs
 new file mode 100644
-index 0000000..0c8e0f5
+index 0000000000000000000000000000000000000000..0c8e0f54debefc477c10c628f80bf148ed2eb041
 --- /dev/null
 +++ b/windows/tests/agent-room.test.mjs
 @@ -0,0 +1,33 @@
@@ -11695,7 +11884,7 @@ index 0000000..0c8e0f5
 +});
 diff --git a/windows/tests/bot-surface.test.mjs b/windows/tests/bot-surface.test.mjs
 new file mode 100644
-index 0000000..9c9d373
+index 0000000000000000000000000000000000000000..9c9d3738dcde46c5f73daaa0f9ace24b5fdc2a31
 --- /dev/null
 +++ b/windows/tests/bot-surface.test.mjs
 @@ -0,0 +1,50 @@
@@ -11750,7 +11939,7 @@ index 0000000..9c9d373
 +  }
 +});
 diff --git a/windows/tests/chat.test.mjs b/windows/tests/chat.test.mjs
-index 98f65c5..0cbeb63 100644
+index 98f65c528834c0885a14f21fcb7f7994f5a055e2..0cbeb63e8cb0320b1ab8bfffd58e7a81c8b10bf8 100644
 --- a/windows/tests/chat.test.mjs
 +++ b/windows/tests/chat.test.mjs
 @@ -136,6 +136,17 @@ test("a local answer streams into one reply, then the finished text replaces it"
@@ -11773,7 +11962,7 @@ index 98f65c5..0cbeb63 100644
    answers.chat_send = () => new Promise((resolve) => (finish = resolve));
 diff --git a/windows/tests/closed-dance.test.mjs b/windows/tests/closed-dance.test.mjs
 new file mode 100644
-index 0000000..271e330
+index 0000000000000000000000000000000000000000..271e330197613249a9714a04b784d9abfc774fe3
 --- /dev/null
 +++ b/windows/tests/closed-dance.test.mjs
 @@ -0,0 +1,47 @@
@@ -11825,7 +12014,7 @@ index 0000000..271e330
 +  }
 +});
 diff --git a/windows/tests/closed.test.mjs b/windows/tests/closed.test.mjs
-index de4ae57..3243067 100644
+index de4ae5709452510d98a467a805035ba94df9f99e..3243067fb2e707a2e82c86d805add9109239d505 100644
 --- a/windows/tests/closed.test.mjs
 +++ b/windows/tests/closed.test.mjs
 @@ -53,3 +53,26 @@ test("the island is as wide as its line, within bounds", () => {
@@ -11857,7 +12046,7 @@ index de4ae57..3243067 100644
 +});
 diff --git a/windows/tests/codex-activity.test.mjs b/windows/tests/codex-activity.test.mjs
 new file mode 100644
-index 0000000..935b99b
+index 0000000000000000000000000000000000000000..935b99b3924f6ec0a9e46de061ce3b3d6b275d17
 --- /dev/null
 +++ b/windows/tests/codex-activity.test.mjs
 @@ -0,0 +1,115 @@
@@ -11978,7 +12167,7 @@ index 0000000..935b99b
 +});
 diff --git a/windows/tests/codex-chat.test.mjs b/windows/tests/codex-chat.test.mjs
 new file mode 100644
-index 0000000..e0860ba
+index 0000000000000000000000000000000000000000..e0860bacf8062d181e9f86da5d5a67e8b56998be
 --- /dev/null
 +++ b/windows/tests/codex-chat.test.mjs
 @@ -0,0 +1,90 @@
@@ -12074,7 +12263,7 @@ index 0000000..e0860ba
 +});
 diff --git a/windows/tests/codex-flow.test.mjs b/windows/tests/codex-flow.test.mjs
 new file mode 100644
-index 0000000..12b5912
+index 0000000000000000000000000000000000000000..12b5912cea78f6d1922fedf24412e1abc43d4edf
 --- /dev/null
 +++ b/windows/tests/codex-flow.test.mjs
 @@ -0,0 +1,43 @@
@@ -12123,7 +12312,7 @@ index 0000000..12b5912
 +});
 diff --git a/windows/tests/codex-notices.test.mjs b/windows/tests/codex-notices.test.mjs
 new file mode 100644
-index 0000000..ec9234f
+index 0000000000000000000000000000000000000000..ec9234f1a599b43998b92021db737df475e20c47
 --- /dev/null
 +++ b/windows/tests/codex-notices.test.mjs
 @@ -0,0 +1,76 @@
@@ -12205,7 +12394,7 @@ index 0000000..ec9234f
 +});
 diff --git a/windows/tests/compact-clock.test.mjs b/windows/tests/compact-clock.test.mjs
 new file mode 100644
-index 0000000..1a69a25
+index 0000000000000000000000000000000000000000..1a69a25dfb724cb597d35f02e453ebfe3429e6d6
 --- /dev/null
 +++ b/windows/tests/compact-clock.test.mjs
 @@ -0,0 +1,94 @@
@@ -12305,7 +12494,7 @@ index 0000000..1a69a25
 +});
 diff --git a/windows/tests/compact-music.test.mjs b/windows/tests/compact-music.test.mjs
 new file mode 100644
-index 0000000..ca2b556
+index 0000000000000000000000000000000000000000..ca2b556cfcf479dd40f5d99095bd1e937f7d6c6f
 --- /dev/null
 +++ b/windows/tests/compact-music.test.mjs
 @@ -0,0 +1,97 @@
@@ -12408,7 +12597,7 @@ index 0000000..ca2b556
 +});
 diff --git a/windows/tests/compact-notice.test.mjs b/windows/tests/compact-notice.test.mjs
 new file mode 100644
-index 0000000..357b4d3
+index 0000000000000000000000000000000000000000..357b4d377708f9ef1d31211ac35e13037b81b4f2
 --- /dev/null
 +++ b/windows/tests/compact-notice.test.mjs
 @@ -0,0 +1,65 @@
@@ -12478,7 +12667,7 @@ index 0000000..357b4d3
 +  } finally {State.tasks=tasks;CodexFlow.tasks=flow;State.pendingApproval=pending;}
 +});
 diff --git a/windows/tests/fsm.test.mjs b/windows/tests/fsm.test.mjs
-index 547d56d..07cc26d 100644
+index 547d56d557792b2ed750d26bfa5ea7a99de908cb..07cc26de5fa5b544fa4583e66c0375dfe3ba628f 100644
 --- a/windows/tests/fsm.test.mjs
 +++ b/windows/tests/fsm.test.mjs
 @@ -400,3 +400,71 @@ test("open on hover: an island opened by an alert keeps the normal delay", () =>
@@ -12555,7 +12744,7 @@ index 547d56d..07cc26d 100644
 +});
 diff --git a/windows/tests/github-dashboard.test.mjs b/windows/tests/github-dashboard.test.mjs
 new file mode 100644
-index 0000000..43314f8
+index 0000000000000000000000000000000000000000..43314f801a8cab6cc178c17074e2f3ba65994b10
 --- /dev/null
 +++ b/windows/tests/github-dashboard.test.mjs
 @@ -0,0 +1,50 @@
@@ -12611,7 +12800,7 @@ index 0000000..43314f8
 +});
 diff --git a/windows/tests/github-rust/Cargo.toml b/windows/tests/github-rust/Cargo.toml
 new file mode 100644
-index 0000000..b944148
+index 0000000000000000000000000000000000000000..b9441484a18fbd42ff816174502ccc425a7efb32
 --- /dev/null
 +++ b/windows/tests/github-rust/Cargo.toml
 @@ -0,0 +1,13 @@
@@ -12629,7 +12818,7 @@ index 0000000..b944148
 +serde = { version = "1", features = ["derive"] }
 +serde_json = { version = "1", features = ["preserve_order"] }
 diff --git a/windows/tests/hooks.test.mjs b/windows/tests/hooks.test.mjs
-index e6ccc62..cfb2ad9 100644
+index e6ccc6296669fd21065ed6efe3cdd7bdcbd0c2d1..cfb2ad9921c95037d20593d39c7dacb54044e423 100644
 --- a/windows/tests/hooks.test.mjs
 +++ b/windows/tests/hooks.test.mjs
 @@ -1,3 +1,4 @@
@@ -12759,7 +12948,7 @@ index e6ccc62..cfb2ad9 100644
 +});
 diff --git a/windows/tests/island-border.test.mjs b/windows/tests/island-border.test.mjs
 new file mode 100644
-index 0000000..bd5f619
+index 0000000000000000000000000000000000000000..bd5f619bb7478b7e7b16f3881fbeda5827eb7739
 --- /dev/null
 +++ b/windows/tests/island-border.test.mjs
 @@ -0,0 +1,32 @@
@@ -12796,7 +12985,7 @@ index 0000000..bd5f619
 +  } finally { Object.assign(State, saved); }
 +});
 diff --git a/windows/tests/launch.test.mjs b/windows/tests/launch.test.mjs
-index 50c2b0f..93cc9de 100644
+index 50c2b0f76e4f8133b6c5c5812b64b0477d1b022c..93cc9deada78014e03190b239ae125345d981a88 100644
 --- a/windows/tests/launch.test.mjs
 +++ b/windows/tests/launch.test.mjs
 @@ -137,10 +137,23 @@ function card() {
@@ -12824,7 +13013,7 @@ index 50c2b0f..93cc9de 100644
    Launch.projects = ["/srv/site", "/srv/api"];
    Launch.folder = "/srv/site";
 diff --git a/windows/tests/pill-colors.test.mjs b/windows/tests/pill-colors.test.mjs
-index c228887..838df38 100644
+index c228887860c372eec5c6c97028d993230886d502..838df384e1aa80c10fc000888f3f701a38ba6980 100644
 --- a/windows/tests/pill-colors.test.mjs
 +++ b/windows/tests/pill-colors.test.mjs
 @@ -22,17 +22,17 @@ test("a colour is six hex digits, written #RRGGBB in upper case", () => {
@@ -12851,7 +13040,7 @@ index c228887..838df38 100644
  });
  
 diff --git a/windows/tests/plan.test.mjs b/windows/tests/plan.test.mjs
-index 5354f8a..20447ee 100644
+index 5354f8acbeb165692e4adbc625ade2869c1962dc..20447ee3b96f491e6d4897ebb6a55fe6b5158976 100644
 --- a/windows/tests/plan.test.mjs
 +++ b/windows/tests/plan.test.mjs
 @@ -9,9 +9,10 @@ import {
@@ -12901,7 +13090,7 @@ index 5354f8a..20447ee 100644
    assert.equal(claudeSubtitle({ updatedAt: NOW - 30_000 }, NOW), "just now");
 diff --git a/windows/tests/quota-rings.test.mjs b/windows/tests/quota-rings.test.mjs
 new file mode 100644
-index 0000000..d71a879
+index 0000000000000000000000000000000000000000..d71a879a8b631bcd7cf7180e3f58ea816be90807
 --- /dev/null
 +++ b/windows/tests/quota-rings.test.mjs
 @@ -0,0 +1,105 @@
@@ -13012,7 +13201,7 @@ index 0000000..d71a879
 +});
 diff --git a/windows/tests/sendoa-tools.test.mjs b/windows/tests/sendoa-tools.test.mjs
 new file mode 100644
-index 0000000..4625c34
+index 0000000000000000000000000000000000000000..4625c34de918c40c924ff5c27d033232fa5f5b87
 --- /dev/null
 +++ b/windows/tests/sendoa-tools.test.mjs
 @@ -0,0 +1,80 @@
@@ -13097,7 +13286,7 @@ index 0000000..4625c34
 +  assert.equal(view.el.textContent, "");
 +});
 diff --git a/windows/tests/shortcuts.test.mjs b/windows/tests/shortcuts.test.mjs
-index 4c7f594..119e6ea 100644
+index 4c7f59402fd6bf39d4269fe2f027899836aed467..119e6ea8af0e74d515573961c19ff2093fe9bdde 100644
 --- a/windows/tests/shortcuts.test.mjs
 +++ b/windows/tests/shortcuts.test.mjs
 @@ -317,9 +317,9 @@ test("the wardrobe shortcut's own event opens the wardrobe", () => {
@@ -13113,7 +13302,7 @@ index 4c7f594..119e6ea 100644
  
  test("island keys are read before the chat field sees them, and only while open", () => {
 diff --git a/windows/tests/spotify.test.mjs b/windows/tests/spotify.test.mjs
-index 36cd5d4..103b9f7 100644
+index 36cd5d497589dc15941689be82c0f2e96b95f89d..103b9f7c381088eb8e5e29bb9ab4d9a5f168b201 100644
 --- a/windows/tests/spotify.test.mjs
 +++ b/windows/tests/spotify.test.mjs
 @@ -26,7 +26,8 @@ const track = (over = {}) => ({
@@ -13226,7 +13415,7 @@ index 36cd5d4..103b9f7 100644
 +});
 diff --git a/windows/tests/task-history.test.mjs b/windows/tests/task-history.test.mjs
 new file mode 100644
-index 0000000..636b755
+index 0000000000000000000000000000000000000000..636b7555444e5576b9f180d4827060d8f36a4933
 --- /dev/null
 +++ b/windows/tests/task-history.test.mjs
 @@ -0,0 +1,125 @@
@@ -13357,7 +13546,7 @@ index 0000000..636b755
 +});
 diff --git a/windows/tests/utilities.test.mjs b/windows/tests/utilities.test.mjs
 new file mode 100644
-index 0000000..81c1bdc
+index 0000000000000000000000000000000000000000..81c1bdcc0e2370d2d05b11cc0e529f8cae67d8d8
 --- /dev/null
 +++ b/windows/tests/utilities.test.mjs
 @@ -0,0 +1,74 @@
@@ -13436,7 +13625,7 @@ index 0000000..81c1bdc
 +  view.setVisible(false);
 +});
 diff --git a/windows/tests/whats-new.test.mjs b/windows/tests/whats-new.test.mjs
-index 4647a57..631c150 100644
+index 4647a574b0a5c3276cea66efac0aa5955486b16c..631c1508ca53bf36fdd439a5696ca622c689e6dc 100644
 --- a/windows/tests/whats-new.test.mjs
 +++ b/windows/tests/whats-new.test.mjs
 @@ -29,7 +29,7 @@ test("the entry of exactly the running version", () => {

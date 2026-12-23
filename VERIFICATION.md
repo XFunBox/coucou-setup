@@ -1,3 +1,16 @@
+# Verificación — 2026-12-23 — Linux 0.8.4-sendoa.1
+
+- `linux-v0.8.4` apunta a `72713669b36fc84e9e123fd8a864b35db349d676`. La fusión de tres vías con el parche de 0.7.0-sendoa.3 requirió resolver nueve archivos. `bash build.sh --prepare-only` verificó los SHA-256 de la fuente y el parche y los 1608 archivos versionados coinciden con el árbol del port.
+- La primera suite Node pasó 724 pruebas. Tras el ajuste del fixture, la suite informó 712 con cero fallos y omitió 12 casos de Phone Link. Las 32 pruebas de ese archivo pasaron por separado con la misma imagen Node, incluidas las 12 omitidas. También pasaron 26 pruebas Rust de GitHub, TypeScript, Vite, el validador de Novedades en 14 idiomas, diez pruebas Python del instalador y la comprobación de sintaxis Bash de `build.sh` e `install.sh`.
+- La regresión de Memoria → Copias comprueba que en Linux el historial automático empieza apagado, un marcador anterior de apagado se respeta y el interruptor puede guardar ambas elecciones. Falló con el comportamiento upstream y pasó con el parche en un entorno temporal.
+- La primera compilación Rust detectó que un fixture nuevo de Yandex Music omitía los campos que el fork añade a `PlayerState` para MPRIS. El fixture conserva sus valores explícitos y toma del estado por defecto los demás campos.
+- Pasaron 707 pruebas Rust de la aplicación y 39 del relé con `cargo test --locked --workspace --release`, incluidas la regresión de Copias y la prueba de Yandex Music. La suite general dejó 14 pruebas optativas sin ejecutar.
+- Seis de esas pruebas pasaron en un bus D-Bus privado con reproductores simulados. Cubren la prioridad Spotifast/Spotify, los cambios de propietario MPRIS y la selección del lanzador EVA-01.
+- `bash build.sh` terminó la compilación Tauri release y exportó Coucou y su relé. Los dos binarios coinciden con `SHA256SUMS` y `ldd` encontró sus dependencias en Ubuntu.
+- En KWin virtual con un perfil temporal se comprobó el arranque 0.8.4-sendoa.1, el overlay layer-shell y el socket privado. AT-SPI ejecutó las acciones de Utilidades y Diagnóstico, pero la lectura del contenido de Diagnóstico quedó sin confirmar. La enumeración de controles fue intermitente. La instalación y la validación en la sesión Plasma habitual quedan pendientes de la comprobación local.
+
+---
+
 # Verificación — 2026-12-09 — Linux 0.7.0-sendoa.3
 
 - Fuente Linux 0.7.0 fijada en `dadb071c628a2db068616592d031f5fc3459b52f`. Se verificaron los SHA-256 de la fuente y el parche y se contrastaron 101 rutas con el código de la compilación local.

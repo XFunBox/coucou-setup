@@ -2,7 +2,7 @@
 
 Apariencia EVA-01 aplicada a isla, Hub, ajustes, módulos y Mochi: fondos oscuros, morado y verde vivo. Conserva los colores personalizados de los módulos. Al recoger la isla, el Mochi principal conserva el blanco/gris original.
 
-Setup de **Coucou 0.7.0-sendoa.3** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.7.0, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
+Setup de **Coucou 0.8.4-sendoa.1** para Ubuntu/Debian amd64. Descarga el código oficial de Linux 0.8.4, verifica su SHA-256, aplica el parche de este repositorio y compila la versión personalizada en Docker. No necesita las imágenes ni los binarios de otro equipo.
 
 
 ## Así se ve
